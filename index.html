@@ -612,6 +612,13 @@
     }
 
 
+
+    /* Tarjeta Galería: mosaico de 4 fotos de distintos encuentros */
+    .galeria-mosaico { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 4px; overflow: hidden; aspect-ratio: 1 / 1; background: var(--paper); }
+    .galeria-mosaico img { width: 100%; height: 100%; min-height: 0; aspect-ratio: auto !important; object-fit: cover; border: 1px solid rgba(61,42,29,0.15); }
+    .editorial-grid .tarjeta-galeria .galeria-mosaico img { border: 1px solid rgba(61,42,29,0.15); }
+    @media (max-width: 700px) { .galeria-mosaico { gap: 3px; } }
+
     /* La Tienda: etiqueta de papel */
     #plantas { padding-bottom: 70px; }
     .plantas-box { background: transparent; border: 1px dashed var(--wood-mid); border-radius: 2px; position: relative; }
@@ -790,18 +797,6 @@
 
             <div class="editorial-grid">
 
-                <!-- Evento -->
-                <a href="eneagrama-nivel-inicial.html" class="evento-grid-card" data-cat="aprendizaje">
-                    <img src="eneagrama-card-oct26.webp" alt="Flyer del Curso Nivel Inicial de Eneagrama con Gaby Carluccio, con foto del curso en Arcos V" loading="lazy">
-                    <div class="evento-grid-content">
-                        <span class="evento-grid-tag">Curso</span>
-                        <h3 class="evento-grid-title">Nivel Inicial de Eneagrama</h3>
-                        <p class="evento-grid-date">24 y 31 de octubre · 21 y 28 de noviembre</p>
-                        <span class="evento-grid-cta">Ver detalles e inscripción <span class="cta-flecha" aria-hidden="true">→</span></span>
-                    </div>
-                </a>
-
-
                 <!-- Evento 2 -->
                 <a href="laboratorio-acuarela.html" class="evento-grid-card" data-cat="aprendizaje">
                   <img src="laboratorio-acuarela-flyer-card.webp" alt="Flyer del Laboratorio de Acuarela Profesional con Vladimir Merchensky, escuela Tantatinta">
@@ -810,17 +805,6 @@
                         <h3 class="evento-grid-title">Laboratorio de Acuarela Profesional</h3>
                         <p class="evento-grid-date">Martes de 18:30 a 20:30 hs. Todavía podés sumarte.</p>
                         <span class="evento-grid-cta">Ver detalles e inscripción <span class="cta-flecha" aria-hidden="true">→</span></span>
-                    </div>
-                </a>
-
-                <!-- Mujeres & collage - Bea Taverna (ya pasó: lleva al álbum de fotos) -->
-                <a href="galeria.html#mujeres-collage-nov26" class="evento-grid-card pasado" data-cat="aprendizaje">
-                    <img src="collage-nov26-grupo.webp" alt="Las participantes del taller Mujeres & collage de Bea Taverna mostrando sus obras en el jardín de Arcos V" loading="lazy">
-                    <div class="evento-grid-content">
-                        <span class="evento-grid-tag">Ya pasó</span>
-                        <h3 class="evento-grid-title">Mujeres &amp; collage</h3>
-                        <p class="evento-grid-date">Noviembre, con Bea Taverna.</p>
-                        <span class="evento-grid-cta">Ver las fotos <span class="cta-flecha" aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
@@ -865,6 +849,22 @@
                         <h3 class="evento-grid-title">Jardinería para principiantes</h3>
                         <p class="evento-grid-date">Próxima edición: febrero 2027, fecha a confirmar.</p>
                         <span class="evento-grid-cta">Ver detalles y avisame <span class="cta-flecha" aria-hidden="true">→</span></span>
+                    </div>
+                </a>
+
+                <!-- Galería: mosaico con fotos de distintos encuentros (sin data-cat: se ve siempre, con cualquier filtro) -->
+                <a href="galeria.html" class="evento-grid-card tarjeta-galeria">
+                    <div class="galeria-mosaico">
+                        <img src="collage-18nov-04-tres-con-obras.webp" alt="Participantes del taller de collage mostrando sus obras" loading="lazy">
+                        <img src="cata-pinot-oct26-01-brindis.webp" alt="Brindis en la Cata de Pinot Noir" loading="lazy">
+                        <img src="scrapbook-21nov-12-grupo-1.webp" alt="Grupo del Scrapbook &amp; Brunch Van Gogh" loading="lazy">
+                        <img src="cata-ciegas-ago26-01-risas-mesa.webp" alt="Risas en la mesa durante la Cata a ciegas" loading="lazy">
+                    </div>
+                    <div class="evento-grid-content">
+                        <span class="evento-grid-tag">Galería</span>
+                        <h3 class="evento-grid-title">Así se viven los encuentros</h3>
+                        <p class="evento-grid-date">Fotos y videos de catas, collage, scrapbook y más. Buscá el tuyo.</p>
+                        <span class="evento-grid-cta">Ver las fotos <span class="cta-flecha" aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
