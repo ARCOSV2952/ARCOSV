@@ -70,6 +70,15 @@
         .tapa-quien { font-size: 14px; color: var(--wood-mid); margin-top: 2px; }
         .tapa-ver { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--ink); border-bottom: 2px solid var(--gold); }
 
+        /* Color por tipo de actividad: la etiqueta y la chinche van al tono
+           Talleres = amarillo · Empresas y producciones = verde · Catas = bordó · Encuentros y bienestar = terracota */
+        .tapa[data-tipo="empresas"]::before { background: radial-gradient(circle at 35% 32%, #8FC1A6 0 16%, #2F6B4C 22% 62%, #173A2A 100%); border-color: #0F2A1E; }
+        .tapa[data-tipo="empresas"] .tapa-tipo { background: #2F6B4C; color: var(--cream); }
+        .tapa[data-tipo="catas"]::before { background: radial-gradient(circle at 35% 32%, #E39AA5 0 16%, #8E2A3B 22% 62%, #5E1826 100%); border-color: #4A1220; }
+        .tapa[data-tipo="catas"] .tapa-tipo { background: #8E2A3B; color: var(--cream); }
+        .tapa[data-tipo="bienestar"]::before { background: radial-gradient(circle at 35% 32%, #F3C2A8 0 16%, #C8693F 22% 62%, #9A4A26 100%); border-color: #7E3B1D; }
+        .tapa[data-tipo="bienestar"] .tapa-tipo { background: #C8693F; color: var(--cream); }
+
         /* Filtros por tipo de actividad */
         .filtros { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 34px; }
         .filtro { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; padding: 9px 14px; border: 1px solid rgba(61,42,29,0.35); background: transparent; color: var(--wood); cursor: pointer; }
