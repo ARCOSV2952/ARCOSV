@@ -618,6 +618,11 @@
     .galeria-mosaico img { width: 100%; height: 100%; min-height: 0; aspect-ratio: auto !important; object-fit: cover; border: 1px solid rgba(61,42,29,0.15); }
     .editorial-grid .tarjeta-galeria .galeria-mosaico img { border: 1px solid rgba(61,42,29,0.15); }
     @media (max-width: 700px) { .galeria-mosaico { gap: 3px; } }
+    /* Celular: la tarjeta de la galería va primera y ocupa el ancho de dos tarjetas */
+    @media (max-width: 700px) {
+        .editorial-grid .tarjeta-galeria { grid-column: 1 / -1; transform: rotate(-0.4deg); }
+        .editorial-grid .tarjeta-galeria .galeria-mosaico { aspect-ratio: 2 / 1; }
+    }
 
     /* La Tienda: etiqueta de papel */
     #plantas { padding-bottom: 70px; }
@@ -797,6 +802,22 @@
 
             <div class="editorial-grid">
 
+                <!-- Galería: mosaico con fotos de distintos encuentros (sin data-cat: se ve siempre, con cualquier filtro) -->
+                <a href="galeria.html" class="evento-grid-card tarjeta-galeria">
+                    <div class="galeria-mosaico">
+                        <img src="collage-18nov-04-tres-con-obras.webp" alt="Participantes del taller de collage mostrando sus obras" loading="lazy">
+                        <img src="cata-pinot-oct26-01-brindis.webp" alt="Brindis en la Cata de Pinot Noir" loading="lazy">
+                        <img src="scrapbook-21nov-12-grupo-1.webp" alt="Grupo del Scrapbook &amp; Brunch Van Gogh" loading="lazy">
+                        <img src="cata-ciegas-ago26-01-risas-mesa.webp" alt="Risas en la mesa durante la Cata a ciegas" loading="lazy">
+                    </div>
+                    <div class="evento-grid-content">
+                        <span class="evento-grid-tag">Galería</span>
+                        <h3 class="evento-grid-title">Así se viven los encuentros</h3>
+                        <p class="evento-grid-date">Fotos y videos de catas, collage, scrapbook y más. Buscá el tuyo.</p>
+                        <span class="evento-grid-cta">Ver las fotos <span class="cta-flecha" aria-hidden="true">→</span></span>
+                    </div>
+                </a>
+
                 <!-- Evento 2 -->
                 <a href="laboratorio-acuarela.html" class="evento-grid-card" data-cat="aprendizaje">
                   <img src="laboratorio-acuarela-flyer-card.webp" alt="Flyer del Laboratorio de Acuarela Profesional con Vladimir Merchensky, escuela Tantatinta">
@@ -805,17 +826,6 @@
                         <h3 class="evento-grid-title">Laboratorio de Acuarela Profesional</h3>
                         <p class="evento-grid-date">Martes de 18:30 a 20:30 hs. Todavía podés sumarte.</p>
                         <span class="evento-grid-cta">Ver detalles e inscripción <span class="cta-flecha" aria-hidden="true">→</span></span>
-                    </div>
-                </a>
-
-               <!-- Evento 3 -->
-                <a href="catas-de-vino.html" class="evento-grid-card" data-cat="gastronomia">
-                    <img src="catas-portada.webp" alt="Mesa larga durante una cata de vinos en Arcos V">
-                    <div class="evento-grid-content">
-                        <span class="evento-grid-tag">Club</span>
-                        <h3 class="evento-grid-title">Catas de vino</h3>
-                        <p class="evento-grid-date">Próxima edición: febrero 2027.</p>
-                        <span class="evento-grid-cta">Ver detalles y avisame <span class="cta-flecha" aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
@@ -841,7 +851,18 @@
                     </div>
                 </a>
 
-               <!-- Evento 9 -->
+                <!-- Evento 3 -->
+                <a href="catas-de-vino.html" class="evento-grid-card" data-cat="gastronomia">
+                    <img src="catas-portada.webp" alt="Mesa larga durante una cata de vinos en Arcos V">
+                    <div class="evento-grid-content">
+                        <span class="evento-grid-tag">Club</span>
+                        <h3 class="evento-grid-title">Catas de vino</h3>
+                        <p class="evento-grid-date">Próxima edición: febrero 2027.</p>
+                        <span class="evento-grid-cta">Ver detalles y avisame <span class="cta-flecha" aria-hidden="true">→</span></span>
+                    </div>
+                </a>
+
+                <!-- Evento 9 -->
                 <a href="jardineria.html" class="evento-grid-card" data-cat="aprendizaje">
                     <img src="jardineria-jardin.webp" alt="Clase de jardinería en el patio de Arcos V" loading="lazy">
                     <div class="evento-grid-content">
@@ -849,22 +870,6 @@
                         <h3 class="evento-grid-title">Jardinería para principiantes</h3>
                         <p class="evento-grid-date">Próxima edición: febrero 2027, fecha a confirmar.</p>
                         <span class="evento-grid-cta">Ver detalles y avisame <span class="cta-flecha" aria-hidden="true">→</span></span>
-                    </div>
-                </a>
-
-                <!-- Galería: mosaico con fotos de distintos encuentros (sin data-cat: se ve siempre, con cualquier filtro) -->
-                <a href="galeria.html" class="evento-grid-card tarjeta-galeria">
-                    <div class="galeria-mosaico">
-                        <img src="collage-18nov-04-tres-con-obras.webp" alt="Participantes del taller de collage mostrando sus obras" loading="lazy">
-                        <img src="cata-pinot-oct26-01-brindis.webp" alt="Brindis en la Cata de Pinot Noir" loading="lazy">
-                        <img src="scrapbook-21nov-12-grupo-1.webp" alt="Grupo del Scrapbook &amp; Brunch Van Gogh" loading="lazy">
-                        <img src="cata-ciegas-ago26-01-risas-mesa.webp" alt="Risas en la mesa durante la Cata a ciegas" loading="lazy">
-                    </div>
-                    <div class="evento-grid-content">
-                        <span class="evento-grid-tag">Galería</span>
-                        <h3 class="evento-grid-title">Así se viven los encuentros</h3>
-                        <p class="evento-grid-date">Fotos y videos de catas, collage, scrapbook y más. Buscá el tuyo.</p>
-                        <span class="evento-grid-cta">Ver las fotos <span class="cta-flecha" aria-hidden="true">→</span></span>
                     </div>
                 </a>
 
