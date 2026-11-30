@@ -618,9 +618,12 @@
     .galeria-mosaico img { width: 100%; height: 100%; min-height: 0; aspect-ratio: auto !important; object-fit: cover; border: 1px solid rgba(61,42,29,0.15); }
     .editorial-grid .tarjeta-galeria .galeria-mosaico img { border: 1px solid rgba(61,42,29,0.15); }
     @media (max-width: 700px) { .galeria-mosaico { gap: 3px; } }
-    /* Celular: la tarjeta de la galería va primera y ocupa el ancho de dos tarjetas */
+    /* La tarjeta de la galería va primera y ocupa todo el ancho de la agenda */
+    .editorial-grid .tarjeta-galeria { grid-column: 1 / -1; transform: rotate(-0.4deg); }
+    @media (min-width: 701px) {
+        .editorial-grid .tarjeta-galeria .galeria-mosaico { grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr; aspect-ratio: 3 / 1; }
+    }
     @media (max-width: 700px) {
-        .editorial-grid .tarjeta-galeria { grid-column: 1 / -1; transform: rotate(-0.4deg); }
         .editorial-grid .tarjeta-galeria .galeria-mosaico { aspect-ratio: 2 / 1; }
     }
 
@@ -805,14 +808,14 @@
                 <!-- Galería: mosaico con fotos de distintos encuentros (sin data-cat: se ve siempre, con cualquier filtro) -->
                 <a href="galeria.html" class="evento-grid-card tarjeta-galeria">
                     <div class="galeria-mosaico">
-                        <img src="collage-18nov-04-tres-con-obras.webp" alt="Participantes del taller de collage mostrando sus obras" loading="lazy">
+                        <img src="collage-13nov-01-grupo-jardin.webp" alt="Participantes del taller de collage mostrando sus obras en el jardín" loading="lazy">
                         <img src="cata-pinot-oct26-01-brindis.webp" alt="Brindis en la Cata de Pinot Noir" loading="lazy">
                         <img src="scrapbook-21nov-12-grupo-1.webp" alt="Grupo del Scrapbook &amp; Brunch Van Gogh" loading="lazy">
                         <img src="cata-ciegas-ago26-01-risas-mesa.webp" alt="Risas en la mesa durante la Cata a ciegas" loading="lazy">
                     </div>
                     <div class="evento-grid-content">
                         <span class="evento-grid-tag">Galería</span>
-                        <h3 class="evento-grid-title">Así se viven los encuentros</h3>
+                        <h3 class="evento-grid-title">Así fueron los encuentros</h3>
                         <p class="evento-grid-date">Fotos y videos de catas, collage, scrapbook y más. Buscá el tuyo.</p>
                         <span class="evento-grid-cta">Ver las fotos <span class="cta-flecha" aria-hidden="true">→</span></span>
                     </div>
