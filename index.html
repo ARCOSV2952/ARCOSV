@@ -205,6 +205,11 @@
         padding: 9px 14px; border-radius: 999px; margin-bottom: 22px;
     }
 
+    /* Link a la galería, arriba de la agenda */
+    .agenda-fotos { margin: -6px 0 18px; }
+    .agenda-fotos a { font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: #FFC107; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .agenda-fotos a:hover { color: #3D2A1D; }
+
      /* --- ENCUENTROS: 2 por fila --- */
     .editorial-grid { 
         display: grid; 
@@ -793,6 +798,8 @@
             <h2 class="section-title">Encuentros abiertos en Arcos V</h2>
             <p class="section-tagline">¿Querés hacer tu propio encuentro, abierto al público o privado? Consultanos por fechas disponibles</p>
 
+            <p class="agenda-fotos"><a href="galeria.html">¿Viniste a un encuentro? Buscá tus fotos <span aria-hidden="true">→</span></a></p>
+
             <p class="agenda-hint">Tocá cada encuentro para ver los detalles</p>
 
             <div class="filters">
@@ -804,22 +811,6 @@
             </div>
 
             <div class="editorial-grid">
-
-                <!-- Galería: mosaico con fotos de distintos encuentros (sin data-cat: se ve siempre, con cualquier filtro) -->
-                <a href="galeria.html" class="evento-grid-card tarjeta-galeria">
-                    <div class="galeria-mosaico">
-                        <img src="collage-13nov-01-grupo-jardin.webp" alt="Participantes del taller de collage mostrando sus obras en el jardín" loading="lazy">
-                        <img src="cata-pinot-oct26-01-brindis.webp" alt="Brindis en la Cata de Pinot Noir" loading="lazy">
-                        <img src="scrapbook-21nov-12-grupo-1.webp" alt="Grupo del Scrapbook &amp; Brunch Van Gogh" loading="lazy">
-                        <img src="cata-ciegas-ago26-01-risas-mesa.webp" alt="Risas en la mesa durante la Cata a ciegas" loading="lazy">
-                    </div>
-                    <div class="evento-grid-content">
-                        <span class="evento-grid-tag">Galería</span>
-                        <h3 class="evento-grid-title">Así fueron los encuentros</h3>
-                        <p class="evento-grid-date">Fotos y videos de catas, collage, scrapbook y más. Buscá el tuyo.</p>
-                        <span class="evento-grid-cta">Ver las fotos <span class="cta-flecha" aria-hidden="true">→</span></span>
-                    </div>
-                </a>
 
                 <!-- Evento 2 -->
                 <a href="laboratorio-acuarela.html" class="evento-grid-card" data-cat="aprendizaje">
@@ -965,15 +956,15 @@
                 <div>
                     <span class="eyebrow" style="margin-bottom: 4px;">Archivo</span>
                     <h2 class="section-title" style="margin-bottom: 0;">Lo que ya pasó</h2>
-                    <div class="pasado-stats">Más de 20 encuentros realizados</div>
+                    <div class="pasado-stats">Más de 60 encuentros realizados</div>
                 </div>
                 <a href="galeria.html" class="filter-btn">Ver las fotos de los encuentros</a>
             </div>
             <div class="grid-pasado-fotos">
-                <a href="materia-prima.html"><img src="foto-fija-materia-prima-camila.jpg" alt="Materia Prima, experiencia de arte y emociones con Camila Santana en Arcos V" loading="lazy"></a>
-                <a href="catas-de-vino.html"><img src="paso-1.webp" alt="Cata de vinos anterior" loading="lazy"></a>
-                <img src="Primeramadres.webp" alt="Encuentro de madres pasado" loading="lazy">
-                <a href="talleres-de-resina.html"><img src="resina-02.webp" alt="Taller anterior en Arcos V" loading="lazy"></a>
+                <a href="galeria.html"><img src="collage-13nov-05-salon-trabajando.webp" alt="Participantes trabajando en el taller de collage en el salón" loading="lazy"></a>
+                <a href="galeria.html"><img src="cata-pinot-oct26-01-brindis.webp" alt="Brindis en la Cata de Pinot Noir" loading="lazy"></a>
+                <a href="galeria.html"><img src="scrapbook-21nov-12-grupo-1.webp" alt="Grupo del Scrapbook &amp; Brunch Van Gogh" loading="lazy"></a>
+                <a href="galeria.html"><img src="cata-ciegas-ago26-01-risas-mesa.webp" alt="Risas en la mesa durante la Cata a ciegas" loading="lazy"></a>
             </div>
         </div>
     </section>

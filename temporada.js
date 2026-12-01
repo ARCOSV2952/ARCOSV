@@ -32,8 +32,8 @@
       { img: 'foto-fija-materia-prima-camila.jpg', texto: 'Materia Prima' }
     ],
     resumen: [
-      { numero: 40, prefijo: '+', texto: 'encuentros realizados' },
-      { numero: 15, prefijo: '+', texto: 'realizadores y empresas' },
+      { numero: 60, prefijo: '+', texto: 'encuentros realizados' },
+      { numero: 20, prefijo: '+', texto: 'realizadores y empresas' },
       { numero: 10, prefijo: '',  texto: 'meses de puertas abiertas' }
     ],
     whatsapp: '5491162834000'
