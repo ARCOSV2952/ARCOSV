@@ -162,8 +162,8 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
   var ZN = TD + 1.6, ZB = ZN + BD, ZK = ZB + KD; // rincón, bar y cocina
 
   // ---------- Luces ----------
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xb9a98f, 0.55));
-  var sun = new THREE.DirectionalLight(0xfff1dc, 0.6);
+  scene.add(new THREE.HemisphereLight(0xfff3e0, 0xc4a27c, 0.58));   // luz cálida, de tarde
+  var sun = new THREE.DirectionalLight(0xffdcae, 0.68);
   sun.position.set(-2, 12, 0);
   sun.target.position.set(3.4, 0, 6);
   scene.add(sun.target);
@@ -467,9 +467,19 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
 
   var gTop = new THREE.BoxGeometry(1.8, 0.05, 0.7);
   var gTLeg = new THREE.BoxGeometry(0.04, 0.72, 0.04);
+  var cupMat = std(0xfaf6ec, 0.35), coffeeMat = std(0x5a3520, 0.4);
+  var gCup = new THREE.CylinderGeometry(0.04, 0.032, 0.08, 14), gSaucer = new THREE.CylinderGeometry(0.075, 0.075, 0.012, 16);
+  var gCoffee = new THREE.CylinderGeometry(0.036, 0.036, 0.004, 14);
+  var nTable = 0;
   function makeTable(){               // mesa plegable 1,80 x 0,70, largo sobre x
-    var g = new THREE.Group();
+    var g = new THREE.Group(), n = nTable++;
     part(gTop, tableMat, 0, 0.745, 0, g);
+    [-0.6, 0, 0.6].forEach(function(dx, a){ [-0.2, 0.2].forEach(function(dz, b){
+      if ((n * 5 + a * 3 + b * 2) % 3 === 0) return;      // tacitas de café en casi todos los lugares
+      part(gSaucer, cupMat, dx, 0.776, dz, g);
+      part(gCup, cupMat, dx, 0.822, dz, g);
+      part(gCoffee, coffeeMat, dx, 0.861, dz, g);
+    }); });
     [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(p){ part(gTLeg, metalMat, p[0] * 0.78, 0.36, p[1] * 0.3, g); });
     return g;
   }
@@ -615,7 +625,9 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
     g.lineTo(40, 116); g.quadraticCurveTo(12, 116, 12, 88); g.lineTo(12, 40); g.quadraticCurveTo(12, 12, 40, 12);
     g.closePath(); g.fill(); g.stroke();
     g.fillStyle = '#173A2A'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.font = '700 46px "Work Sans", "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+    var size = 46;
+    do { g.font = '700 ' + size + 'px "Work Sans", "Segoe UI Emoji", "Apple Color Emoji", sans-serif'; size -= 2; }
+    while (g.measureText(txt).width > 206 && size > 20);
     g.fillText(txt, 128, 66);
     var t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; return t;
   }
@@ -628,6 +640,33 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
     w.bubble.scale.set(0.85, 0.53, 1); w.bubble.renderOrder = 10; w.bubble.visible = false;
     scene.add(w.bubble);
   });
+  // Gente sentada que charla: cada tanto a alguien le aparece un globito
+  var frasesSentados = ['qué lindo lugar!', 'jaja', '💡', 'buena idea!', '☕', 'me encanta', '😊', 'sí!', 'anoto eso', '👏'].map(bubbleTexture);
+  var charlas = [0, 1].map(function(){
+    var b = new THREE.Sprite(new THREE.SpriteMaterial({map: frasesSentados[0], depthTest: false, transparent: true}));
+    b.scale.set(0.85, 0.53, 1); b.renderOrder = 10; b.visible = false; scene.add(b);
+    return {b: b, who: null, slot: -1};
+  });
+  var tmpV = new THREE.Vector3();
+  function updateCharlas(now){
+    charlas.forEach(function(ch, j){
+      var slot = Math.floor((now + j * 1.7) / 3.4);          // cada globito dura unos 3 segundos
+      if (slot !== ch.slot){
+        ch.slot = slot;
+        if (ch.who) ch.who.position.y = 0.07;
+        var visibles = people.filter(function(pe){ return pe.parent.visible && pe.parent.scale.x > 0.5; });
+        var h = Math.abs(Math.sin(slot * 12.9898 + j * 78.233) * 43758.5453) % 1;
+        ch.who = genteOn && visibles.length && (slot % 3 !== 2) ? visibles[Math.floor(h * visibles.length)] : null;
+        if (ch.who) ch.b.material.map = frasesSentados[(slot * 7 + j * 5) % frasesSentados.length];
+      }
+      ch.b.visible = !!ch.who && genteOn && !reduceMotion;
+      if (ch.b.visible){
+        ch.who.position.y = 0.07 + Math.abs(Math.sin(now * 4)) * 0.015;
+        ch.who.getWorldPosition(tmpV);
+        ch.b.position.set(tmpV.x, 1.45, tmpV.z);
+      }
+    });
+  }
   function onEllipse(w, t){
     var r = (w.a + w.b) / 2, ang = w.f + t * w.v / r, dir = w.v >= 0 ? 1 : -1;
     return {x: w.cx + w.a * Math.cos(ang), z: w.cz + w.b * Math.sin(ang),
@@ -915,6 +954,7 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
       if (Math.abs(phiGoal - orbit.phi) < 0.003){ orbit.phi = phiGoal; phiGoal = null; }
     }
     updateWalkers(now);
+    updateCharlas(now);
     placeCamera();
     renderer.render(scene, camera);
     requestAnimationFrame(frame);
