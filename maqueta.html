@@ -555,7 +555,8 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
     scene.add(m);
   }
   label('BAÑO', 0.6, RW - 0.02, 2.4, 7.45, false);     // sobre la cortina, del lado de la recepción
-  label('BAÑO', 1.2, 4.2, 3.01, 5.7, true);           // techo del bloque
+  label('BAÑO', 1.2, 4.2, 3.01, 5.7, true);
+  label('BAR', 0.6, RW - 0.02, 2.6, 9.45, false);      // sobre el arco de la recepción al bar           // techo del bloque
   // Cuartito privado, cerrado
   box(1.96, 3, 1.46, 1.0, 1.5, ZR + 0.75, std(0xcfc8ba, 0.95));
   label('PRIVADO', 1.3, 1.0, 3.01, ZR + 0.75, true);
@@ -597,26 +598,78 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
 
   // Recorridos de la gente que camina (elipses: centro, radios, velocidad, fase). sala: solo en formato libre
   var walkers = [
-    {cx: 1.6, cz: 7.8, a: 0.6, b: 1.4, v: 0.45, f: 0, sala: false},     // recepción
-    {cx: 4.2, cz: 9.0, a: 0.6, b: 0.5, v: -0.35, f: 1.5, sala: false},  // bar
+    {cx: 1.6, cz: 7.8, a: 0.6, b: 1.4, v: 0.45, f: 0, sala: false, meet: {x: 2.75, z: 9.45, r: Math.PI / 2}},   // recepción
+    {cx: 4.2, cz: 9.0, a: 0.6, b: 0.5, v: -0.35, f: 1.5, sala: false, meet: {x: 3.65, z: 9.45, r: -Math.PI / 2}}, // bar
     {cx: 3.4, cz: 2.4, a: 1.7, b: 0.9, v: 0.5, f: 0, sala: true},      // sala taller
     {cx: 3.4, cz: 2.4, a: 1.7, b: 0.9, v: 0.5, f: 2.1, sala: true},
     {cx: 3.4, cz: 2.4, a: 1.7, b: 0.9, v: -0.42, f: 4.0, sala: true}
   ].map(function(w, n){ var m = makeWalker(n); for (var k in m) w[k] = m[k]; return w; });
   var genteOn = true;
+  // Globitos de diálogo para la charla en el arco
+  function bubbleTexture(txt){
+    var cv = mkCanvas(256, 160), g = cv.getContext('2d');
+    g.fillStyle = '#ffffff'; g.strokeStyle = '#173A2A'; g.lineWidth = 5;
+    g.beginPath();
+    g.moveTo(40, 12); g.lineTo(216, 12); g.quadraticCurveTo(244, 12, 244, 40); g.lineTo(244, 88);
+    g.quadraticCurveTo(244, 116, 216, 116); g.lineTo(120, 116); g.lineTo(96, 148); g.lineTo(98, 116);
+    g.lineTo(40, 116); g.quadraticCurveTo(12, 116, 12, 88); g.lineTo(12, 40); g.quadraticCurveTo(12, 12, 40, 12);
+    g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = '#173A2A'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '700 46px "Work Sans", "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+    g.fillText(txt, 128, 66);
+    var t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; return t;
+  }
+  var frases = [['Hola!', 'un café?', 'jaja', '😊'], ['Holaa!', 'dale!', '☕', 'jajaja']].map(function(l){
+    return l.map(bubbleTexture);
+  });
+  walkers.forEach(function(w, n){
+    if (!w.meet) return;
+    w.bubble = new THREE.Sprite(new THREE.SpriteMaterial({map: frases[n][0], depthTest: false, transparent: true}));
+    w.bubble.scale.set(0.85, 0.53, 1); w.bubble.renderOrder = 10; w.bubble.visible = false;
+    scene.add(w.bubble);
+  });
+  function onEllipse(w, t){
+    var r = (w.a + w.b) / 2, ang = w.f + t * w.v / r, dir = w.v >= 0 ? 1 : -1;
+    return {x: w.cx + w.a * Math.cos(ang), z: w.cz + w.b * Math.sin(ang),
+            r: Math.atan2(-w.a * Math.sin(ang) * dir, w.b * Math.cos(ang) * dir)};
+  }
+  // Los de la recepción y el bar: caminan 14 s, van al arco (3 s), charlan 6 s y vuelven (3 s)
+  var CYCLE = 26, WALK = 14;
+  function smooth(f){ return f * f * (3 - 2 * f); }
+  function toward(a, b, f){
+    return {x: a.x + (b.x - a.x) * smooth(f), z: a.z + (b.z - a.z) * smooth(f), r: Math.atan2(b.x - a.x, b.z - a.z)};
+  }
   function updateWalkers(now){
-    walkers.forEach(function(w){
+    walkers.forEach(function(w, n){
       w.g.visible = genteOn && (!w.sala || current === 'libre');
       if (!w.g.visible) return;
-      var r = (w.a + w.b) / 2, ang = w.f + (reduceMotion ? 0 : now * w.v / r);
-      var x = w.cx + w.a * Math.cos(ang), z = w.cz + w.b * Math.sin(ang);
-      var dir = w.v >= 0 ? 1 : -1;
-      var dx = -w.a * Math.sin(ang) * dir, dz = w.b * Math.cos(ang) * dir;
-      w.g.position.set(x, 0, z);
-      w.g.rotation.y = Math.atan2(dx, dz);
-      var sw = reduceMotion ? 0 : Math.sin(now * 6 + w.f) * 0.45;
+      var p, walking = true, talk = false;
+      if (reduceMotion){ p = onEllipse(w, 0); walking = false; }
+      else if (!w.meet){ p = onEllipse(w, now); }
+      else {
+        var c = Math.floor(now / CYCLE), u = now - c * CYCLE;
+        if (u < WALK) p = onEllipse(w, c * WALK + u);
+        else if (u < WALK + 3) p = toward(onEllipse(w, c * WALK + WALK), w.meet, (u - WALK) / 3);
+        else if (u < WALK + 9){ p = w.meet; walking = false; talk = true; }
+        else p = toward(w.meet, onEllipse(w, (c + 1) * WALK), (u - WALK - 9) / 3);
+      }
+      w.g.position.set(p.x, 0, p.z);
+      w.g.rotation.y = angleLerp(w.g.rotation.y, p.r, 0.2);
+      var sw = walking ? Math.sin(now * 6 + w.f) * 0.45 : 0;
       w.legs[0].rotation.x = sw; w.legs[1].rotation.x = -sw;
       w.arms[0].rotation.x = -sw * 0.8; w.arms[1].rotation.x = sw * 0.8;
+      var turn = false;
+      if (talk){                          // gesticulan por turnos mientras charlan
+        var k = Math.floor(now / 1.5);
+        turn = k % 2 === n % 2;
+        w.arms[1].rotation.x = turn ? -0.7 + Math.sin(now * 5) * 0.25 : 0;
+        if (turn) w.bubble.material.map = frases[n][Math.floor(k / 2) % 4];
+        w.g.position.y = turn ? Math.abs(Math.sin(now * 4)) * 0.02 : 0;   // un saltito al hablar
+      }
+      if (w.bubble){
+        w.bubble.visible = turn && w.g.visible;
+        w.bubble.position.set(p.x, 1.65, p.z);
+      }
     });
   }
   var tv = makeTV(); register(tv, []);
