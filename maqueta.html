@@ -290,13 +290,14 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
     m.position.set(cx, (y || 0) - h / 2, cz); m.receiveShadow = true;
     scene.add(m);
   }
+  var PLANK = 8 * 0.11;   // cerámicas rectangulares de casi 11 cm (8 tiras por textura)
   floorBox(TW, TD, TW / 2, TD / 2, tileTexture(17 / 4, 11 / 4), 0x9c5a3c);            // sala taller: 17 x 11 baldosas
   floorBox(RW, 0.75, RW / 2, TD + 0.375, tileTexture(2, 0.469), 0x9c5a3c);               // franja frente a la recepción
   floorBox(1.6, 1.6, 6.0, TD + 0.8, tileTexture(1, 1), 0x9c5a3c);                     // rincón de 4 x 4 baldosas
-  floorBox(RW, RD, RW / 2, Z0 + RD / 2, woodTexture(RW / 2.4, RD / 2.4), 0x8d6a47);   // recepción
-  floorBox(1.2, 1.5, 2.6, ZR + 0.75, woodTexture(0.5, 0.6), 0x8d6a47, 0.15, 0.35);    // pasillo de entrada, un escalón arriba
-  floorBox(2.0, 1.5, 1.0, ZR + 0.75, woodTexture(0.8, 0.6), 0x8d6a47);                // cuartito privado
-  floorBox(TW - RW, BD, (RW + TW) / 2, ZN + BD / 2, woodTexture(1.5, 1.9), 0x8d6a47); // bar
+  floorBox(RW, RD, RW / 2, Z0 + RD / 2, woodTexture(RW / 2.4, RD / PLANK), 0x8d6a47);   // recepción
+  floorBox(1.2, 1.5, 2.6, ZR + 0.75, woodTexture(0.5, 1.5 / PLANK), 0x8d6a47, 0.15, 0.35);    // pasillo de entrada, un escalón arriba
+  floorBox(2.0, 1.5, 1.0, ZR + 0.75, woodTexture(0.8, 1.5 / PLANK), 0x8d6a47);                // cuartito privado
+  floorBox(TW - RW, BD, (RW + TW) / 2, ZN + BD / 2, woodTexture(1.5, BD / PLANK), 0x8d6a47); // bar
   floorBox(TW - RW, KD, (RW + TW) / 2, ZB + KD / 2, checkerTexture(4.5, 3.1), 0x8d6a47, 0.12, 0.32); // cocina
 
   // ---------- Paredes ----------
