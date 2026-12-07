@@ -5,6 +5,8 @@
                 solo en la página de inicio
    · Diciembre: guirnalda de lucecitas en todas las páginas
                 + "Nuestro primer año" en la página de inicio
+                + ristra de lamparitas a la derecha que se van
+                  encendiendo con el scroll (solo en el inicio)
    · Enero:     cartel "Cerrado por vacaciones" en todas las páginas,
                 con botón para consultar fechas de febrero y marzo
 
@@ -48,6 +50,7 @@
   var esNoviembre = forzado ? forzado === 'noviembre' : (md >= CONFIG.noviembreDesde && md <= CONFIG.noviembreHasta);
   var esInicio = /(^|\/)(index\.html)?$/.test(location.pathname);
   if (esNoviembre && esInicio) enredadera();
+  if (esDiciembre && esInicio) ristra();
   if (!esDiciembre && !esEnero) return;
 
   var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -269,6 +272,88 @@
       });
       document.body.appendChild(vac);
     }
+  }
+
+  /* ---------- DICIEMBRE: ristra de lamparitas que se encienden con el scroll ---------- */
+  function ristra() {
+    var arrancar = function () {
+      var NS = 'http://www.w3.org/2000/svg';
+      var st = document.createElement('style');
+      st.textContent = [
+        '.tp-ris{position:absolute;top:0;right:0;width:90px;pointer-events:none;z-index:40;transform:scaleX(-1)}',
+        '.tp-ris svg{display:block;width:100%;height:100%;overflow:visible}',
+        '.tp-ris .cb{fill:none;stroke:#6B4E3A;stroke-width:1.1;stroke-linecap:round;opacity:.35}',
+        '.tp-ris .lp .vd{fill:#6B4E3A;opacity:.18;transition:fill .9s,opacity .9s}',
+        '.tp-ris .lp .hl{opacity:0;transition:opacity 1.2s}',
+        '.tp-ris .lp.on .vd{opacity:.85}',
+        '.tp-ris .lp.on .hl{opacity:.22;animation:tpRis 3.6s ease-in-out infinite}',
+        '@keyframes tpRis{0%,100%{opacity:.22}50%{opacity:.08}}',
+        '@media (max-width:700px){.tp-ris{width:40px;opacity:.6}}',
+        '@media (prefers-reduced-motion:reduce){.tp-ris .lp.on .hl{animation:none}}'
+      ].join('');
+      document.head.appendChild(st);
+      if (getComputedStyle(document.body).position === 'static') document.body.style.position = 'relative';
+      var cont = document.createElement('div');
+      cont.className = 'tp-ris'; cont.setAttribute('aria-hidden', 'true');
+      var svg = document.createElementNS(NS, 'svg');
+      cont.appendChild(svg); document.body.appendChild(cont);
+      var el = function (n, a) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); return e; };
+      var colores = ['#E53935', '#43A047', '#FFC107'];   // los mismos de la guirnalda
+      var lamparas = [], largo = 0, actual = 0, altoArmado = 0;
+      var armar = function () {
+        svg.innerHTML = ''; lamparas = [];
+        cont.style.height = '0px';
+        var H = document.documentElement.scrollHeight, W = cont.offsetWidth || 90;
+        altoArmado = H; cont.style.height = H + 'px';
+        var Hs = H * 100 / W;
+        svg.setAttribute('viewBox', '0 0 100 ' + Hs);
+        // cable que baja en curvas suaves, como la enredadera
+        var d = 'M -10 -10', y = -10, x = -10, i = 0;
+        while (y < Hs) {
+          var ny = y + 150, nx = 20 + (i % 2 ? 22 : 4);
+          d += ' C ' + (x + 26) + ' ' + (y + 55) + ', ' + (nx + (i % 2 ? -18 : 18)) + ' ' + (ny - 65) + ', ' + nx + ' ' + ny;
+          x = nx; y = ny; i++;
+        }
+        var cable = el('path', { d: d, 'class': 'cb' }); svg.appendChild(cable);
+        largo = cable.getTotalLength();
+        var n = 0;
+        for (var L = 70; L < largo; L += 64) {
+          var p = cable.getPointAtLength(L);
+          var c = colores[n % colores.length];
+          var g = el('g', { 'class': 'lp', transform: 'translate(' + p.x + ',' + p.y + ')' });
+          g.appendChild(el('rect', { x: -1.6, y: -1, width: 3.2, height: 3.4, fill: '#3D2A1D', opacity: .5 }));
+          g.appendChild(el('ellipse', { 'class': 'hl', cx: 0, cy: 7, rx: 8, ry: 9, fill: c }));
+          var v = el('ellipse', { 'class': 'vd', cx: 0, cy: 7, rx: 3.6, ry: 5 });
+          v.dataset.c = c;
+          g.appendChild(v);
+          g.querySelector('.hl').style.animationDelay = ((n * .53) % 3.6).toFixed(2) + 's';
+          svg.appendChild(g); lamparas.push({ L: L, e: g, v: v }); n++;
+        }
+      };
+      var objetivo = function () { return Math.min(1, (window.scrollY + window.innerHeight * .85) / document.documentElement.scrollHeight); };
+      var pintar = function (f) {
+        var hasta = largo * f;
+        lamparas.forEach(function (l) {
+          var on = l.L < hasta;
+          if (on !== l.e.classList.contains('on')) {
+            l.e.classList.toggle('on', on);
+            l.v.style.fill = on ? l.v.dataset.c : '';
+          }
+        });
+      };
+      armar();
+      var espera;
+      window.addEventListener('resize', function () { clearTimeout(espera); espera = setTimeout(function () { armar(); pintar(actual); }, 250); });
+      window.addEventListener('load', function () { if (Math.abs(document.documentElement.scrollHeight - altoArmado) > 50) { armar(); pintar(actual); } });
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { pintar(1); return; }
+      var paso = function () {
+        actual += (objetivo() - actual) * .06;
+        pintar(actual);
+        requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrancar); else arrancar();
   }
 
   /* ---------- NOVIEMBRE: enredadera ---------- */
