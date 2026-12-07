@@ -729,7 +729,28 @@
     .rv { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
     .rv.in { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } }
-    </style>
+    
+    /* Dos caminos: empresas y encuentros */
+    .caminos { padding: 48px 0 8px; }
+    .caminos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .camino { display: flex; flex-direction: column; text-decoration: none; padding: 30px 30px 26px; border-radius: var(--radius); box-shadow: var(--shadow); transition: transform .25s ease; }
+    .camino:hover { transform: translateY(-3px); }
+    .camino h2 { font-size: 26px; line-height: 1.1; letter-spacing: -0.5px; margin: 0 0 10px; }
+    .camino p { font-size: 15px; line-height: 1.55; margin: 0 0 18px; }
+    .camino-link { margin-top: auto; font-weight: 700; font-size: 14px; }
+    .camino-empresas { background: var(--ink); color: var(--cream); }
+    .camino-empresas .eyebrow, .camino-empresas .camino-link { color: var(--gold); }
+    .camino-empresas p { color: rgba(252,250,245,0.82); }
+    .camino-encuentros { background: var(--cream-deep); color: var(--ink); }
+    .camino-encuentros p { color: var(--ink-soft); }
+    .camino-encuentros .camino-link { color: var(--wood); }
+    .camino:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .b2b-confianza { font-size: 14px; color: var(--ink); font-weight: 600; margin: 4px 0 20px; }
+    .b2b-info-box .b2b-confianza { color: var(--cream); }
+    .b2b-info-box .b2b-confianza span { color: var(--gold); }
+    .b2b-confianza span { display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 2px; color: var(--wine); margin-bottom: 4px; }
+    @media (max-width: 760px) { .caminos { padding: 32px 0 0; } .caminos-grid { grid-template-columns: 1fr; gap: 14px; } .camino { padding: 24px 22px 20px; } .camino h2 { font-size: 22px; } }
+</style>
 </head>
 
 <body>
@@ -738,8 +759,8 @@
         <div class="nav-container">
             <div class="logo"><a href="#inicio"><img src="logo.png" alt="Arcos V Logo"></a></div>
             <nav class="nav-links" id="navLinks">
+                <a href="empresas.html" class="nav-destacado" onclick="closeMenu()">Para empresas</a>
                 <a href="#encuentros" onclick="closeMenu()">Encuentros</a>
-                <a href="#organizar" onclick="closeMenu()">Organizá</a>
                 <span class="nav-item-drop">
                     <a href="tarifas-generales.html" class="nav-destacado nav-tarifas-label">Tarifas ▾</a>
                     <span class="nav-submenu">
@@ -774,22 +795,106 @@
                 <a href="locacion-para-producciones.html#mivictoria" class="hero-sello">Locación de la campaña de <strong>Mi Victoria</strong> →</a>
             </div>
             <div class="hero-buttons">
-                <a href="#encuentros" class="btn-primary">Descubrir experiencias</a>
-                <a href="#organizar" class="btn-secondary">Alquilar el espacio</a>
+                <a href="empresas.html" class="btn-primary">Alquilar para tu empresa</a>
+                <a href="#encuentros" class="btn-secondary">Ver encuentros abiertos</a>
             </div>
         </div>
     </div>
 
     <nav class="sumario">
         <div class="sumario-track">
-            <a href="#encuentros" class="sumario-item"><span class="sumario-num">01</span><span class="label">Encuentros</span></a>
-            <a href="#que-es" class="sumario-item"><span class="sumario-num">02</span><span class="label">Qué es</span></a>
-            <a href="#organizar" class="sumario-item"><span class="sumario-num">03</span><span class="label">Organizá</span></a>
+            <a href="#organizar" class="sumario-item"><span class="sumario-num">01</span><span class="label">Empresas</span></a>
+            <a href="#encuentros" class="sumario-item"><span class="sumario-num">02</span><span class="label">Encuentros</span></a>
+            <a href="#que-es" class="sumario-item"><span class="sumario-num">03</span><span class="label">Qué es</span></a>
             <a href="tarifas-generales.html" class="sumario-item sumario-tarifas"><span class="sumario-num">04</span><span class="label">Tarifas</span></a>
             <a href="#lo-que-paso" class="sumario-item"><span class="sumario-num">05</span><span class="label">Lo que pasó</span></a>
             <a href="#faq" class="sumario-item"><span class="sumario-num">06</span><span class="label">Preguntas</span></a>
         </div>
     </nav>
+
+    <section class="caminos" aria-label="Elegí por dónde seguir">
+        <div class="seccion-centrada caminos-grid">
+            <a class="camino camino-empresas" href="empresas.html">
+                <span class="eyebrow">Para empresas</span>
+                <h2>Capacitaciones, offsites y reuniones de equipo</h2>
+                <p>Un espacio a puertas cerradas, con setup a medida y bar propio durante toda la jornada.</p>
+                <span class="camino-link">Ver la propuesta para empresas →</span>
+            </a>
+            <a class="camino camino-encuentros" href="#encuentros">
+                <span class="eyebrow">Encuentros abiertos</span>
+                <h2>Talleres, catas y charlas para sumarte</h2>
+                <p>La agenda de lo que se viene en Arcos V, con cupos limitados.</p>
+                <span class="camino-link">Ver la agenda →</span>
+            </a>
+        </div>
+    </section>
+
+    <section id="organizar" style="background: var(--cream-deep);">
+        <div class="seccion-centrada">
+            <span class="eyebrow">Para empresas y equipos</span>
+            <h2 class="section-title">Tu equipo, fuera de la oficina</h2>
+            <p class="section-tagline">Un espacio a puertas cerradas en Núñez para capacitar, planificar y encontrarse, con jardín, luz natural y bar propio.</p>
+
+            <div class="b2b-layout">
+                <div class="b2b-info-box">
+                    <h2>Jornadas de trabajo con otro clima</h2>
+                    <p>Recibimos al equipo, armamos el espacio según el formato que necesites y nos ocupamos del bar durante toda la jornada, para que ustedes solo se concentren en el encuentro.</p>
+                    <ul>
+                        <li>Capacitaciones y offsites de equipo</li>
+                        <li>Reuniones de planificación y cierres de año</li>
+                        <li>Lanzamientos de producto y presentaciones de marca</li>
+                        <li>Team building y networking corporativo</li>
+                    </ul>
+                    <p class="b2b-confianza"><span>Ya eligieron Arcos V</span>Swiss Medical · Fundación FIC Argentina · Alcla</p>
+                    <div class="b2b-accion">
+                        <a class="btn-wine" href="empresas.html">Ver la propuesta para empresas →</a>
+                        <a class="btn-outline-dark" href="https://wa.me/5491162834000?text=Hola!%20Quiero%20consultar%20por%20el%20alquiler%20de%20Arcos%20V.%20%F0%9F%8C%B4" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+                    </div>
+                    <p class="b2b-accion-nota">Valores por hora, por media jornada y por jornada completa.</p>
+                    <p class="b2b-otras-modalidades">¿Das talleres o tenés una comunidad?</p>
+                    <div class="b2b-botones-tarifas">
+                        <a class="btn-outline-dark" href="tarifas-generales.html">Tarifas para talleres y encuentros →</a>
+                        <a class="btn-outline-dark" href="locacion-para-producciones.html">Locación para producciones →</a>
+                    </div>
+                </div>
+
+                <div class="espacio-detalles">
+                    <img src="alcla-oct26-grupo.webp" class="foto-jardin" loading="lazy" alt="Equipo de Alcla en una jornada de trabajo en Arcos V">
+                    <div style="background: white; padding: 26px; border-radius: var(--radius); box-shadow: var(--shadow);">
+                        <h4 style="font-size: 18px; margin-bottom: 10px; font-weight: 500;">El espacio incluye</h4>
+                        <p style="font-size: 14px; color: var(--ink-soft); line-height: 1.6;">Ubicación estratégica en Núñez, CABA.<br>Jardín e interiores con luz natural.<br>Setup flexible para capacitación, catas o living.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 50px;">
+                <h4 style="font-size: 20px; text-align: center; margin-bottom: 8px; font-weight: 500;">Opiniones en Google</h4>
+                <p style="text-align: center; margin-bottom: 24px; font-size: 14px; color: var(--ink-soft);">
+                    <a class="testi-link" href="https://www.google.com/maps/place/ARCOS+V/@-34.5524075,-58.4635124,17z/data=!3m1!4b1!4m6!3m5!1s0x95bcb50f631272c9:0x79ac6cce1fb29c25!8m2!3d-34.5524119!4d-58.4609375" target="_blank" rel="noopener">Ver todas las reseñas en Google →</a>
+                </p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                    <div class="testi-card">
+                        <div class="testi-stars">★★★★★</div>
+                        <p class="testi-text">"Hermoso lugar para eventos! Súper cálido, muy bien decorado y súper cómodo. Es fabuloso! Ya organicé 2 eventos de catas de vino allí y voy por el tercero! La atención de las chicas es un mil!!! Son súper atentas y están en cada detalle!!"</p>
+                        <p class="testi-name">Valeria González — Local Guide, Google</p>
+                    </div>
+                    <div class="testi-card">
+                        <div class="testi-stars">★★★★★</div>
+                        <p class="testi-text">"Hermoso lugar para realizar eventos. Muy atentas las chicas a lo que necesitábamos nosotras, ya estamos coordinando para repetir…"</p>
+                        <p class="testi-name">Sol Giaccone — Local Guide, Google</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px; text-align: center;">
+                <p style="margin-bottom:15px; color: var(--ink-soft); font-weight: 500;">Ubicación: Arcos 2952, Núñez, CABA.</p>
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3286.189686001097!2d-58.46162382425983!3d-34.542846872958316!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcb6a218524021%3A0x6b1c09d57a4e69b5!2sArcos%202952%2C%20C1429%20CABA!5e0!3m2!1ses-419!2sar!4v1717600000000!5m2!1ses-419!2sar"
+                    width="100%" height="320" style="border:0; border-radius:12px; box-shadow: var(--shadow);"
+                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
 
     <section id="encuentros">
         <div class="seccion-centrada">
@@ -884,71 +989,6 @@
         </div>
     </section>
 
-    <section id="organizar" style="background: var(--cream-deep);">
-        <div class="seccion-centrada">
-            <span class="eyebrow">Para marcas y equipos</span>
-            <h2 class="section-title">Organizá tu experiencia</h2>
-            <p class="section-tagline">El punto donde el diseño boutique se encuentra con tu proyecto.</p>
-
-            <div class="b2b-layout">
-                <div class="b2b-info-box">
-                    <h2>¿Tenés una comunidad, marca o proyecto?</h2>
-                    <p>Arcos V es un refugio a puertas cerradas diseñado para dictar tus talleres, lanzar productos, armar reuniones de equipo o dictar cursos en un entorno premium.</p>
-                    <ul>
-                        <li>Capacitaciones y offsites de equipo</li>
-                        <li>Lanzamientos de producto y presentaciones de marca</li>
-                        <li>Team building y networking corporativo</li>
-                        <li>Cursos, talleres y catas a puertas cerradas</li>
-                    </ul>
-                    <div class="b2b-accion">
-                        <a class="btn-wine" href="tarifas-generales.html">Ver tarifas y modalidades →</a>
-                        <a class="btn-outline-dark" href="https://wa.me/5491162834000?text=Hola!%20Quiero%20consultar%20por%20el%20alquiler%20de%20Arcos%20V.%20%F0%9F%8C%B4" target="_blank" rel="noopener">Consultar por WhatsApp</a>
-                    </div>
-                    <p class="b2b-accion-nota">Valores por hora, por media jornada y por jornada completa, con precios especiales para actividades semanales.</p>
-                    <p class="b2b-otras-modalidades">Otras modalidades</p>
-                    <div class="b2b-botones-tarifas">
-                        <a class="btn-outline-dark" href="empresas.html">Alquiler para empresas →</a>
-                        <a class="btn-outline-dark" href="locacion-para-producciones.html">Locación para producciones →</a>
-                    </div>
-                </div>
-
-                <div class="espacio-detalles">
-                    <img src="hero-4.webp" class="foto-jardin" alt="Jardín exclusivo Arcos V">
-                    <div style="background: white; padding: 26px; border-radius: var(--radius); box-shadow: var(--shadow);">
-                        <h4 style="font-size: 18px; margin-bottom: 10px; font-weight: 500;">El espacio incluye</h4>
-                        <p style="font-size: 14px; color: var(--ink-soft); line-height: 1.6;">Ubicación estratégica en Núñez, CABA.<br>Jardín e interiores con luz natural.<br>Setup flexible para capacitación, catas o living.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div style="margin-top: 50px;">
-                <h4 style="font-size: 20px; text-align: center; margin-bottom: 8px; font-weight: 500;">Opiniones en Google</h4>
-                <p style="text-align: center; margin-bottom: 24px; font-size: 14px; color: var(--ink-soft);">
-                    <a class="testi-link" href="https://www.google.com/maps/place/ARCOS+V/@-34.5524075,-58.4635124,17z/data=!3m1!4b1!4m6!3m5!1s0x95bcb50f631272c9:0x79ac6cce1fb29c25!8m2!3d-34.5524119!4d-58.4609375" target="_blank" rel="noopener">Ver todas las reseñas en Google →</a>
-                </p>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
-                    <div class="testi-card">
-                        <div class="testi-stars">★★★★★</div>
-                        <p class="testi-text">"Hermoso lugar para eventos! Súper cálido, muy bien decorado y súper cómodo. Es fabuloso! Ya organicé 2 eventos de catas de vino allí y voy por el tercero! La atención de las chicas es un mil!!! Son súper atentas y están en cada detalle!!"</p>
-                        <p class="testi-name">Valeria González — Local Guide, Google</p>
-                    </div>
-                    <div class="testi-card">
-                        <div class="testi-stars">★★★★★</div>
-                        <p class="testi-text">"Hermoso lugar para realizar eventos. Muy atentas las chicas a lo que necesitábamos nosotras, ya estamos coordinando para repetir…"</p>
-                        <p class="testi-name">Sol Giaccone — Local Guide, Google</p>
-                    </div>
-                </div>
-            </div>
-
-            <div style="margin-top: 40px; text-align: center;">
-                <p style="margin-bottom:15px; color: var(--ink-soft); font-weight: 500;">Ubicación: Arcos 2952, Núñez, CABA.</p>
-                <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3286.189686001097!2d-58.46162382425983!3d-34.542846872958316!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcb6a218524021%3A0x6b1c09d57a4e69b5!2sArcos%202952%2C%20C1429%20CABA!5e0!3m2!1ses-419!2sar!4v1717600000000!5m2!1ses-419!2sar"
-                    width="100%" height="320" style="border:0; border-radius:12px; box-shadow: var(--shadow);"
-                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            </div>
-        </div>
-    </section>
 
     <section id="lo-que-paso">
         <div class="seccion-centrada">
