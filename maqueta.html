@@ -76,14 +76,15 @@ h1{font-family:var(--display); font-weight:700; font-size:clamp(1.35rem,3.5vw,1.
 footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-items:center; gap:10px}
 .controls{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px 12px; max-width:100%}
 .seg{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:5px; max-width:100%}
-.seg button, #btn-vista{
+.seg-label{align-self:center; padding:0 4px 0 8px; font:600 .85rem var(--body); color:var(--muted)}
+.seg button, #btn-vista, #btn-gente{
   font:600 .92rem var(--body); color:var(--fg); background:transparent; border:0;
   padding:9px 16px; border-radius:4px; cursor:pointer;
 }
-#btn-vista{border:1px solid var(--line); background:var(--panel)}
-.seg button:hover, #btn-vista:hover{background:var(--line)}
+#btn-vista, #btn-gente{border:1px solid var(--line); background:var(--panel)}
+.seg button:hover, #btn-vista:hover, #btn-gente:hover{background:var(--line)}
 .seg button[aria-pressed="true"]{background:var(--accent); color:var(--accent-fg)}
-.seg button:focus-visible, #btn-vista:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.seg button:focus-visible, #btn-vista:focus-visible, #btn-gente:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 .nota{margin:0; color:var(--muted); font-size:.78rem; text-align:center}
 #caption{margin:0; color:var(--muted); font-size:.9rem; text-align:center; min-height:1.3em}
 @media (max-width:480px){ .seg button{padding:9px 12px} }
@@ -116,11 +117,20 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
       <button id="btn-mesas" type="button" data-layout="mesas" aria-pressed="false">Mesas de trabajo</button>
       <button id="btn-libre" type="button" data-layout="libre" aria-pressed="false">Formato libre</button>
     </div>
-    <div class="seg" role="group" aria-label="Cantidad de gente">
+    <div class="seg" id="seg-modo" role="group" aria-label="Cantidad de gente">
       <button id="btn-comoda" type="button" data-mode="comoda" aria-pressed="true">Cómoda</button>
       <button id="btn-max" type="button" data-mode="max" aria-pressed="false">Máxima</button>
     </div>
+    <div class="seg" id="seg-mesas" role="group" aria-label="Cantidad de mesas" hidden>
+      <span class="seg-label">Mesas:</span>
+      <button type="button" data-count="2" aria-pressed="false">2</button>
+      <button type="button" data-count="3" aria-pressed="false">3</button>
+      <button type="button" data-count="4" aria-pressed="true">4</button>
+      <button type="button" data-count="5" aria-pressed="false">5</button>
+      <button type="button" data-count="6" aria-pressed="false">6</button>
+    </div>
     <button id="btn-vista" type="button" aria-pressed="false">Ver desde arriba</button>
+    <button id="btn-gente" class="btn-extra" type="button" aria-pressed="true">Ocultar gente</button>
   </div>
   <p id="caption" aria-live="polite"></p>
   <p class="nota">Las mesas y sillas se sacan o se reacomodan: armamos la sala según lo que necesite tu actividad.<br>Maqueta ilustrativa, con medidas aproximadas.</p>
@@ -381,6 +391,7 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
   wallFace(RW, ZK, RW, ZR + 1.5, 3, 3, [], whiteWall);
 
   // ---------- Muebles ----------
+  var MUEBLE = 0.9;                   // sillas y mesas un poco más chicas que la medida real, para que se vea el aire de la sala
   var gSeat = new THREE.BoxGeometry(0.42, 0.04, 0.42);
   var gBack = new THREE.BoxGeometry(0.42, 0.38, 0.04);
   var gLeg  = new THREE.CylinderGeometry(0.015, 0.015, 0.44, 6);
@@ -391,6 +402,65 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
     [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(p){ part(gLeg, metalMat, p[0] * 0.18, 0.22, p[1] * 0.18, g); });
     return g;
   }
+  // Personas sentadas (miran hacia +z local, como la silla)
+  var skinMats = [0xe8c4a0, 0xc99a74, 0x9a6b4a, 0xf0d2b6, 0x7a5236].map(function(c){ return std(c, 0.8); });
+  var shirtMats = [0x2f6f8f, 0xb5523b, 0xd9a441, 0x5b7f4a, 0x8a5a8c, 0xe8e2d0, 0x3d4f7a, 0xc77d6a].map(function(c){ return std(c, 0.85); });
+  var pantMats = [0x2b3a55, 0x3a3a3a, 0x6b5a45, 0x45524a].map(function(c){ return std(c, 0.85); });
+  var hairMats = [0x2a1c14, 0x5a3a22, 0x111111, 0x8a6a3a, 0xa9a39a].map(function(c){ return std(c, 0.9); });
+  var gThigh = new THREE.BoxGeometry(0.34, 0.13, 0.44), gShin = new THREE.BoxGeometry(0.11, 0.46, 0.12);
+  var gFoot = new THREE.BoxGeometry(0.1, 0.06, 0.2), gTorso = new THREE.BoxGeometry(0.36, 0.5, 0.22);
+  var gArm = new THREE.BoxGeometry(0.08, 0.3, 0.1), gFore = new THREE.BoxGeometry(0.08, 0.08, 0.3);
+  var gHead = new THREE.SphereGeometry(0.1, 14, 10), gHair = new THREE.SphereGeometry(0.106, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.55);
+  function makePerson(n){
+    var g = new THREE.Group();
+    var skin = skinMats[n % skinMats.length], shirt = shirtMats[(n * 3) % shirtMats.length];
+    var pant = pantMats[(n * 5) % pantMats.length], hair = hairMats[(n * 7) % hairMats.length];
+    part(gThigh, pant, 0, 0.55, 0.03, g);
+    [-0.09, 0.09].forEach(function(x){
+      part(gShin, pant, x, 0.25, 0.22, g);
+      part(gFoot, blackMat, x, 0.03, 0.28, g);
+    });
+    part(gTorso, shirt, 0, 0.86, -0.08, g);
+    [-0.22, 0.22].forEach(function(x){
+      part(gArm, shirt, x, 0.94, -0.06, g);
+      part(gFore, skin, x * 0.9, 0.72, 0.06, g);
+    });
+    part(new THREE.CylinderGeometry(0.045, 0.05, 0.08, 8), skin, 0, 1.14, -0.07, g);
+    part(gHead, skin, 0, 1.26, -0.06, g);
+    var h = part(gHair, hair, 0, 1.275, -0.075, g);
+    h.rotation.x = -0.35;
+    return g;
+  }
+
+  // Personas caminando: piernas y brazos se balancean desde la cadera y el hombro
+  var gLegW = new THREE.BoxGeometry(0.12, 0.8, 0.13), gShoe = new THREE.BoxGeometry(0.11, 0.06, 0.22);
+  var gTorsoW = new THREE.BoxGeometry(0.36, 0.56, 0.22), gArmW = new THREE.BoxGeometry(0.08, 0.42, 0.1);
+  var gHand = new THREE.BoxGeometry(0.07, 0.2, 0.08);
+  function makeWalker(n){
+    var g = new THREE.Group(), legs = [], arms = [];
+    var skin = skinMats[(n + 2) % skinMats.length], shirt = shirtMats[(n * 3 + 1) % shirtMats.length];
+    var pant = pantMats[(n * 5 + 1) % pantMats.length], hair = hairMats[(n * 7 + 3) % hairMats.length];
+    [-0.09, 0.09].forEach(function(x){
+      var l = new THREE.Group(); l.position.set(x, 0.86, 0); g.add(l);
+      part(gLegW, pant, 0, -0.4, 0, l);
+      part(gShoe, blackMat, 0, -0.83, 0.04, l);
+      legs.push(l);
+    });
+    part(gTorsoW, shirt, 0, 1.14, 0, g);
+    [-0.23, 0.23].forEach(function(x){
+      var a = new THREE.Group(); a.position.set(x, 1.38, 0); g.add(a);
+      part(gArmW, shirt, 0, -0.21, 0, a);
+      part(gHand, skin, 0, -0.5, 0, a);
+      arms.push(a);
+    });
+    part(new THREE.CylinderGeometry(0.045, 0.05, 0.08, 8), skin, 0, 1.45, 0, g);
+    part(gHead, skin, 0, 1.57, 0.01, g);
+    var h = part(gHair, hair, 0, 1.585, -0.01, g);
+    h.rotation.x = -0.35;
+    scene.add(g);
+    return {g: g, legs: legs, arms: arms};
+  }
+
   var gTop = new THREE.BoxGeometry(1.8, 0.05, 0.7);
   var gTLeg = new THREE.BoxGeometry(0.04, 0.72, 0.04);
   function makeTable(){               // mesa plegable 1,80 x 0,70, largo sobre x
@@ -422,7 +492,7 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
     part(new THREE.SphereGeometry(0.18, 12, 10), greens[0], -0.1, 1.25, -0.04, g);
     g.position.set(x, 0, z); g.scale.setScalar(k); scene.add(g);
   }
-  function fixedChair(x, z, r){ var c = makeChair(); c.position.set(x, 0, z); c.rotation.y = r; scene.add(c); }
+  function fixedChair(x, z, r){ var c = makeChair(); c.position.set(x, 0, z); c.rotation.y = r; c.scale.setScalar(MUEBLE); scene.add(c); }
   function sign(x, y, z, ry, w){
     var m = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 0.375), std(0xffffff, 0.8, {map: signTex}));
     m.position.set(x, y, z); m.rotation.y = ry; scene.add(m);
@@ -504,14 +574,47 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
   // ---------- Piezas móviles de la sala taller ----------
   var N_CHAIRS = 42;
   var chairs = [], tables = [], movers = [];
-  function register(obj, list){
+  function register(obj, list, base){
+    obj.userData.base = base || 1;
     obj.userData.t = {x: 0, z: 0, r: 0, s: 0};
     obj.scale.setScalar(0.0001);
     scene.add(obj); list.push(obj); movers.push(obj);
   }
   var i;
-  for (i = 0; i < N_CHAIRS; i++) register(makeChair(), chairs);
-  for (i = 0; i < 6; i++) register(makeTable(), tables);
+  var people = [];
+  for (i = 0; i < N_CHAIRS; i++){
+    var ch = makeChair();
+    if ((i * 7 + 2) % 10 < 5){          // más o menos la mitad de las sillas, con alguien sentado
+      var pe = makePerson(i); ch.add(pe); people.push(pe);
+    }
+    register(ch, chairs, MUEBLE);
+  }
+  for (i = 0; i < 6; i++) register(makeTable(), tables, MUEBLE);
+
+  // Recorridos de la gente que camina (elipses: centro, radios, velocidad, fase). sala: solo en formato libre
+  var walkers = [
+    {cx: 1.6, cz: 7.8, a: 0.6, b: 1.4, v: 0.45, f: 0, sala: false},     // recepción
+    {cx: 4.2, cz: 9.0, a: 0.6, b: 0.5, v: -0.35, f: 1.5, sala: false},  // bar
+    {cx: 3.4, cz: 2.4, a: 1.7, b: 0.9, v: 0.5, f: 0, sala: true},      // sala taller
+    {cx: 3.4, cz: 2.4, a: 1.7, b: 0.9, v: 0.5, f: 2.1, sala: true},
+    {cx: 3.4, cz: 2.4, a: 1.7, b: 0.9, v: -0.42, f: 4.0, sala: true}
+  ].map(function(w, n){ var m = makeWalker(n); for (var k in m) w[k] = m[k]; return w; });
+  var genteOn = true;
+  function updateWalkers(now){
+    walkers.forEach(function(w){
+      w.g.visible = genteOn && (!w.sala || current === 'libre');
+      if (!w.g.visible) return;
+      var r = (w.a + w.b) / 2, ang = w.f + (reduceMotion ? 0 : now * w.v / r);
+      var x = w.cx + w.a * Math.cos(ang), z = w.cz + w.b * Math.sin(ang);
+      var dir = w.v >= 0 ? 1 : -1;
+      var dx = -w.a * Math.sin(ang) * dir, dz = w.b * Math.cos(ang) * dir;
+      w.g.position.set(x, 0, z);
+      w.g.rotation.y = Math.atan2(dx, dz);
+      var sw = reduceMotion ? 0 : Math.sin(now * 6 + w.f) * 0.45;
+      w.legs[0].rotation.x = sw; w.legs[1].rotation.x = -sw;
+      w.arms[0].rotation.x = -sw * 0.8; w.arms[1].rotation.x = sw * 0.8;
+    });
+  }
   var tv = makeTV(); register(tv, []);
 
   function P(x, z, r){ return {x: x, z: z, r: r || 0, s: 1}; }
@@ -534,15 +637,26 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
     },
     mesas: {
       caption: {
-        max: 'Mesas de trabajo, capacidad máxima: 2 filas de 3 mesas juntas, 36 lugares.',
-        comoda: 'Mesas de trabajo cómodas: 4 mesas separadas de 6 lugares, 24 personas, con paso libre alrededor.'
+        2: 'Mesas de trabajo: 2 mesas separadas de 6 lugares, 12 personas.',
+        3: 'Mesas de trabajo: 3 mesas separadas de 6 lugares, 18 personas.',
+        4: 'Mesas de trabajo cómodas: 4 mesas separadas de 6 lugares, 24 personas, con paso libre alrededor.',
+        5: 'Mesas de trabajo: 5 mesas (3 juntas y 2 separadas), 30 personas.',
+        6: 'Mesas de trabajo, capacidad máxima: 2 filas de 3 mesas juntas, 36 lugares.'
       },
-      build: function(mode){
+      build: function(){
         var c = [], t = [];
-        var xs = mode === 'max' ? [1.2, 3.05, 4.9] : [1.7, 4.5];
+        var SEP = [1.7, 4.5], JUNTAS = [1.4, 3.05, 4.7];
+        var filas = {
+          2: [[2.2, SEP]],
+          3: [[1.2, SEP], [3.2, [3.1]]],
+          4: [[1.2, SEP], [3.2, SEP]],
+          5: [[1.2, JUNTAS], [3.2, SEP]],
+          6: [[1.2, JUNTAS], [3.2, JUNTAS]]
+        }[tableCount];
         var ds = [-0.6, 0, 0.6];
-        [1.2, 3.2].forEach(function(z){
-          xs.forEach(function(x){
+        filas.forEach(function(f){
+          var z = f[0];
+          f[1].forEach(function(x){
             t.push(P(x, z, 0));
             ds.forEach(function(dx){
               c.push(P(x + dx, z - 0.39, FACE.pz));   // mesa + sillas = 1,20 m, 3 baldosas
@@ -565,14 +679,14 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
       }
     }
   };
-  var current = 'auditorio', mode = 'comoda';
+  var current = 'auditorio', mode = 'comoda', tableCount = 4;
 
   var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var switchTime = 0;
   function assign(list, targets){
     list.forEach(function(o, i){
       var t = targets[i];
-      if (t){ o.userData.t = {x: t.x, z: t.z, r: t.r, s: 1}; }
+      if (t){ o.userData.t = {x: t.x, z: t.z, r: t.r, s: o.userData.base || 1}; }
       else  { o.userData.t.s = 0; }
       o.userData.delay = reduceMotion ? 0 : i * 0.018;
     });
@@ -590,7 +704,12 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
         o.visible = t.s > 0;
       });
     }
-    document.getElementById('caption').textContent = lay.caption[mode];
+    document.getElementById('caption').textContent = name === 'mesas' ? lay.caption[tableCount] : lay.caption[mode];
+    document.getElementById('seg-modo').hidden = name === 'mesas';
+    document.getElementById('seg-mesas').hidden = name !== 'mesas';
+    document.querySelectorAll('[data-count]').forEach(function(btn){
+      btn.setAttribute('aria-pressed', +btn.dataset.count === tableCount ? 'true' : 'false');
+    });
     document.querySelectorAll('[data-layout]').forEach(function(btn){
       btn.setAttribute('aria-pressed', btn.dataset.layout === name ? 'true' : 'false');
     });
@@ -603,6 +722,17 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
   });
   document.querySelectorAll('[data-layout]').forEach(function(btn){
     btn.addEventListener('click', function(){ setLayout(btn.dataset.layout); });
+  });
+  document.querySelectorAll('[data-count]').forEach(function(btn){
+    btn.addEventListener('click', function(){ tableCount = +btn.dataset.count; setLayout('mesas'); });
+  });
+  var btnGente = document.getElementById('btn-gente');
+  btnGente.addEventListener('click', function(){
+    var on = btnGente.getAttribute('aria-pressed') !== 'true';
+    btnGente.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btnGente.textContent = on ? 'Ocultar gente' : 'Mostrar gente';
+    people.forEach(function(p){ p.visible = on; });
+    genteOn = on;
   });
 
   // ---------- Cámara orbital ----------
@@ -727,6 +857,7 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
       orbit.phi += (phiGoal - orbit.phi) * (1 - Math.exp(-dt * 5));
       if (Math.abs(phiGoal - orbit.phi) < 0.003){ orbit.phi = phiGoal; phiGoal = null; }
     }
+    updateWalkers(now);
     placeCamera();
     renderer.render(scene, camera);
     requestAnimationFrame(frame);
