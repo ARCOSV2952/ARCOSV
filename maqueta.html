@@ -596,6 +596,8 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
 
   // Recorridos de la gente que camina (elipses: centro, radios, velocidad, fase). sala: solo en formato libre
   var walkers = [
+    {cx: 1.6, cz: 7.8, a: 0.6, b: 1.4, v: 0.45, f: 0, sala: false},     // recepción
+    {cx: 4.2, cz: 9.0, a: 0.6, b: 0.5, v: -0.35, f: 1.5, sala: false},  // bar
     {cx: 3.4, cz: 2.4, a: 1.7, b: 0.9, v: 0.5, f: 0, sala: true},      // sala taller
     {cx: 3.4, cz: 2.4, a: 1.7, b: 0.9, v: 0.5, f: 2.1, sala: true},
     {cx: 3.4, cz: 2.4, a: 1.7, b: 0.9, v: -0.42, f: 4.0, sala: true}
@@ -639,7 +641,7 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
     mesas: {
       caption: {
         2: 'Mesas de trabajo: 2 mesas separadas de 6 lugares, 12 personas.',
-        3: 'Mesas de trabajo: 3 mesas separadas de 6 lugares, 18 personas.',
+        3: 'Mesas de trabajo: 3 mesas juntas en una sola fila, una mesa larga para 18 personas.',
         4: 'Mesas de trabajo cómodas: 4 mesas separadas de 6 lugares, 24 personas, con paso libre alrededor.',
         5: 'Mesas de trabajo: 5 mesas (3 juntas y 2 separadas), 30 personas.',
         6: 'Mesas de trabajo, capacidad máxima: 2 filas de 3 mesas juntas, 36 lugares.'
@@ -649,7 +651,7 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
         var SEP = [1.7, 4.5], JUNTAS = [1.4, 3.05, 4.7];
         var filas = {
           2: [[2.2, SEP]],
-          3: [[1.2, SEP], [3.2, [3.1]]],
+          3: [[2.2, JUNTAS]],
           4: [[1.2, SEP], [3.2, SEP]],
           5: [[1.2, JUNTAS], [3.2, SEP]],
           6: [[1.2, JUNTAS], [3.2, JUNTAS]]
