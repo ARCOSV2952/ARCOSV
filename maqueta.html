@@ -129,6 +129,10 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
       <button type="button" data-count="5" aria-pressed="false">5</button>
       <button type="button" data-count="6" aria-pressed="false">6</button>
     </div>
+    <div class="seg" id="seg-orient" role="group" aria-label="Orientación de las mesas" hidden>
+      <button type="button" data-orient="ancho" aria-pressed="true">A lo ancho</button>
+      <button type="button" data-orient="jardin" aria-pressed="false">Hacia el jardín</button>
+    </div>
     <button id="btn-vista" type="button" aria-pressed="false">Ver desde arriba</button>
     <button id="btn-gente" class="btn-extra" type="button" aria-pressed="true">Ocultar gente</button>
   </div>
@@ -754,8 +758,37 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
         5: 'Mesas de trabajo: 5 mesas (3 juntas y 2 separadas), 30 personas.',
         6: 'Mesas de trabajo, capacidad máxima: 2 filas de 3 mesas juntas, 36 lugares.'
       },
+      captionJardin: {
+        2: 'Mesas hacia el jardín: 2 mesas juntas a lo largo, 12 personas.',
+        3: 'Mesas hacia el jardín: 3 mesas (2 juntas y 1 suelta), 18 personas.',
+        4: 'Mesas hacia el jardín: 2 filas de 2 mesas juntas, 24 personas.',
+        5: 'Mesas hacia el jardín: 2 filas de 2 mesas juntas y 1 suelta, 30 personas.',
+        6: 'Mesas hacia el jardín, capacidad máxima: 3 filas de 2 mesas juntas, 36 personas.'
+      },
       build: function(){
         var c = [], t = [];
+        if (orient === 'jardin'){             // mesas perpendiculares a los ventanales, unidas de a dos a lo largo
+          var cols = TVPOS.x < 3 ? [1.6, 3.4, 5.2] : [1.25, 3.15, 5.05];
+          var PAR = [1.39, 3.01], SUELTA = [1.39];
+          var col = {
+            2: [[cols[1], PAR]],
+            3: [[cols[0] + 0.9, PAR], [cols[2] - 0.9, SUELTA]],
+            4: [[cols[0] + 0.9, PAR], [cols[2] - 0.9, PAR]],
+            5: [[cols[0], PAR], [cols[1], PAR], [cols[2], SUELTA]],
+            6: [[cols[0], PAR], [cols[1], PAR], [cols[2], PAR]]
+          }[tableCount];
+          col.forEach(function(f){
+            var x = f[0];
+            f[1].forEach(function(z){
+              t.push(P(x, z, Math.PI / 2));
+              [-0.6, 0, 0.6].forEach(function(dz){
+                c.push(P(x - 0.39, z + dz, FACE.px));
+                c.push(P(x + 0.39, z + dz, FACE.nx));
+              });
+            });
+          });
+          return {chairs: c, tables: t, tv: TVPOS};
+        }
         var SEP = [1.7, 4.5], JUNTAS = [1.4, 3.05, 4.7];
         var filas = {
           2: [[2.2, SEP]],
@@ -790,7 +823,7 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
       }
     }
   };
-  var current = 'auditorio', mode = 'comoda', tableCount = 4;
+  var current = 'auditorio', mode = 'comoda', tableCount = 4, orient = 'ancho';
 
   var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var switchTime = 0;
@@ -815,7 +848,9 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
         o.visible = t.s > 0;
       });
     }
-    document.getElementById('caption').textContent = name === 'mesas' ? lay.caption[tableCount] : lay.caption[mode];
+    document.getElementById('caption').textContent = name === 'mesas' ? (orient === 'jardin' ? lay.captionJardin : lay.caption)[tableCount] : lay.caption[mode];
+    document.getElementById('seg-orient').hidden = name !== 'mesas';
+    document.querySelectorAll('[data-orient]').forEach(function(btn){ btn.setAttribute('aria-pressed', btn.dataset.orient === orient ? 'true' : 'false'); });
     document.getElementById('seg-modo').hidden = name === 'mesas';
     document.getElementById('seg-mesas').hidden = name !== 'mesas';
     document.querySelectorAll('[data-count]').forEach(function(btn){
@@ -836,6 +871,9 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
   });
   document.querySelectorAll('[data-count]').forEach(function(btn){
     btn.addEventListener('click', function(){ tableCount = +btn.dataset.count; setLayout('mesas'); });
+  });
+  document.querySelectorAll('[data-orient]').forEach(function(btn){
+    btn.addEventListener('click', function(){ orient = btn.dataset.orient; setLayout('mesas'); });
   });
   var btnGente = document.getElementById('btn-gente');
   btnGente.addEventListener('click', function(){
