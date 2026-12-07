@@ -407,18 +407,23 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
   var skinMats = [0xe8c4a0, 0xc99a74, 0x9a6b4a, 0xf0d2b6, 0x7a5236].map(function(c){ return std(c, 0.8); });
   var shirtMats = [0x2f6f8f, 0xb5523b, 0xd9a441, 0x5b7f4a, 0x8a5a8c, 0xe8e2d0, 0x3d4f7a, 0xc77d6a].map(function(c){ return std(c, 0.85); });
   var pantMats = [0x2b3a55, 0x3a3a3a, 0x6b5a45, 0x45524a].map(function(c){ return std(c, 0.85); });
+  var skirtMats = [0x8c3b4a, 0x2f5d6b, 0xc98a3a, 0x5b4a7a, 0x3f6a4a, 0xb5684f].map(function(c){ return std(c, 0.85); });
+  var gLongHair = new THREE.BoxGeometry(0.22, 0.28, 0.08);
   var hairMats = [0x2a1c14, 0x5a3a22, 0x111111, 0x8a6a3a, 0xa9a39a].map(function(c){ return std(c, 0.9); });
   var gThigh = new THREE.BoxGeometry(0.34, 0.13, 0.44), gShin = new THREE.BoxGeometry(0.11, 0.54, 0.12);
   var gFoot = new THREE.BoxGeometry(0.1, 0.06, 0.2), gTorso = new THREE.BoxGeometry(0.36, 0.5, 0.22);
   var gArm = new THREE.BoxGeometry(0.08, 0.3, 0.1), gFore = new THREE.BoxGeometry(0.08, 0.08, 0.3);
   var gHead = new THREE.SphereGeometry(0.1, 14, 10), gHair = new THREE.SphereGeometry(0.106, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.55);
+  var nPerson = 0;
   function makePerson(n){
-    var g = new THREE.Group();
+    var g = new THREE.Group(), mujer = nPerson++ % 2 === 0;
     var skin = skinMats[n % skinMats.length], shirt = shirtMats[(n * 3) % shirtMats.length];
     var pant = pantMats[(n * 5) % pantMats.length], hair = hairMats[(n * 7) % hairMats.length];
-    part(gThigh, pant, 0, 0.55, 0.03, g);
+    var skirt = skirtMats[n % skirtMats.length];
+    if (mujer) part(new THREE.BoxGeometry(0.38, 0.14, 0.46), skirt, 0, 0.55, 0.04, g);   // pollera
+    else part(gThigh, pant, 0, 0.55, 0.03, g);
     [-0.09, 0.09].forEach(function(x){
-      part(gShin, pant, x, 0.21, 0.22, g);
+      part(gShin, mujer ? skin : pant, x, 0.21, 0.22, g);
       part(gFoot, blackMat, x, -0.05, 0.28, g);
     });
     part(gTorso, shirt, 0, 0.86, -0.08, g);
@@ -430,6 +435,7 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
     part(gHead, skin, 0, 1.26, -0.06, g);
     var h = part(gHair, hair, 0, 1.275, -0.075, g);
     h.rotation.x = -0.35;
+    if (mujer) part(gLongHair, hair, 0, 1.17, -0.13, g);                  // pelo largo
     g.scale.set(0.78, 0.85, 0.78);      // más finitos y bajos, para que no achiquen la sala
     g.position.set(0, 0.07, -0.04);     // así siguen apoyados en el asiento
     return g;
@@ -443,9 +449,11 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
     var g = new THREE.Group(), legs = [], arms = [];
     var skin = skinMats[(n + 2) % skinMats.length], shirt = shirtMats[(n * 3 + 1) % shirtMats.length];
     var pant = pantMats[(n * 5 + 1) % pantMats.length], hair = hairMats[(n * 7 + 3) % hairMats.length];
+    var mujer = n % 2 === 0;
+    if (mujer) part(new THREE.CylinderGeometry(0.17, 0.25, 0.4, 16), skirtMats[(n * 2 + 1) % skirtMats.length], 0, 0.68, 0, g);   // pollera
     [-0.09, 0.09].forEach(function(x){
       var l = new THREE.Group(); l.position.set(x, 0.86, 0); g.add(l);
-      part(gLegW, pant, 0, -0.4, 0, l);
+      part(gLegW, mujer ? skin : pant, 0, -0.4, 0, l);
       part(gShoe, blackMat, 0, -0.83, 0.04, l);
       legs.push(l);
     });
@@ -460,6 +468,7 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
     part(gHead, skin, 0, 1.57, 0.01, g);
     var h = part(gHair, hair, 0, 1.585, -0.01, g);
     h.rotation.x = -0.35;
+    if (mujer) part(gLongHair, hair, 0, 1.47, -0.07, g);                  // pelo largo
     g.scale.setScalar(0.72);            // más bajitos, en proporción con los muebles
     scene.add(g);
     return {g: g, legs: legs, arms: arms};
@@ -610,6 +619,7 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
   var walkers = [
     {cx: 1.6, cz: 7.8, a: 0.6, b: 1.4, v: 0.45, f: 0, sala: false, meet: {x: 2.75, z: 9.45, r: Math.PI / 2}},   // recepción
     {cx: 4.2, cz: 9.0, a: 0.6, b: 0.5, v: -0.35, f: 1.5, sala: false, meet: {x: 3.65, z: 9.45, r: -Math.PI / 2}}, // bar
+    {cx: 5.6, cz: 9.3, a: 0.6, b: 0.35, v: 0.3, f: 3.0, sala: false, meet: {x: 3.2, z: 8.95, r: 0}},              // bar, la tercera de la charla
     {cx: 3.4, cz: 2.4, a: 1.7, b: 0.9, v: 0.5, f: 0, sala: true},      // sala taller
     {cx: 3.4, cz: 2.4, a: 1.7, b: 0.9, v: 0.5, f: 2.1, sala: true},
     {cx: 3.4, cz: 2.4, a: 1.7, b: 0.9, v: -0.42, f: 4.0, sala: true}
@@ -631,12 +641,17 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
     g.fillText(txt, 128, 66);
     var t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; return t;
   }
-  var frases = [['Hola!', 'un café?', 'jaja', '😊'], ['Holaa!', 'dale!', '☕', 'jajaja']].map(function(l){
-    return l.map(bubbleTexture);
-  });
+  // Charlas en orden: [quién habla (0 recepción, 1 y 2 bar), qué dice]. Van rotando en cada encuentro
+  var dialogos = [
+    [[0, 'Hola!'], [1, 'Holaa!'], [2, 'qué tal?'], [0, '😊']],
+    [[0, 'vamos al jardín?'], [1, 'sí! es muy lindo!'], [2, 'me sumo!'], [0, '🌿']],
+    [[1, 'un café?'], [0, 'dale!'], [2, '☕'], [1, 'jaja']]
+  ];
+  var texFrase = {};
+  dialogos.forEach(function(d){ d.forEach(function(l){ if (!texFrase[l[1]]) texFrase[l[1]] = bubbleTexture(l[1]); }); });
   walkers.forEach(function(w, n){
     if (!w.meet) return;
-    w.bubble = new THREE.Sprite(new THREE.SpriteMaterial({map: frases[n][0], depthTest: false, transparent: true}));
+    w.bubble = new THREE.Sprite(new THREE.SpriteMaterial({map: texFrase['Hola!'], depthTest: false, transparent: true}));
     w.bubble.scale.set(0.85, 0.53, 1); w.bubble.renderOrder = 10; w.bubble.visible = false;
     scene.add(w.bubble);
   });
@@ -689,7 +704,7 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
         var c = Math.floor(now / CYCLE), u = now - c * CYCLE;
         if (u < WALK) p = onEllipse(w, c * WALK + u);
         else if (u < WALK + 3) p = toward(onEllipse(w, c * WALK + WALK), w.meet, (u - WALK) / 3);
-        else if (u < WALK + 9){ p = w.meet; walking = false; talk = true; }
+        else if (u < WALK + 9){ p = w.meet; walking = false; talk = dialogos[c % dialogos.length][Math.min(3, Math.floor((u - WALK - 3) / 1.5))]; }
         else p = toward(w.meet, onEllipse(w, (c + 1) * WALK), (u - WALK - 9) / 3);
       }
       w.g.position.set(p.x, 0, p.z);
@@ -699,10 +714,9 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
       w.arms[0].rotation.x = -sw * 0.8; w.arms[1].rotation.x = sw * 0.8;
       var turn = false;
       if (talk){                          // gesticulan por turnos mientras charlan
-        var k = Math.floor(now / 1.5);
-        turn = k % 2 === n % 2;
+        turn = talk[0] === n;              // hablan de a una, en orden
         w.arms[1].rotation.x = turn ? -0.7 + Math.sin(now * 5) * 0.25 : 0;
-        if (turn) w.bubble.material.map = frases[n][Math.floor(k / 2) % 4];
+        if (turn) w.bubble.material.map = texFrase[talk[1]];
         w.g.position.y = turn ? Math.abs(Math.sin(now * 4)) * 0.02 : 0;   // un saltito al hablar
       }
       if (w.bubble){
