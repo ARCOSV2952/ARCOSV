@@ -545,10 +545,10 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
 
   // Bar, fijo
   var painted = std(0xffffff, 0.7, {map: paintedTexture()});
-  var cb = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.05, 0.4), [blackMat, blackMat, blackMat, blackMat, blackMat, painted]);
-  cb.position.set(RW + 0.72 + 0.85, 0.525, ZB - 0.2); cb.castShadow = true; scene.add(cb);   // barra con frente pintado
-  box(1.75, 0.05, 0.55, RW + 0.72 + 0.875, 1.075, ZB - 0.2, honeyMat);
-  box(1.18, 0.78, 0.5, 6.21, 0.39, ZB - 0.2, blackMat);              // tramo bajo del mostrador, con la compu
+  var cb = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.85, 0.4), [blackMat, blackMat, blackMat, blackMat, blackMat, painted]);
+  cb.position.set(RW + 0.72 + 0.85, 0.425, ZB - 0.2);   // barra más baja, a 0,90 m cb.castShadow = true; scene.add(cb);   // barra con frente pintado
+  box(1.75, 0.05, 0.55, RW + 0.72 + 0.875, 0.875, ZB - 0.2, honeyMat);
+  box(1.18, 0.65, 0.5, 6.21, 0.325, ZB - 0.2, blackMat);              // tramo bajo del mostrador, con la compu
   box(2.4, 0.9, 0.6, 5.6, 0.57, ZK - 0.3, blackMat);                // mesada del fondo, con bacha y canilla
   box(2.45, 0.04, 0.65, 5.6, 1.04, ZK - 0.3, std(0x6b6f72, 0.4));
   box(0.5, 0.02, 0.4, 5.9, 1.065, ZK - 0.32, std(0xc9cfd2, 0.25, {metalness: 0.6}));
