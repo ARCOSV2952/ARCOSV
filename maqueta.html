@@ -668,6 +668,32 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
     return {b: b, who: null, slot: -1};
   });
   var tmpV = new THREE.Vector3();
+
+  // Alguien atendiendo detrás del mostrador del bar
+  var barista = makeWalker(6);
+  barista.g.scale.setScalar(0.8);
+  part(new THREE.BoxGeometry(0.3, 0.55, 0.02), std(0xfaf6ec, 0.8), 0, 0.98, 0.12, barista.g);   // delantal
+  barista.g.rotation.y = Math.PI;                                                               // mirando al bar
+  var frasesBarra = ['qué te sirvo?', 'un cafecito?', '☕', 'ya va!'].map(bubbleTexture);
+  barista.bubble = new THREE.Sprite(new THREE.SpriteMaterial({map: frasesBarra[0], depthTest: false, transparent: true}));
+  barista.bubble.scale.set(0.85, 0.53, 1); barista.bubble.renderOrder = 10; barista.bubble.visible = false;
+  scene.add(barista.bubble);
+  function updateBarista(now){
+    barista.g.visible = genteOn;
+    var t = reduceMotion ? 0 : now;
+    var x = 4.8 + Math.sin(t * 0.35) * 0.45, mov = Math.abs(Math.cos(t * 0.35));
+    barista.g.position.set(x, 0, ZB + 0.45);
+    var sw = reduceMotion ? 0 : Math.sin(t * 5) * 0.3 * mov;
+    barista.legs[0].rotation.x = sw; barista.legs[1].rotation.x = -sw;
+    barista.arms[0].rotation.x = -0.9 + Math.sin(t * 3) * 0.15;                 // atendiendo sobre la barra
+    barista.arms[1].rotation.x = -0.6 + Math.sin(t * 2.3 + 1) * 0.25;
+    var slot = Math.floor(t / 4), habla = !reduceMotion && slot % 3 === 0;      // cada tanto ofrece algo
+    barista.bubble.visible = habla && genteOn;
+    if (habla){
+      barista.bubble.material.map = frasesBarra[Math.floor(slot / 3) % frasesBarra.length];
+      barista.bubble.position.set(x, 1.9, ZB + 0.45);
+    }
+  }
   function updateCharlas(now){
     charlas.forEach(function(ch, j){
       var slot = Math.floor((now + j * 1.7) / 3.4);          // cada globito dura unos 3 segundos
@@ -1008,6 +1034,7 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
     }
     updateWalkers(now);
     updateCharlas(now);
+    updateBarista(now);
     placeCamera();
     renderer.render(scene, camera);
     requestAnimationFrame(frame);
