@@ -137,8 +137,8 @@
       var colores = ['#E53935', '#43A047', '#FFC107'];   // rojo, verde y dorado
       var dibujar = function () {
         var w = header.offsetWidth || window.innerWidth;
-        var g = w < 700 ? 1.5 : 1;               // en el celular, focos más grandes
-        var tramos = Math.max(3, Math.round(w / (w < 700 ? 130 : 170)));
+        var g = w < 700 ? 2.1 : 1.4;             // focos más grandes (en el celular, más todavía)
+        var tramos = Math.max(3, Math.round(w / (w < 700 ? 170 : 210)));
         var paso = w / tramos, caida = w < 700 ? 10 : 16;
         var alto = Math.round(2 + caida * 2 + 16 * g);
         var d = 'M0,2', focos = '', n = 0;
@@ -288,7 +288,7 @@
         '.tp-ris .lp.on .vd{opacity:.85}',
         '.tp-ris .lp.on .hl{opacity:.22;animation:tpRis 3.6s ease-in-out infinite}',
         '@keyframes tpRis{0%,100%{opacity:.22}50%{opacity:.08}}',
-        '@media (max-width:700px){.tp-ris{width:40px;opacity:.6}}',
+        '@media (max-width:700px){.tp-ris{width:40px;opacity:.85}}',
         '@media (prefers-reduced-motion:reduce){.tp-ris .lp.on .hl{animation:none}}'
       ].join('');
       document.head.appendChild(st);
@@ -316,14 +316,14 @@
         }
         var cable = el('path', { d: d, 'class': 'cb' }); svg.appendChild(cable);
         largo = cable.getTotalLength();
-        var n = 0;
-        for (var L = 70; L < largo; L += 64) {
+        var n = 0, s = W < 60 ? 3 : 1.7;   // tamaño de las lamparitas (en el celular se compensa el ancho angosto)
+        for (var L = 70; L < largo; L += 40 * s) {
           var p = cable.getPointAtLength(L);
           var c = colores[n % colores.length];
           var g = el('g', { 'class': 'lp', transform: 'translate(' + p.x + ',' + p.y + ')' });
-          g.appendChild(el('rect', { x: -1.6, y: -1, width: 3.2, height: 3.4, fill: '#3D2A1D', opacity: .5 }));
-          g.appendChild(el('ellipse', { 'class': 'hl', cx: 0, cy: 7, rx: 8, ry: 9, fill: c }));
-          var v = el('ellipse', { 'class': 'vd', cx: 0, cy: 7, rx: 3.6, ry: 5 });
+          g.appendChild(el('rect', { x: -1.6 * s, y: -1 * s, width: 3.2 * s, height: 3.4 * s, fill: '#3D2A1D', opacity: .5 }));
+          g.appendChild(el('ellipse', { 'class': 'hl', cx: 0, cy: 7 * s, rx: 8 * s, ry: 9 * s, fill: c }));
+          var v = el('ellipse', { 'class': 'vd', cx: 0, cy: 7 * s, rx: 3.6 * s, ry: 5 * s });
           v.dataset.c = c;
           g.appendChild(v);
           g.querySelector('.hl').style.animationDelay = ((n * .53) % 3.6).toFixed(2) + 's';
