@@ -7,11 +7,16 @@
                 + "Nuestro primer año" en la página de inicio
                 + ristra de lamparitas a la derecha que se van
                   encendiendo con el scroll (solo en el inicio)
+   · 24 al 26 de diciembre: franja "Felices Fiestas" en el inicio
+   · 31 de diciembre y 1 de enero: franja "Feliz 2027" en el inicio
    · Enero:     cartel "Cerrado por vacaciones" en todas las páginas,
-                con botón para consultar fechas de febrero y marzo
+                con la playa animada (perrito, sombrilla y delfín)
+                y botón para consultar fechas de febrero y marzo
+   · Todo el año: las hojas de la palmera del logo se mecen suavemente
 
    Para verlo antes de tiempo, agregá al final de la dirección:
      ?temporada=noviembre  ·  ?temporada=diciembre  ·  ?temporada=enero
+     ?temporada=navidad    ·  ?temporada=anionuevo
    ========================================================== */
 
 (function () {
@@ -21,6 +26,7 @@
     diciembreHasta: '12-31',
     noviembreDesde: '11-01',   // enredadera (solo inicio)
     noviembreHasta: '11-30',
+    navidadDesde: '12-24', navidadHasta: '12-26',   // franja Felices Fiestas
     eneroDesde: '01-01',       // cartel de vacaciones
     eneroHasta: '01-31',
     vuelta: '2027-02-01',      // fecha en que vuelven a abrir
@@ -44,13 +50,17 @@
 
   var hoy = new Date();
   var md = ('0' + (hoy.getMonth() + 1)).slice(-2) + '-' + ('0' + hoy.getDate()).slice(-2);
-  var forzado = (location.search.match(/[?&]temporada=(noviembre|diciembre|enero)/) || [])[1];
+  var forzado = (location.search.match(/[?&]temporada=(noviembre|diciembre|enero|navidad|anionuevo)/) || [])[1];
   var esDiciembre = forzado ? forzado === 'diciembre' : (md >= CONFIG.diciembreDesde && md <= CONFIG.diciembreHasta);
   var esEnero = forzado ? forzado === 'enero' : (md >= CONFIG.eneroDesde && md <= CONFIG.eneroHasta);
   var esNoviembre = forzado ? forzado === 'noviembre' : (md >= CONFIG.noviembreDesde && md <= CONFIG.noviembreHasta);
   var esInicio = /(^|\/)(index\.html)?$/.test(location.pathname);
   if (esNoviembre && esInicio) enredadera();
   if (esDiciembre && esInicio) ristra();
+  palmeraLogo();
+  var esNavidad = forzado ? forzado === 'navidad' : (md >= CONFIG.navidadDesde && md <= CONFIG.navidadHasta);
+  var esAnioNuevo = forzado ? forzado === 'anionuevo' : (md === '12-31' || md === '01-01');
+  if (esInicio && (esNavidad || esAnioNuevo)) franjaFiestas(esNavidad);
   if (!esDiciembre && !esEnero) return;
 
   var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -106,7 +116,8 @@
     '@keyframes tpEntra{from{opacity:0;transform:translateY(24px) rotate(-1.2deg)}to{opacity:1;transform:rotate(-1.2deg)}}',
     '.tp-cerrar{position:absolute;top:8px;right:8px;width:30px;height:30px;background:none;border:1px solid rgba(23,58,42,.35);border-radius:50%;font-size:18px;line-height:1;color:#173A2A;cursor:pointer;padding:0}',
     '.tp-cerrar:hover{background:#173A2A;color:#FAF6EC}',
-    '.tp-playa{display:block;margin:14px auto 6px;overflow:visible;max-width:100%;height:auto;border-bottom:1px dashed rgba(61,42,29,.3);padding-bottom:6px}',
+    '.tp-playa{display:block;margin:16px auto 8px;width:100%;max-width:270px;height:auto;aspect-ratio:9/4;object-fit:cover;border-radius:3px;background:#F0E8D5}',
+    '.tp-cerrado{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:15px;margin:2px 0 0;color:#3D2A1D}.tp-cerrado em{font-style:normal;color:#9C6B1F}',
     '.tp-sombrilla{transform-origin:80px 140px;animation:tpViento 4s ease-in-out infinite}',
     '@keyframes tpViento{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}',
     '.tp-sol{transform-origin:222px 26px;animation:tpSol 6s ease-in-out infinite}',
@@ -119,7 +130,7 @@
     '.tp-btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #FFC107}',
     '@media (max-width:900px){.tp-sello{display:none}}',
     'body.tp-vac-abierto .wa-flotante{display:none!important}',
-    '@media (max-width:700px){.tp-vac{left:14px;right:14px;bottom:14px;width:auto;transform:none;animation:none;padding:4px 14px 14px;display:grid;grid-template-columns:118px 1fr;gap:0 12px;align-items:center;text-align:left}.tp-vac::before{font-size:24px;top:-14px}.tp-playa{grid-row:1/4;width:118px;margin:10px 0 0;border-bottom:none;padding:0}.tp-vuelta{font-size:16px;margin:12px 34px 2px 0;line-height:1.2}.tp-faltan{font-size:11px;margin:0 0 10px}.tp-btn{padding:10px;font-size:12px;box-shadow:3px 3px 0 #FFC107;text-align:center}.tp-anio{padding:64px 20px 58px}.tp-anio h2{margin-bottom:36px}.tp-stats{margin-bottom:36px}.tp-stat{padding:16px 8px 0 0}.tp-stat+.tp-stat{padding-left:10px}.tp-num{font-size:40px}.tp-txt{font-size:12.5px;line-height:1.35}.tp-pie{flex-direction:column;align-items:flex-start;gap:16px}}',
+    '@media (max-width:700px){.tp-vac{left:14px;right:14px;bottom:14px;width:auto;transform:none;animation:none;padding:4px 14px 14px;display:grid;grid-template-columns:118px 1fr;gap:0 12px;align-items:center;text-align:left}.tp-vac::before{font-size:24px;top:-14px}.tp-playa{grid-row:1/5;width:118px;margin:10px 0 0}.tp-cerrado{font-size:13px;margin:10px 34px 0 0}.tp-vuelta{font-size:16px;margin:2px 34px 2px 0;line-height:1.2}.tp-faltan{font-size:11px;margin:0 0 10px}.tp-btn{padding:10px;font-size:12px;box-shadow:3px 3px 0 #FFC107;text-align:center}.tp-anio{padding:64px 20px 58px}.tp-anio h2{margin-bottom:36px}.tp-stats{margin-bottom:36px}.tp-stat{padding:16px 8px 0 0}.tp-stat+.tp-stat{padding-left:10px}.tp-num{font-size:40px}.tp-txt{font-size:12.5px;line-height:1.35}.tp-pie{flex-direction:column;align-items:flex-start;gap:16px}}',
     '@media (prefers-reduced-motion:reduce){.tp-foco,.tp-sombrilla,.tp-sol,.tp-cartelito,.tp-chispa,.tp-vac{animation:none}.tp-chispa{opacity:.5}}'
   ].join('');
   document.head.appendChild(css);
@@ -236,29 +247,9 @@
       vac.setAttribute('role', 'note');
       vac.innerHTML =
         '<button class="tp-cerrar" aria-label="Cerrar aviso">×</button>' +
-        '<svg class="tp-playa" width="260" height="150" viewBox="0 0 260 150" role="img" aria-label="Cerrado por vacaciones">' +
-        '<circle class="tp-sol" cx="222" cy="26" r="14" fill="#FFC107"/>' +
-        '<path d="M0,140 Q130,128 260,140 L260,150 L0,150 Z" fill="#F0E8D5"/>' +
-        '<g stroke="#6B4E3A" stroke-width="3" stroke-linecap="round" fill="none">' +
-        '<line x1="176" y1="140" x2="220" y2="122"/><line x1="230" y1="140" x2="190" y2="122"/>' +
-        '<line x1="184" y1="122" x2="240" y2="122"/><line x1="240" y1="122" x2="251" y2="94"/></g>' +
-        '<path d="M176,122 L240,122 L250,96 L244,94 L235,118 L178,118 Z" fill="#FFC107"/>' +
-        '<path d="M196,118 L205,118 L205,122 L196,122 Z M216,118 L225,118 L225,122 L216,122 Z" fill="#FAF6EC"/>' +
-        '<g class="tp-sombrilla">' +
-        '<line x1="80" y1="30" x2="80" y2="140" stroke="#3D2A1D" stroke-width="2.5" stroke-linecap="round"/>' +
-        '<path d="M24,50 Q80,-2 136,50 Z" fill="#173A2A"/>' +
-        '<path d="M52,50 Q66,12 80,22 Q94,12 108,50 Z" fill="#FAF6EC"/>' +
-        '<path d="M66,50 Q73,18 80,22 Q87,18 94,50 Z" fill="#FFC107"/>' +
-        '<path d="M24,50 Q31,57 38,50 Q45,57 52,50 Q59,57 66,50 Q73,57 80,50 Q87,57 94,50 Q101,57 108,50 Q115,57 122,50 Q129,57 136,50" fill="none" stroke="#173A2A" stroke-width="2"/>' +
-        '<circle cx="80" cy="22" r="2.8" fill="#3D2A1D"/>' +
-        '<g class="tp-cartelito">' +
-        '<path d="M128,50 L100,70 M128,50 L156,70" stroke="#6B4E3A" stroke-width="1.3" fill="none"/>' +
-        '<circle cx="128" cy="50" r="2" fill="#3D2A1D"/>' +
-        '<rect x="86" y="68" width="84" height="42" rx="4" fill="#3D2A1D"/>' +
-        '<text x="128" y="85.5" text-anchor="middle" fill="#FAF6EC" style="font-family:Bricolage Grotesque,sans-serif;font-weight:700;font-size:13px">Cerrado por</text>' +
-        '<text x="128" y="101.5" text-anchor="middle" fill="#FFC107" style="font-family:Bricolage Grotesque,sans-serif;font-weight:700;font-size:13px">vacaciones</text>' +
-        '</g></g>' +
-        '</svg>' +
+        '<video class="tp-playa" src="playa-vacaciones.mp4" poster="playa-vacaciones-poster.webp" width="270" height="120"' +
+        (calmo ? '' : ' autoplay loop') + ' muted playsinline preload="auto" aria-label="Cerrado por vacaciones: una playa con sombrilla, un perrito con anteojos de sol y un delfín"></video>' +
+        '<p class="tp-cerrado">Cerrado por <em>vacaciones</em></p>' +
         '<p class="tp-vuelta">Volvemos <strong>' + CONFIG.vueltaTexto + '</strong></p>' +
         (faltanTxt ? '<p class="tp-faltan">' + faltanTxt + '</p>' : '') +
         '<a class="tp-btn" target="_blank" rel="noopener" href="' +
@@ -432,6 +423,73 @@
         requestAnimationFrame(paso);
       };
       requestAnimationFrame(paso);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrancar); else arrancar();
+  }
+
+  /* ================= LOGO: hojas de la palmera que se mecen (todo el año) ================= */
+  function palmeraLogo() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var arrancar = function () {
+      var css = document.createElement('style');
+      // cada "hoja" es una porción de la copa; giran apenas alrededor de la base de la copa, con ritmos distintos
+      var amp = [2.6, 2.2, 1.6, 1.2, 1.6, 2.2, 2.6], dur = [3.9, 3.3, 4.4, 3.6, 4.1, 3.5, 4.7], del = [0, -1.2, -2.1, -.6, -1.7, -2.6, -.9];
+      var reglas = ['.lg-anim{position:relative;display:inline-block;line-height:0}',
+        '.lg-anim .lg-hoja{position:absolute;left:75.03%;top:0;width:24.97%!important;height:auto!important;max-width:none;margin:0!important;pointer-events:none;transform-origin:54.2% 92.6%;will-change:transform}'];
+      for (var k = 0; k < 7; k++) {
+        reglas.push('@keyframes lgH' + k + '{0%,100%{transform:rotate(' + (-amp[k]) + 'deg)}50%{transform:rotate(' + amp[k] + 'deg)}}');
+        reglas.push('.lg-anim .lg-h' + k + '{animation:lgH' + k + ' ' + dur[k] + 's ease-in-out ' + del[k] + 's infinite}');
+      }
+      css.textContent = reglas.join('');
+      document.head.appendChild(css);
+      var logos = document.querySelectorAll('img[src="logo.png"], img[src="/logo.png"], img[src="https://arcosv.com.ar/logo.png"]');
+      Array.prototype.forEach.call(logos, function (img) {
+        var envoltura = document.createElement('span');
+        envoltura.className = 'lg-anim';
+        img.parentNode.insertBefore(envoltura, img);
+        envoltura.appendChild(img);
+        var cargadas = 0, hojas = [];
+        for (var i = 0; i < 7; i++) {
+          var h = new Image();
+          h.className = 'lg-hoja lg-h' + i; h.alt = ''; h.setAttribute('aria-hidden', 'true');
+          h.style.visibility = 'hidden';
+          h.onload = function () {
+            if (++cargadas === 7) {
+              var base = new Image();
+              base.onload = function () {   // recién cuando todo cargó, cambio al logo sin copa
+                img.src = 'logo-base.png';
+                hojas.forEach(function (x) { x.style.visibility = 'visible'; });
+              };
+              base.src = 'logo-base.png';
+            }
+          };
+          h.src = 'logo-hoja-' + (i + 1) + '.png';
+          hojas.push(h); envoltura.appendChild(h);
+        }
+      });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrancar); else arrancar();
+  }
+
+  /* ================= FIESTAS: franja de saludo en el inicio ================= */
+  function franjaFiestas(navidad) {
+    var arrancar = function () {
+      var css = document.createElement('style');
+      css.textContent = '.tp-fiestas{position:relative;z-index:4;background:#173A2A;color:#FAF6EC;text-align:center;padding:14px 48px 14px 20px;font-family:"Work Sans",sans-serif;font-size:15px;line-height:1.4}' +
+        '.tp-fiestas strong{font-family:"Bricolage Grotesque",sans-serif;font-size:19px;color:#FFC107;margin-right:8px;letter-spacing:-.01em}' +
+        '.tp-fiestas button{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:1px solid rgba(250,246,236,.4);color:#FAF6EC;border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:16px;line-height:1;padding:0}' +
+        '@media (max-width:700px){.tp-fiestas{font-size:13px;padding:12px 44px 12px 14px}.tp-fiestas strong{display:block;margin:0 0 2px;font-size:17px}}';
+      document.head.appendChild(css);
+      var f = document.createElement('div');
+      f.className = 'tp-fiestas'; f.setAttribute('role', 'note');
+      f.innerHTML = navidad
+        ? '<strong>Felices Fiestas 🎄</strong>Les deseamos una Navidad cálida y en paz, con momentos de calma y de esas pequeñas cosas que hacen bien.'
+        : '<strong>Feliz 2027 🥂</strong>2026 fue un año muy divertido, en donde pasó de todo. Y con las mismas ganas, damos la bienvenida al 2027.';
+      var b = document.createElement('button'); b.setAttribute('aria-label', 'Cerrar saludo'); b.textContent = '×';
+      b.addEventListener('click', function () { f.remove(); });
+      f.appendChild(b);
+      var destino = document.getElementById('inicio') || document.body.firstElementChild;
+      destino.parentNode.insertBefore(f, destino);
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrancar); else arrancar();
   }
