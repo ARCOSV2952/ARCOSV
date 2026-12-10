@@ -435,6 +435,7 @@
       // cada "hoja" es una porción de la copa; giran apenas alrededor de la base de la copa, con ritmos distintos
       var amp = [9, 7.5, 5.5, 4, 5.5, 7.5, 9], dur = [3.1, 2.6, 3.5, 2.9, 3.3, 2.7, 3.7], del = [0, -1.2, -2.1, -.6, -1.7, -2.6, -.9];
       var reglas = ['.lg-anim{position:relative;display:inline-block;line-height:0}',
+        '.logo img{height:74px!important}', '@media (max-width:768px){.logo img{height:60px!important}}',
         '.lg-anim .lg-hoja{position:absolute;left:75.03%;top:0;width:24.97%!important;height:auto!important;max-width:none;margin:0!important;pointer-events:none;transform-origin:54.2% 92.6%;will-change:transform}'];
       for (var k = 0; k < 7; k++) {
         reglas.push('@keyframes lgH' + k + '{0%,100%{transform:rotate(' + (-amp[k]) + 'deg)}50%{transform:rotate(' + amp[k] + 'deg)}}');
@@ -444,6 +445,7 @@
       document.head.appendChild(css);
       var logos = document.querySelectorAll('img[src="logo.png"], img[src="/logo.png"], img[src="https://arcosv.com.ar/logo.png"]');
       Array.prototype.forEach.call(logos, function (img) {
+        if (img.style.height) { var hh = parseFloat(img.style.height); if (hh) img.style.height = Math.round(hh * 1.45) + 'px'; }   // logo del pie, más grande
         var envoltura = document.createElement('span');
         envoltura.className = 'lg-anim';
         img.parentNode.insertBefore(envoltura, img);
