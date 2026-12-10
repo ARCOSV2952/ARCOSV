@@ -433,7 +433,7 @@
     var arrancar = function () {
       var css = document.createElement('style');
       // cada "hoja" es una porción de la copa; giran apenas alrededor de la base de la copa, con ritmos distintos
-      var amp = [2.6, 2.2, 1.6, 1.2, 1.6, 2.2, 2.6], dur = [3.9, 3.3, 4.4, 3.6, 4.1, 3.5, 4.7], del = [0, -1.2, -2.1, -.6, -1.7, -2.6, -.9];
+      var amp = [9, 7.5, 5.5, 4, 5.5, 7.5, 9], dur = [3.1, 2.6, 3.5, 2.9, 3.3, 2.7, 3.7], del = [0, -1.2, -2.1, -.6, -1.7, -2.6, -.9];
       var reglas = ['.lg-anim{position:relative;display:inline-block;line-height:0}',
         '.lg-anim .lg-hoja{position:absolute;left:75.03%;top:0;width:24.97%!important;height:auto!important;max-width:none;margin:0!important;pointer-events:none;transform-origin:54.2% 92.6%;will-change:transform}'];
       for (var k = 0; k < 7; k++) {
