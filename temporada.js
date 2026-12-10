@@ -483,7 +483,7 @@
       var f = document.createElement('div');
       f.className = 'tp-fiestas'; f.setAttribute('role', 'note');
       f.innerHTML = navidad
-        ? '<strong>Felices Fiestas 🎄</strong>Les deseamos una Navidad cálida y en paz, con momentos de calma y de esas pequeñas cosas que hacen bien.'
+        ? '<strong>Felices Fiestas 🎄</strong>El equipo de Arcos V les desea que pasen una hermosa Navidad.'
         : '<strong>Feliz 2027 🥂</strong>2026 fue un año muy divertido, en donde pasó de todo. Y con las mismas ganas, damos la bienvenida al 2027.';
       var b = document.createElement('button'); b.setAttribute('aria-label', 'Cerrar saludo'); b.textContent = '×';
       b.addEventListener('click', function () { f.remove(); });
