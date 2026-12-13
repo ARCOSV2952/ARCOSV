@@ -73,6 +73,7 @@
     /* Guirnalda */
     '.tp-guirnalda{position:absolute;left:0;top:100%;width:100%;pointer-events:none;z-index:5;overflow:visible}',
     '.tp-guirnalda svg{display:block;width:100%;overflow:visible}',
+    '.tp-guirnalda{transition:opacity .4s}.tp-guirnalda.tp-oculta{opacity:0}',
     '.tp-foco{animation:tpTitila 2.8s ease-in-out infinite}',
     '@keyframes tpTitila{0%,100%{opacity:1}50%{opacity:.35}}',
     /* Primer año — estilo editorial rústico */
@@ -148,9 +149,9 @@
       var colores = ['#E53935', '#43A047', '#FFC107'];   // rojo, verde y dorado
       var dibujar = function () {
         var w = header.offsetWidth || window.innerWidth;
-        var g = w < 700 ? 2.1 : 1.4;             // focos más grandes (en el celular, más todavía)
+        var g = w < 700 ? 1.3 : 1.4;             // focos más grandes (en el celular, más todavía)
         var tramos = Math.max(3, Math.round(w / (w < 700 ? 170 : 210)));
-        var paso = w / tramos, caida = w < 700 ? 10 : 16;
+        var paso = w / tramos, caida = w < 700 ? 7 : 16;
         var alto = Math.round(2 + caida * 2 + 16 * g);
         var d = 'M0,2', focos = '', n = 0;
         for (var i = 0; i < tramos; i++) {
@@ -173,13 +174,17 @@
           '" fill="none" stroke="#6B4E3A" stroke-width="' + 1.2 * g + '" opacity=".55"/>' + focos + '</svg>';
       };
       dibujar();
+      // al bajar por la página la guirnalda se esconde, para no tapar textos; vuelve arriba de todo
+      var mirarScroll = function () { guir.classList.toggle('tp-oculta', window.scrollY > 60); };
+      window.addEventListener('scroll', mirarScroll, { passive: true }); mirarScroll();
       var espera;
       window.addEventListener('resize', function () { clearTimeout(espera); espera = setTimeout(dibujar, 200); });
     }
 
     // --- "Nuestro primer año" (solo en la página de inicio) ---
     var hero = document.getElementById('inicio');
-    var sumario = document.querySelector('nav.sumario');
+    // va antes de "Lo que ya pasó", para que lo primero que se vea sea la propuesta para empresas
+    var sumario = document.getElementById('lo-que-paso') || document.querySelector('nav.sumario');
     if (hero && sumario) {
       var sec = document.createElement('section');
       sec.className = 'tp-anio';
@@ -279,7 +284,7 @@
         '.tp-ris .lp.on .vd{opacity:.85}',
         '.tp-ris .lp.on .hl{opacity:.22;animation:tpRis 3.6s ease-in-out infinite}',
         '@keyframes tpRis{0%,100%{opacity:.22}50%{opacity:.08}}',
-        '@media (max-width:700px){.tp-ris{width:40px;opacity:.85}}',
+        '@media (max-width:700px){.tp-ris{display:none}}',
         '@media (prefers-reduced-motion:reduce){.tp-ris .lp.on .hl{animation:none}}'
       ].join('');
       document.head.appendChild(st);
