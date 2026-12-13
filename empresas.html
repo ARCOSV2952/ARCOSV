@@ -278,6 +278,9 @@
     .prueba-social-bloque { margin-top: 34px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
     .prueba-social-bloque .ps-foto { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
     .prueba-social-bloque .prueba-social { margin-top: 0; border-radius: 0; }
+    .equipos-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+    .equipos-fotos img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: var(--radius); box-shadow: var(--shadow); }
+    @media (max-width: 700px) { .equipos-fotos { grid-template-columns: 1fr; gap: 12px; } }
 
     /* --- CAPACIDAD --- */
     .capacidad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -516,6 +519,11 @@
                     <span class="ps-label">Ya pasaron por acá</span>
                     <p>Recibimos ciclos de capacitación de equipos de Recursos Humanos del sector salud.</p>
                 </div>
+            </div>
+
+            <div class="equipos-fotos">
+                <img src="empresas-equipo-pergola.webp" alt="Equipo de trabajo bajo la pérgola del jardín de Arcos V" loading="lazy" width="1400" height="1050">
+                <img src="empresas-equipo-jardin.webp" alt="Equipo de trabajo en una pausa al sol en el jardín de Arcos V" loading="lazy" width="1280" height="960">
             </div>
         </div>
     </section>
