@@ -437,8 +437,8 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
     var h = part(gHair, hair, 0, 1.275, -0.075, g);
     h.rotation.x = -0.35;
     if (mujer) part(gLongHair, hair, 0, 1.17, -0.13, g);                  // pelo largo
-    g.scale.set(0.78, 0.85, 0.78);      // más finitos y bajos, para que no achiquen la sala
-    g.position.set(0, 0.07, -0.04);     // así siguen apoyados en el asiento
+    g.scale.set(0.74, 0.81, 0.74);      // más finitos y bajos, para que no achiquen la sala
+    g.position.set(0, 0.089, -0.04);    // así siguen apoyados en el asiento
     return g;
   }
 
@@ -470,7 +470,7 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
     var h = part(gHair, hair, 0, 1.585, -0.01, g);
     h.rotation.x = -0.35;
     if (mujer) part(gLongHair, hair, 0, 1.47, -0.07, g);                  // pelo largo
-    g.scale.setScalar(0.72);            // más bajitos, en proporción con los muebles
+    g.scale.setScalar(0.68);            // más bajitos, en proporción con los muebles
     scene.add(g);
     return {g: g, legs: legs, arms: arms};
   }
