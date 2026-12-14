@@ -88,6 +88,20 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
 .nota{margin:0; color:var(--muted); font-size:.78rem; text-align:center}
 #caption{margin:0; color:var(--muted); font-size:.9rem; text-align:center; min-height:1.3em}
 @media (max-width:480px){ .seg button{padding:9px 12px} }
+/* Celular: la maqueta ocupa casi toda la pantalla y los controles quedan compactos abajo */
+@media (max-width:600px){
+  body{overflow-y:auto; height:auto}
+  header.bar{padding-block:8px 4px}
+  .hint{font-size:.78rem}
+  #stage{flex:none; height:68vh; height:68svh; min-height:340px}
+  footer.bar{padding-block:6px 12px; gap:6px}
+  .controls{gap:6px}
+  .seg{gap:2px; padding:3px}
+  .seg-label{padding:0 2px 0 4px; font-size:.78rem}
+  .seg button, #btn-vista, #btn-gente{font-size:.82rem; padding:7px 10px}
+  #caption{font-size:.8rem}
+  .nota{display:none}
+}
     </style>
 </head>
 
@@ -994,7 +1008,7 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
-    if (firstSize){ orbit.radius = w / h < 0.8 ? 37 : (w / h < 1.3 ? 28 : 21); firstSize = false; }
+    if (firstSize){ orbit.radius = w / h < 0.8 ? 23 : (w / h < 1.3 ? 26 : 21); firstSize = false; }   // en el celu arranca más cerca
   }
   if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
   window.addEventListener('resize', resize);
