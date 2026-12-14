@@ -292,7 +292,7 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
   }
   var PLANK = 8 * 0.11;   // cerámicas rectangulares de casi 11 cm (8 tiras por textura)
   floorBox(TW, TD, TW / 2, TD / 2, tileTexture(17 / 4, 11 / 4), 0x9c5a3c);            // sala taller: 17 x 11 baldosas
-  floorBox(RW, 0.75, RW / 2, TD + 0.375, tileTexture(2, 0.469), 0x9c5a3c);               // franja frente a la recepción
+  floorBox(5.2, 0.75, 2.6, TD + 0.375, tileTexture(3.25, 0.469), 0x9c5a3c);              // franja frente a la recepción y los espejos
   floorBox(1.6, 1.6, 6.0, TD + 0.8, tileTexture(1, 1), 0x9c5a3c);                     // rincón de 4 x 4 baldosas
   floorBox(RW, RD, RW / 2, Z0 + RD / 2, woodTexture(RW / 2.4, RD / PLANK), 0x8d6a47);   // recepción
   floorBox(1.2, 1.5, 2.6, ZR + 0.75, woodTexture(0.5, 1.5 / PLANK), 0x8d6a47, 0.15, 0.35);    // pasillo de entrada, un escalón arriba
@@ -359,14 +359,15 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
   // Abertura ancha a la recepción, con banderola
   partition(RW, Z0, 0, Z0, 3.4, [{a: 0.2, b: 2.9, y0: 0, y1: 2.3}, {a: 0.2, b: 2.9, y0: 2.42, y1: 3.2}], beigeMat, beigeMat);
   grid(wallGroup(RW, Z0, 0, Z0), 0.2, 2.9, 2.42, 3.2, [0.54, 0.88, 1.21, 1.55, 1.89, 2.22, 2.56], [2.81]);
-  // Bloque del baño: espejos hacia la sala taller y puerta hacia el rincón
-  box(2.0, 3, 2.6, 4.2, 1.5, 5.7, beigeMat);            // baño: 2,00 x 2,60 m
-  box(2.02, 0.3, 2.62, 4.2, 2.15, 5.7, std(0x9aa0a0, 0.95));
+  // Bloque del baño: espejos hacia la sala taller y puerta hacia el rincón.
+  // La pared de espejos va retrotraída hasta la línea de la recepción (Z0), para que la sala se lea más rectangular
+  box(2.0, 3, 7.0 - Z0, 4.2, 1.5, (Z0 + 7.0) / 2, beigeMat);
+  box(2.02, 0.3, 7.02 - Z0, 4.2, 2.15, (Z0 + 7.0) / 2, std(0x9aa0a0, 0.95));
   [3.7, 4.2, 4.7].forEach(function(x){
-    box(0.4, 1.55, 0.03, x, 1.15, 4.385, whiteMat);
-    box(0.32, 1.47, 0.03, x, 1.15, 4.375, mirrorMat);
+    box(0.4, 1.55, 0.03, x, 1.15, Z0 - 0.015, whiteMat);
+    box(0.32, 1.47, 0.03, x, 1.15, Z0 - 0.025, mirrorMat);
   });
-  box(0.04, 2.0, 0.8, 5.215, 1.0, 5.35, std(0xe9e6de, 0.7));
+  box(0.04, 2.0, 0.8, 5.215, 1.0, 5.58, std(0xe9e6de, 0.7));
   // Recepción
   wallFace(0, ZR, 0, Z0, 3, 3, [], beigeMat);
   wallFace(RW, ZR, 2.0, ZR, 3, 3, [{a: 0.1, b: 1.1, y0: 0, y1: 2.3}], beigeMat);          // paso al pasillo de entrada
@@ -574,7 +575,7 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
     scene.add(m);
   }
   label('BAÑO', 0.6, RW - 0.02, 2.4, 7.45, false);     // sobre la cortina, del lado de la recepción
-  label('BAÑO', 1.2, 4.2, 3.01, 5.7, true);
+  label('BAÑO', 1.2, 4.2, 3.01, (Z0 + 7.0) / 2, true);
   label('BAR', 0.6, RW - 0.02, 2.6, 9.45, false);      // sobre el arco de la recepción al bar           // techo del bloque
   // Cuartito privado, cerrado
   box(1.96, 3, 1.46, 1.0, 1.5, ZR + 0.75, std(0xcfc8ba, 0.95));
