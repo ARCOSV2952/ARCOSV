@@ -528,7 +528,7 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
   var signTex = signTexture();
 
   // Sala taller, fijo
-  sign(TW - 0.02, 2.5, 1.0, -Math.PI / 2, 1.5);
+  sign(TW - 0.02, 2.6, TD / 2, -Math.PI / 2, 2.4);   // ARCOS V grande, en el medio de la pared
   addPlant(6.4, 0.45, 1.25);
 
   // Recepción, fijo
@@ -671,7 +671,7 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
 
   // Alguien atendiendo detrás del mostrador del bar
   var barista = makeWalker(6);
-  barista.g.scale.setScalar(0.8);
+  barista.g.scale.setScalar(0.76);
   part(new THREE.BoxGeometry(0.3, 0.55, 0.02), std(0xfaf6ec, 0.8), 0, 0.98, 0.12, barista.g);   // delantal
   barista.g.rotation.y = Math.PI;                                                               // mirando al bar
   var frasesBarra = ['qué te sirvo?', 'te gusta el café?', 'un cafecito?', '☕', 'algo fresco?', 'con leche?'].map(bubbleTexture);
@@ -699,7 +699,7 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
       var slot = Math.floor((now + j * 1.7) / 3.4);          // cada globito dura unos 3 segundos
       if (slot !== ch.slot){
         ch.slot = slot;
-        if (ch.who) ch.who.position.y = 0.07;
+        if (ch.who) ch.who.position.y = 0.089;
         var visibles = people.filter(function(pe){ return pe.parent.visible && pe.parent.scale.x > 0.5; });
         var h = Math.abs(Math.sin(slot * 12.9898 + j * 78.233) * 43758.5453) % 1;
         ch.who = genteOn && visibles.length && (slot % 3 !== 2) ? visibles[Math.floor(h * visibles.length)] : null;
@@ -707,7 +707,7 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
       }
       ch.b.visible = !!ch.who && genteOn && !reduceMotion;
       if (ch.b.visible){
-        ch.who.position.y = 0.07 + Math.abs(Math.sin(now * 4)) * 0.015;
+        ch.who.position.y = 0.089 + Math.abs(Math.sin(now * 4)) * 0.015;
         ch.who.getWorldPosition(tmpV);
         ch.b.position.set(tmpV.x, 1.45, tmpV.z);
       }
