@@ -908,17 +908,27 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
       btn.setAttribute('aria-pressed', btn.dataset.mode === mode ? 'true' : 'false');
     });
   }
+  // ---------- Analytics: qué formato miran (solo clics de la persona) ----------
+  function medir(nombre, variante){
+    try { if (typeof gtag === 'function') gtag('event', nombre, {variante: variante}); } catch (err) {}
+  }
+  function medirFormato(){
+    var v = current === 'mesas'
+      ? tableCount + ' mesas, ' + (orient === 'jardin' ? 'hacia el jardín' : 'a lo ancho')
+      : (mode === 'max' ? 'máxima' : 'cómoda');
+    medir('maqueta_' + current, v);
+  }
   document.querySelectorAll('[data-mode]').forEach(function(btn){
-    btn.addEventListener('click', function(){ mode = btn.dataset.mode; setLayout(current); });
+    btn.addEventListener('click', function(){ mode = btn.dataset.mode; setLayout(current); medirFormato(); });
   });
   document.querySelectorAll('[data-layout]').forEach(function(btn){
-    btn.addEventListener('click', function(){ setLayout(btn.dataset.layout); });
+    btn.addEventListener('click', function(){ setLayout(btn.dataset.layout); medirFormato(); });
   });
   document.querySelectorAll('[data-count]').forEach(function(btn){
-    btn.addEventListener('click', function(){ tableCount = +btn.dataset.count; setLayout('mesas'); });
+    btn.addEventListener('click', function(){ tableCount = +btn.dataset.count; setLayout('mesas'); medirFormato(); });
   });
   document.querySelectorAll('[data-orient]').forEach(function(btn){
-    btn.addEventListener('click', function(){ orient = btn.dataset.orient; setLayout('mesas'); });
+    btn.addEventListener('click', function(){ orient = btn.dataset.orient; setLayout('mesas'); medirFormato(); });
   });
   var btnGente = document.getElementById('btn-gente');
   btnGente.addEventListener('click', function(){
@@ -955,7 +965,11 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
     phiGoal = on ? PHI_TOP : PHI_PERSP;
     if (reduceMotion){ orbit.phi = phiGoal; phiGoal = null; }
   });
-  function userMoved(){ phiGoal = null; }
+  var giroMedido = false;
+  function marcarGiro(){
+    if (!giroMedido){ giroMedido = true; medir('maqueta_giro', 'movió la vista'); }
+  }
+  function userMoved(){ phiGoal = null; marcarGiro(); }
 
   var pointers = {}, pinchDist = 0;
   function pcount(){ return Object.keys(pointers).length; }
@@ -988,6 +1002,7 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
   canvas.addEventListener('wheel', function(e){
     e.preventDefault();
     orbit.radius *= Math.exp(e.deltaY * 0.001);
+    marcarGiro();
   }, {passive: false});
   canvas.addEventListener('keydown', function(e){
     var k = e.key, used = true;
