@@ -77,14 +77,16 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
 .controls{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px 12px; max-width:100%}
 .seg{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:5px; max-width:100%}
 .seg-label{align-self:center; padding:0 4px 0 8px; font:600 .85rem var(--body); color:var(--muted)}
-.seg button, #btn-vista, #btn-gente{
+.seg button, #btn-vista, #btn-gente, .btn-op{
   font:600 .92rem var(--body); color:var(--fg); background:transparent; border:0;
   padding:9px 16px; border-radius:4px; cursor:pointer;
 }
-#btn-vista, #btn-gente{border:1px solid var(--line); background:var(--panel)}
-.seg button:hover, #btn-vista:hover, #btn-gente:hover{background:var(--line)}
-.seg button[aria-pressed="true"]{background:var(--accent); color:var(--accent-fg)}
-.seg button:focus-visible, #btn-vista:focus-visible, #btn-gente:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+#btn-vista, #btn-gente, .btn-op{border:1px solid var(--line); background:var(--panel)}
+.seg button:hover, #btn-vista:hover, #btn-gente:hover, .btn-op:hover{background:var(--line)}
+.seg button[aria-pressed="true"], .btn-op[aria-pressed="true"]{background:var(--accent); color:var(--accent-fg)}
+.seg button:focus-visible, #btn-vista:focus-visible, #btn-gente:focus-visible, .btn-op:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.extras{display:flex; flex-wrap:wrap; justify-content:center; gap:8px}
+.ct{display:none}
 .nota{margin:0; color:var(--muted); font-size:.78rem; text-align:center}
 #caption{margin:0; color:var(--muted); font-size:.9rem; text-align:center; min-height:1.3em}
 @media (max-width:480px){ .seg button{padding:9px 12px} }
@@ -98,7 +100,10 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
   .controls{gap:6px}
   .seg{gap:2px; padding:3px}
   .seg-label{padding:0 2px 0 4px; font-size:.78rem}
-  .seg button, #btn-vista, #btn-gente{font-size:.82rem; padding:7px 10px}
+  .seg button, #btn-vista, #btn-gente, .btn-op{font-size:.82rem; padding:7px 10px}
+  .extras{gap:5px}
+  .extras button{padding:7px 9px}
+  .lg{display:none} .ct{display:inline}
   #caption{font-size:.8rem}
   .nota{display:none}
 }
@@ -147,8 +152,13 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
       <button type="button" data-orient="ancho" aria-pressed="true">A lo ancho</button>
       <button type="button" data-orient="jardin" aria-pressed="false">Hacia el jardín</button>
     </div>
-    <button id="btn-vista" type="button" aria-pressed="false">Ver desde arriba</button>
-    <button id="btn-gente" class="btn-extra" type="button" aria-pressed="true">Ocultar gente</button>
+  </div>
+  <div class="extras">
+    <button id="btn-vista" type="button" aria-pressed="false"><span class="lg">Ver desde arriba</span><span class="ct">Desde arriba</span></button>
+    <button id="btn-gente" class="btn-extra" type="button" aria-pressed="true"><span class="lg">Ocultar gente</span><span class="ct">Sin gente</span></button>
+    <button id="btn-silla" class="btn-op" type="button" aria-pressed="false"><span class="lg">Sentarte en una silla</span><span class="ct">Sentarte</span></button>
+    <button id="btn-noche" class="btn-op" type="button" aria-pressed="false"><span class="lg">Ver de noche</span><span class="ct">De noche</span></button>
+    <button id="btn-compartir" class="btn-op" type="button"><span class="lg">Compartir esta vista</span><span class="ct">Compartir</span></button>
   </div>
   <p id="caption" aria-live="polite"></p>
   <p class="nota">Las mesas y sillas se sacan o se reacomodan: armamos la sala según lo que necesite tu actividad.<br>Maqueta ilustrativa, con medidas aproximadas.</p>
@@ -180,7 +190,8 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
   var ZN = TD + 1.6, ZB = ZN + BD, ZK = ZB + KD; // rincón, bar y cocina
 
   // ---------- Luces ----------
-  scene.add(new THREE.HemisphereLight(0xfff3e0, 0xc4a27c, 0.58));   // luz cálida, de tarde
+  var hemi = new THREE.HemisphereLight(0xfff3e0, 0xc4a27c, 0.58);   // luz cálida, de tarde
+  scene.add(hemi);
   var sun = new THREE.DirectionalLight(0xffdcae, 0.68);
   sun.position.set(-2, 12, 0);
   sun.target.position.set(3.4, 0, 6);
@@ -190,6 +201,30 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
   var sc = sun.shadow.camera; sc.left = -12; sc.right = 12; sc.top = 12; sc.bottom = -12; sc.near = 1; sc.far = 36;
   sun.shadow.bias = -0.0005;
   scene.add(sun);
+  // De noche: baja el sol, luz de luna y se prenden las luces cálidas de adentro
+  var DIA = {hemiSky: new THREE.Color(0xfff3e0), hemiGround: new THREE.Color(0xc4a27c), hemiI: 0.58, sun: new THREE.Color(0xffdcae), sunI: 0.68};
+  var NOCHE = {hemiSky: new THREE.Color(0x7d8bb8), hemiGround: new THREE.Color(0x3a3128), hemiI: 0.2, sun: new THREE.Color(0x9fb2ff), sunI: 0.1};
+  var lucesNoche = [
+    [1.7, 2.7, 2.2, 1.0], [5.1, 2.7, 2.2, 1.0],   // sala taller
+    [1.6, 2.6, 8.2, 0.9],                         // recepción
+    [5.0, 2.6, 8.6, 0.9],                         // bar
+    [3.4, 2.0, -1.4, 0.55]                        // jardín, junto a los ventanales
+  ].map(function(l){
+    var pl = new THREE.PointLight(0xffc98a, 0, 8, 1.6);
+    pl.position.set(l[0], l[1], l[2]); pl.userData.max = l[3];
+    scene.add(pl); return pl;
+  });
+  var nocheGoal = 0, nocheB = 0, dayBg = new THREE.Color(0xFAF6EC), nightBg = new THREE.Color(0x1e2833), tmpColor = new THREE.Color();
+  function aplicarNoche(){
+    var b = nocheB;
+    hemi.color.copy(DIA.hemiSky).lerp(NOCHE.hemiSky, b);
+    hemi.groundColor.copy(DIA.hemiGround).lerp(NOCHE.hemiGround, b);
+    hemi.intensity = DIA.hemiI + (NOCHE.hemiI - DIA.hemiI) * b;
+    sun.color.copy(DIA.sun).lerp(NOCHE.sun, b);
+    sun.intensity = DIA.sunI + (NOCHE.sunI - DIA.sunI) * b;
+    lucesNoche.forEach(function(pl){ pl.intensity = pl.userData.max * b; });
+    renderer.setClearColor(tmpColor.copy(dayBg).lerp(nightBg, b), 1);
+  }
 
   // ---------- Texturas ----------
   function finish(cv, rx, ry){
@@ -628,7 +663,7 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
   for (i = 0; i < N_CHAIRS; i++){
     var ch = makeChair();
     if ((i * 7 + 2) % 10 < 5){          // más o menos la mitad de las sillas, con alguien sentado
-      var pe = makePerson(i); pe.userData.ph = i * 1.7; ch.add(pe); people.push(pe);
+      var pe = makePerson(i); pe.userData.ph = i * 1.7; ch.add(pe); people.push(pe); ch.userData.ocupada = true;
     }
     register(ch, chairs, MUEBLE);
   }
@@ -907,6 +942,7 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
     document.querySelectorAll('[data-mode]').forEach(function(btn){
       btn.setAttribute('aria-pressed', btn.dataset.mode === mode ? 'true' : 'false');
     });
+    refrescarSilla(true);
   }
   // ---------- Analytics: qué formato miran (solo clics de la persona) ----------
   function medir(nombre, variante){
@@ -930,11 +966,15 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
   document.querySelectorAll('[data-orient]').forEach(function(btn){
     btn.addEventListener('click', function(){ orient = btn.dataset.orient; setLayout('mesas'); medirFormato(); });
   });
+  function etiqueta(btn, largo, corto){   // texto largo en la compu, corto en el celu
+    btn.innerHTML = '<span class="lg"></span><span class="ct"></span>';
+    btn.firstChild.textContent = largo; btn.lastChild.textContent = corto;
+  }
   var btnGente = document.getElementById('btn-gente');
   btnGente.addEventListener('click', function(){
     var on = btnGente.getAttribute('aria-pressed') !== 'true';
     btnGente.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btnGente.textContent = on ? 'Ocultar gente' : 'Mostrar gente';
+    etiqueta(btnGente, on ? 'Ocultar gente' : 'Mostrar gente', on ? 'Sin gente' : 'Con gente');
     people.forEach(function(p){ p.visible = on; });
     genteOn = on;
   });
@@ -943,6 +983,9 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
   var PHI_PERSP = 0.85, PHI_TOP = 0.06;
   var orbit = {theta: 0, phi: PHI_PERSP, radius: 20, target: new THREE.Vector3(3.4, 0.6, 4.6)};
   var minR = 6, maxR = 60, phiGoal = null;
+  var silla = null, sillaB = 0, sillaGoal = 0;
+  var fpv = {eye: new THREE.Vector3(), yaw: 0, pitch: 0};
+  var camTmp = new THREE.Vector3(), lookTmp = new THREE.Vector3(), dirTmp = new THREE.Vector3();
   function placeCamera(){
     orbit.phi = Math.min(1.5, Math.max(0.05, orbit.phi));
     orbit.radius = Math.min(maxR, Math.max(minR, orbit.radius));
@@ -952,14 +995,27 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
       orbit.target.y + orbit.radius * Math.cos(orbit.phi),
       orbit.target.z + orbit.radius * sp * Math.cos(orbit.theta)
     );
-    camera.lookAt(orbit.target);
+    if (sillaB > 0.0005){
+      var e = sillaB * sillaB * (3 - 2 * sillaB);       // suave al entrar y al salir
+      fpv.pitch = Math.max(-1.1, Math.min(1.1, fpv.pitch));
+      dirTmp.set(Math.sin(fpv.yaw) * Math.cos(fpv.pitch), Math.sin(fpv.pitch), Math.cos(fpv.yaw) * Math.cos(fpv.pitch));
+      camera.position.lerp(fpv.eye, e);
+      lookTmp.copy(orbit.target).lerp(camTmp.copy(fpv.eye).add(dirTmp), e);
+      camera.lookAt(lookTmp);
+      var fov = 40 + (camera.aspect < 0.8 ? 40 : 22) * e;   // en el celu (vertical), más abierto
+      if (Math.abs(camera.fov - fov) > 0.01){ camera.fov = fov; camera.updateProjectionMatrix(); }
+    } else {
+      if (camera.fov !== 40){ camera.fov = 40; camera.updateProjectionMatrix(); }
+      camera.lookAt(orbit.target);
+    }
   }
   var btnVista = document.getElementById('btn-vista');
   function setTop(on){
     btnVista.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btnVista.textContent = on ? 'Ver en perspectiva' : 'Ver desde arriba';
+    etiqueta(btnVista, on ? 'Ver en perspectiva' : 'Ver desde arriba', on ? 'En perspectiva' : 'Desde arriba');
   }
   btnVista.addEventListener('click', function(){
+    if (silla){ ponerSilla(null); }
     var on = btnVista.getAttribute('aria-pressed') !== 'true';
     setTop(on);
     phiGoal = on ? PHI_TOP : PHI_PERSP;
@@ -987,7 +1043,9 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
     var p = pointers[e.pointerId]; if (!p) return;
     var dx = e.clientX - p.x, dy = e.clientY - p.y;
     p.x = e.clientX; p.y = e.clientY;
-    if (pcount() === 1){
+    if (silla){
+      if (pcount() === 1){ fpv.yaw += dx * 0.005; fpv.pitch += dy * 0.004; }
+    } else if (pcount() === 1){
       orbit.theta -= dx * 0.006; orbit.phi -= dy * 0.005;
       setTop(orbit.phi < 0.25);
     } else if (pcount() === 2){
@@ -1001,11 +1059,21 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
   canvas.addEventListener('pointercancel', release);
   canvas.addEventListener('wheel', function(e){
     e.preventDefault();
+    if (silla) return;
     orbit.radius *= Math.exp(e.deltaY * 0.001);
     marcarGiro();
   }, {passive: false});
   canvas.addEventListener('keydown', function(e){
     var k = e.key, used = true;
+    if (silla){
+      if (k === 'ArrowLeft') fpv.yaw += 0.12;
+      else if (k === 'ArrowRight') fpv.yaw -= 0.12;
+      else if (k === 'ArrowUp') fpv.pitch += 0.08;
+      else if (k === 'ArrowDown') fpv.pitch -= 0.08;
+      else used = false;
+      if (used){ marcarGiro(); e.preventDefault(); }
+      return;
+    }
     if (k === 'ArrowLeft') orbit.theta -= 0.12;
     else if (k === 'ArrowRight') orbit.theta += 0.12;
     else if (k === 'ArrowUp') orbit.phi -= 0.08;
@@ -1014,6 +1082,98 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
     else if (k === '-') orbit.radius *= 1.1;
     else used = false;
     if (used){ userMoved(); e.preventDefault(); }
+  });
+
+  // ---------- Sentarte en una silla ----------
+  var btnSilla = document.getElementById('btn-silla');
+  var textoSilla = {
+    publico: 'Estás sentado en el público. Arrastrá para mirar alrededor.',
+    frente: 'Estás al frente, donde se para quien presenta. Arrastrá para mirar alrededor.'
+  };
+  function mirarA(x, y, z){
+    var dx = x - fpv.eye.x, dy = y - fpv.eye.y, dz = z - fpv.eye.z;
+    fpv.yaw = Math.atan2(dx, dz);
+    fpv.pitch = Math.atan2(dy, Math.hypot(dx, dz));
+  }
+  function refrescarSilla(cambioFormato){
+    if (!silla) return;
+    var tt = tv.userData.t, hayTele = tt.s > 0;
+    var fx = hayTele ? tt.x : 0.35, fz = hayTele ? tt.z : 2.2;
+    if (silla === 'publico'){
+      var libres = chairs.filter(function(c){ return c.userData.t.s > 0 && !c.userData.ocupada; });
+      if (!libres.length) libres = chairs.filter(function(c){ return c.userData.t.s > 0; });
+      libres.sort(function(a, b){
+        return Math.hypot(a.userData.t.x - fx, a.userData.t.z - fz) - Math.hypot(b.userData.t.x - fx, b.userData.t.z - fz);
+      });
+      var c = libres[Math.floor(libres.length * 0.55)] || libres[0];
+      fpv.eye.set(c.userData.t.x, 1.12, c.userData.t.z);
+      if (hayTele) mirarA(fx, 1.35, fz); else mirarA(TW / 2, 1.0, 2.6);
+    } else {
+      fpv.eye.set(1.0, 1.6, hayTele ? fz : 2.2);
+      mirarA(TW - 0.8, 1.0, fpv.eye.z);
+    }
+    document.getElementById('caption').textContent = textoSilla[silla];
+  }
+  function ponerSilla(cual){
+    silla = cual;
+    sillaGoal = cual ? 1 : 0;
+    btnSilla.setAttribute('aria-pressed', cual ? 'true' : 'false');
+    if (cual === 'publico') etiqueta(btnSilla, 'Pararte al frente', 'Al frente');
+    else if (cual === 'frente') etiqueta(btnSilla, 'Volver a la maqueta', 'Volver');
+    else etiqueta(btnSilla, 'Sentarte en una silla', 'Sentarte');
+    if (cual){ phiGoal = null; refrescarSilla(); }
+    else setLayout(current);
+    if (reduceMotion) sillaB = sillaGoal;
+  }
+  btnSilla.addEventListener('click', function(){
+    var sig = silla === null ? 'publico' : (silla === 'publico' ? 'frente' : null);
+    ponerSilla(sig);
+    if (sig) medir('maqueta_silla', sig === 'publico' ? 'público' : 'frente');
+  });
+
+  // ---------- De noche ----------
+  var btnNoche = document.getElementById('btn-noche');
+  function ponerNoche(on, ya){
+    nocheGoal = on ? 1 : 0;
+    btnNoche.setAttribute('aria-pressed', on ? 'true' : 'false');
+    etiqueta(btnNoche, on ? 'Ver de día' : 'Ver de noche', on ? 'De día' : 'De noche');
+    if (ya || reduceMotion){ nocheB = nocheGoal; aplicarNoche(); }
+  }
+  btnNoche.addEventListener('click', function(){
+    var on = nocheGoal === 0;
+    ponerNoche(on);
+    if (on) medir('maqueta_noche', 'de noche');
+  });
+
+  // ---------- Compartir esta vista ----------
+  var btnCompartir = document.getElementById('btn-compartir');
+  function linkVista(){
+    var q = ['formato=' + current];
+    if (current === 'mesas') q.push('mesas=' + tableCount, 'orientacion=' + orient);
+    else q.push('modo=' + mode);
+    if (nocheGoal) q.push('noche=1');
+    if (silla) q.push('silla=' + silla);
+    return 'https://arcosv.com.ar/maqueta.html?' + q.join('&');
+  }
+  function avisoBoton(texto){
+    etiqueta(btnCompartir, texto, texto);
+    clearTimeout(avisoBoton.t);
+    avisoBoton.t = setTimeout(function(){ etiqueta(btnCompartir, 'Compartir esta vista', 'Compartir'); }, 2500);
+  }
+  function copiar(url){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ avisoBoton('Link copiado ✓'); }, function(){ window.prompt('Copiá este link:', url); });
+    } else window.prompt('Copiá este link:', url);
+  }
+  btnCompartir.addEventListener('click', function(){
+    var url = linkVista();
+    medir('maqueta_compartir', url.split('?')[1]);
+    var celu = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+    if (celu && navigator.share){
+      navigator.share({title: 'Maqueta de Arcos V', text: 'Mirá cómo quedaría la sala en Arcos V:', url: url}).catch(function(err){
+        if (!err || err.name !== 'AbortError') copiar(url);
+      });
+    } else copiar(url);
   });
 
   // ---------- Tamaño y tema ----------
@@ -1030,7 +1190,8 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
 
   function applyTheme(){
     var bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#FAF6EC';
-    renderer.setClearColor(new THREE.Color(bg), 1);
+    dayBg.set(bg);
+    aplicarNoche();
   }
   applyTheme();
   if (window.matchMedia){
@@ -1066,6 +1227,15 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
       orbit.phi += (phiGoal - orbit.phi) * (1 - Math.exp(-dt * 5));
       if (Math.abs(phiGoal - orbit.phi) < 0.003){ orbit.phi = phiGoal; phiGoal = null; }
     }
+    if (sillaB !== sillaGoal){
+      sillaB += (sillaGoal > sillaB ? 1 : -1) * dt / 0.9;
+      sillaB = Math.min(1, Math.max(0, sillaB));
+    }
+    if (nocheB !== nocheGoal){
+      nocheB += (nocheGoal > nocheB ? 1 : -1) * dt / 1.2;
+      nocheB = Math.min(1, Math.max(0, nocheB));
+      aplicarNoche();
+    }
     updateWalkers(now);
     updateCharlas(now);
     updateBarista(now);
@@ -1081,7 +1251,16 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
   }
 
   resize();
-  setLayout('auditorio', true);
+  // Si llega con un link compartido, abre en esa vista
+  var q = new URLSearchParams(location.search);
+  if (layouts[q.get('formato')]) current = q.get('formato');
+  if (q.get('modo') === 'max' || q.get('modo') === 'comoda') mode = q.get('modo');
+  if (/^[2-6]$/.test(q.get('mesas') || '')) tableCount = +q.get('mesas');
+  if (q.get('orientacion') === 'jardin' || q.get('orientacion') === 'ancho') orient = q.get('orientacion');
+  setLayout(current, true);
+  if (q.get('noche') === '1') ponerNoche(true, true);
+  if (q.get('silla') === 'publico' || q.get('silla') === 'frente'){ ponerSilla(q.get('silla')); sillaB = 1; }
+  if (q.get('formato')) medir('maqueta_link_compartido', location.search.slice(1));
   frame();
 })();
 </script>
