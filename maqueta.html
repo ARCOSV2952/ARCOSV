@@ -650,7 +650,7 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
   })();
 
   // ---------- Piezas móviles de la sala taller ----------
-  var N_CHAIRS = 42;
+  var N_CHAIRS = 36;
   var chairs = [], tables = [], movers = [];
   function register(obj, list, base){
     obj.userData.base = base || 1;
@@ -819,12 +819,12 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
   var layouts = {
     auditorio: {
       caption: {
-        max: 'Auditorio, capacidad máxima: 42 sillas en 7 filas, con pasillo angosto al medio.',
+        max: 'Auditorio, capacidad máxima: 36 sillas en 6 filas, con pasillo angosto al medio.',
         comoda: 'Auditorio cómodo: 30 sillas en 5 filas, pasillo de 70 cm y la primera fila a 2 m de la tele.'
       },
       build: function(mode){
         var c = [];
-        var xs = mode === 'max' ? [5.1, 4.3, 3.5, 2.7, 1.9, 1.1, 0.3] : [4.4, 3.5, 2.6, 1.7, 0.8];
+        var xs = mode === 'max' ? [5.1, 4.14, 3.18, 2.22, 1.26, 0.3] : [4.4, 3.5, 2.6, 1.7, 0.8];
         var zs = mode === 'max' ? [0.6, 1.1, 1.6, 2.6, 3.1, 3.6] : [0.55, 1.05, 1.55, 2.65, 3.15, 3.65];
         xs.forEach(function(x){ zs.forEach(function(z){ c.push(P(TW - x, z, FACE.nx)); }); });   // mirando a la tele
         return {chairs: c, tables: [], tv: TVPOS};
