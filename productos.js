@@ -20,6 +20,7 @@
               1ª = maceta GRANDE con las medidas dibujadas (es la que se ve primero en la ficha)
               2ª = maceta CHICA a escala real, 24 px = 1 cm (es la que se ve en la grilla,
                    así se compara el tamaño entre modelos)
+   animacion  true si tiene la animación de tamaño (regla + taza) en tamano.html
    medidas    filas de la tabla: ["Título", "Valor"]
    ===================================================================== */
 
@@ -32,6 +33,7 @@ var PRODUCTOS = [
 
   {
     id: "samba",
+    animacion: true,
     nombre: "Samba",
     categoria: "Macetas",
     tipo: "la maceta",
@@ -54,6 +56,7 @@ var PRODUCTOS = [
 
   {
     id: "diamante",
+    animacion: true,
     nombre: "Diamante",
     categoria: "Macetas",
     tipo: "la maceta",
@@ -96,6 +99,7 @@ var PRODUCTOS = [
 
   {
     id: "florencia-esfera",
+    animacion: true,
     nombre: "Florencia Esfera",
     categoria: "Macetas",
     tipo: "la maceta",

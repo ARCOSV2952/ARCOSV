@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tamaño de la maceta · La Tienda de Arcos V</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Animación de tamaño: taza del bar (6 cm) + regla + la maceta. Se muestra dentro de la ficha de la tienda. */
+html,body{margin:0;height:100%;background:#EDE3D1;overflow:hidden}
+#marco{position:relative;width:100%;height:100%}
+#e{position:absolute;left:0;top:0;width:1080px;height:1080px;transform-origin:0 0;font-family:'Work Sans',system-ui,sans-serif}
+.e{position:absolute;left:0;top:0}
+.e img{width:100%;height:100%;display:block}
+.piso{height:10px;background:rgba(138,106,59,.25)}
+.regla{background:#E2C38E;border:3px solid #8A6A3B;border-radius:4px}
+.raya{height:3px;background:#5A4320}
+.rnum{font:600 28px 'Work Sans',sans-serif;color:#5A4320}
+.marca{height:6px;background:#FFC107;box-shadow:0 0 0 2px rgba(59,68,48,.35)}
+.valor{background:#FFC107;color:#2B2A26;font:600 52px/1 'Work Sans',sans-serif;padding:10px 18px;border-radius:2px;white-space:nowrap}
+.texto{width:1000px;text-align:center;font:500 46px/1.25 'Work Sans',sans-serif;color:#3B4430}
+.texto b{color:#8A6A3B;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="marco"><div id="e"></div></div>
+<script>
+{
+// Recortes a 24 px por cm. w y h: tamaño del recorte en cm. alto: medida real de la maceta.
+const MACETAS={
+  'samba':{img:'tamano-samba.webp',w:14.67,h:13.67,alto:13},
+  'diamante':{img:'tamano-diamante.webp',w:14.79,h:15.17,alto:15},
+  'florencia-esfera':{img:'tamano-florencia.webp',w:26.79,h:19.71,alto:19,ancho:27}
+};
+const TAZA={img:'tamano-taza.webp',w:10,h:6.09,alto:6};
+const id=decodeURIComponent(location.hash.slice(1)); const P=MACETAS[id]||MACETAS.samba;
+const sc=document.getElementById('e');
+const el=(c,h,css)=>{const d=document.createElement('div');d.className='e '+c;if(h)d.innerHTML=h;Object.assign(d.style,css||{});sc.appendChild(d);return d};
+const put=(d,x,y,o)=>{d.style.transform=`translate(${x}px,${y}px)`;d.style.opacity=o??1};
+const ease=t=>t<=0?0:t>=1?1:1-Math.pow(1-t,3), lin=(t,a,b)=>t<=a?0:t>=b?1:(t-a)/(b-a), lerp=(a,b,p)=>a+(b-a)*p;
+const coma=n=>String(n).replace('.',',');
+
+// Escala: que entren taza + regla + maceta a lo ancho, y la regla a lo alto
+const R=Math.ceil((Math.max(P.h,P.alto)+3)/5)*5, RW=3.2, G=1;
+const s=Math.min(42,(1080-80)/(TAZA.w+G+RW+G+P.w),(1080-330)/R);
+const base=830, total=(TAZA.w+G+RW+G+P.w)*s, x0=(1080-total)/2;
+const tx=x0, rx=tx+(TAZA.w+G)*s, rw=RW*s, px=rx+rw+G*s;
+
+put(el('piso','',{width:'1080px'}),0,base);
+const taza=el('',`<img src="${TAZA.img}" alt="Taza de café de 6 cm">`,{width:TAZA.w*s+'px',height:TAZA.h*s+'px'}); put(taza,tx,base-TAZA.h*s);
+const regla=el('regla','',{width:rw+'px',height:(R*s+12)+'px'}); put(regla,rx,base-R*s-12);
+for(let cm=1;cm<=R;cm++){const l=cm%5===0?rw*.6:rw*.3;put(el('raya','',{width:l+'px'}),rx+rw-l-3,base-cm*s-1);if(cm%5===0)put(el('rnum',String(cm)),rx+6,base-cm*s-16)}
+const maceta=el('',`<img src="${P.img}" alt="Maceta">`,{width:P.w*s+'px',height:P.h*s+'px'});
+const marca=el('marca',''), valor=el('valor',''), texto=el('texto','');
+marca.style.zIndex=valor.style.zIndex=5;
+
+function tazas(a){const r=a/TAZA.alto, m=Math.round(r*2)/2, pal={1:'una taza',1.5:'una taza y media',2:'dos tazas',2.5:'dos tazas y media',3:'tres tazas',3.5:'tres tazas y media',4:'cuatro tazas',4.5:'cuatro tazas y media',5:'cinco tazas'}[m]||(m+' tazas');return (r>m+.08?'más de ':r<m-.08?'casi ':'')+pal}
+const txt1='Una taza de café: <b>6 cm</b>';
+const txt2=`<b>${coma(P.alto)} cm</b> de alto: ${tazas(P.alto)}`+(P.ancho?`<br>y <b>${P.ancho} cm</b> de ancho`:'');
+
+const dur=8;
+function draw(t){
+  const a=ease(lin(t,.3,1.3)), b=ease(lin(t,2.1,2.7)), c=ease(lin(t,2.9,4));
+  put(maceta,lerp(1100,px,b),base-P.h*s,b>0?1:0);
+  let alto,x0m,x1m;
+  if(t<2.6){alto=TAZA.alto*a;x0m=tx;x1m=rx+rw}else{alto=lerp(TAZA.alto,P.alto,c);x0m=rx;x1m=px+P.w*s}
+  const y=base-alto*s, vis=lin(t,.2,.4);
+  marca.style.width=(x1m-x0m)+'px'; put(marca,x0m,y-3,vis);
+  valor.textContent=coma(Math.round(alto*2)/2)+' cm';
+  const vw=valor.offsetWidth||160; put(valor,Math.min(1080-vw-24,Math.max(24,x1m-vw)),y-80,vis);
+  if(t<2.6){texto.innerHTML=txt1;put(texto,40,base+50,ease(lin(t,.8,1.2))*(1-lin(t,2.2,2.5)))}
+  else{texto.innerHTML=txt2;put(texto,40,base+50,ease(lin(t,3.6,4.1)))}
+}
+const ajustar=()=>{const m=document.getElementById('marco');sc.style.transform=`scale(${Math.min(m.clientWidth,m.clientHeight)/1080})`;sc.style.left=(m.clientWidth-Math.min(m.clientWidth,m.clientHeight))/2+'px'};
+new ResizeObserver(ajustar).observe(document.body); ajustar();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){draw(dur)}
+else{let t0=performance.now();const loop=n=>{let t=(n-t0)/1000;if(t>dur+1.2){t0=n;t=0}if(!window.__pausa)draw(Math.min(t,dur));requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+window.__dibujar=draw;
+}
+</script>
+</body>
+</html>
