@@ -432,6 +432,74 @@
       }
      }
     }
+   },
+   {
+    "@type": "ListItem",
+    "position": 6,
+    "item": {
+     "@type": "Product",
+     "name": "Cilindro Combinado Chico Maíz",
+     "description": "La versión chica del cilindro combinado: esmalte maíz brillante arriba y champagne mate abajo, con plato a juego. Tiene orificio de drenaje, así que se planta directo. Ideal para suculentas, cactus o una planta chica de escritorio.",
+     "sku": "cilindro-combinado-maiz",
+     "category": "Macetas",
+     "material": "Cerámica esmaltada",
+     "brand": {
+      "@type": "Brand",
+      "name": "Arcos V"
+     },
+     "image": [
+      "https://arcosv.com.ar/cilindro-combinado-maiz-medidas.webp",
+      "https://arcosv.com.ar/cilindro-combinado-maiz-1.webp"
+     ],
+     "height": {
+      "@type": "QuantitativeValue",
+      "value": 8.5,
+      "unitCode": "CMT"
+     },
+     "width": {
+      "@type": "QuantitativeValue",
+      "value": 10.5,
+      "unitCode": "CMT"
+     },
+     "additionalProperty": [
+      {
+       "@type": "PropertyValue",
+       "name": "Diámetro",
+       "value": "10,5 cm"
+      },
+      {
+       "@type": "PropertyValue",
+       "name": "Alto",
+       "value": "8,5 cm"
+      },
+      {
+       "@type": "PropertyValue",
+       "name": "Plato",
+       "value": "12 cm"
+      },
+      {
+       "@type": "PropertyValue",
+       "name": "Material",
+       "value": "Cerámica esmaltada"
+      },
+      {
+       "@type": "PropertyValue",
+       "name": "Incluye plato",
+       "value": "Sí"
+      }
+     ],
+     "offers": {
+      "@type": "Offer",
+      "price": "26000",
+      "priceCurrency": "ARS",
+      "itemCondition": "https://schema.org/NewCondition",
+      "availability": "https://schema.org/InStock",
+      "url": "https://arcosv.com.ar/tienda.html#cilindro-combinado-maiz",
+      "seller": {
+       "@id": "https://arcosv.com.ar/#business"
+      }
+     }
+    }
    }
   ]
  }
@@ -439,7 +507,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --crema:#FAF6EC;
@@ -678,6 +746,46 @@ body:has(dialog[open]){overflow:hidden}
   .buscar{flex:1 1 100%}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== Estética 2027: verde oliva, títulos finos, fotos grandes ===== */
+:root{
+  --verde-hondo:#3B4430;   /* verde oliva, color principal */
+  --arena:#EDE3D1;
+  --ratan:#8A6A3B;
+  --amarillo:#FFC107;      /* solo en botones */
+  --papel:#EDE3D1;
+  --linea:#E3D7C1;
+}
+.envoltorio{max-width:1200px}
+.portada{padding:64px 0 0;border-bottom:0}
+.portada-eyebrow{color:var(--ratan);letter-spacing:3px}
+.portada h1{font-weight:300;font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.02;letter-spacing:-.02em;max-width:22ch}
+.portada p{font-size:1.06rem;max-width:58ch}
+.familia{margin:48px calc(50% - 50vw) 0;background:var(--arena)}
+.familia img{display:block;width:100%;max-width:1600px;height:auto;margin:0 auto}
+.familia figcaption{max-width:1200px;margin:0 auto;padding:12px 24px 18px;font-size:14px;color:var(--ratan)}
+.barra{border-bottom:1px solid var(--linea)}
+.tarjeta .foto,.principal,.miniaturas button{border-radius:2px}
+.tarjeta h3{font-weight:400;font-size:1.3rem;letter-spacing:-.005em}
+.tarjeta .tarjeta-precio{font-weight:500}
+.tarjeta a:hover img,.tarjeta a:focus-visible img{transform:none}
+.tarjeta a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.etiqueta{background:rgba(250,246,236,.92);color:var(--verde-hondo);font-weight:500}
+.ficha h2{font-weight:300;font-size:2.8rem;letter-spacing:-.015em}
+.consultar{background:var(--amarillo);color:#2B2A26;border-radius:2px}
+.consultar:hover,.consultar:focus{background:#F2B500}
+dialog.detalle{border-radius:2px}
+dialog.detalle::backdrop{background:rgba(59,68,48,.6)}
+.taller{border-top:1px solid var(--linea);margin-top:8px}
+.taller h3{font-weight:300;font-size:2rem}
+.grilla{gap:44px 28px;padding:48px 0 72px}
+@media (max-width:760px){
+  .ficha h2{font-size:2.2rem}
+  .familia{margin-top:36px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .familia img{width:960px;max-width:none}
+  .familia figcaption{position:sticky;left:0;width:100vw}
+  .grilla{gap:32px 14px}
+}
 </style>
 </head>
 <body>
@@ -685,13 +793,17 @@ body:has(dialog[open]){overflow:hidden}
 <div class="envoltorio">
 
   <header class="cabecera">
-    <a class="volver" href="index.html">← Arcos V</a>
+    <a class="volver" href="jardineria.html">← Clase de jardinería · Arcos V</a>
   </header>
 
   <section class="portada">
     <span class="portada-eyebrow">La Tienda de Arcos V</span>
     <h1>Macetas de cerámica y de diseño</h1>
     <p>Las elegimos una por una durante nueve años de vivero. Cada modelo tiene su precio, sus medidas y una foto a escala para comparar tamaños. Son unidades contadas: cuando se termina un modelo, no vuelve. Se retiran en Núñez.</p>
+    <figure class="familia">
+      <img src="tienda-familia.webp" width="3070" height="720" alt="Todas las macetas de la tienda en fila, a la misma escala, de la más chica a la más grande">
+      <figcaption>Todas a la misma escala: de un vistazo ves cuál es más chica y cuál más grande.</figcaption>
+    </figure>
   </section>
 
   <!-- Los productos se cargan desde productos.js (ahí se agregan modelos nuevos) -->
@@ -701,11 +813,12 @@ body:has(dialog[open]){overflow:hidden}
   </section>
 
   <section class="grilla" id="grilla" aria-label="Productos"><!--PRE:INI-->
-<article class="tarjeta"><a href="#samba"><div class="foto"><img src="samba-1.webp?v=2468dd2b" alt="Samba a escala" loading="lazy"></div><h3>Samba</h3><p class="tarjeta-precio">$35.000</p><p class="tarjeta-medida">Ancho 15,5 cm · Alto 13 cm</p><p class="tarjeta-resumen">Tres anillos ondulados en cerámica esmaltada verde pastel. Chica y con mucha presencia, va bien con suculentas y plantas colgantes cortas. Tiene orificio de drenaje, así que se planta directo.</p><p class="tarjeta-resumen">Medidas y datos: Diámetro: 15,5 cm; Alto: 13 cm; Boca interna: 12,5 cm; Peso: 1 kg; Material: Cerámica esmaltada.</p></a></article>
-<article class="tarjeta"><a href="#diamante"><div class="foto"><img src="diamante-1.webp?v=2468dd2b" alt="Diamante a escala" loading="lazy"></div><h3>Diamante</h3><p class="tarjeta-precio">$32.000</p><p class="tarjeta-medida">Ancho 15 cm · Alto 15 cm</p><p class="tarjeta-resumen">Cerámica esmaltada verde pastel con pliegues facetados que cambian con la luz. Tiene orificio de drenaje, así que se planta directo.</p><p class="tarjeta-resumen">Medidas y datos: Boca: 15 cm; Alto: 15 cm; Base: 11 cm; Material: Cerámica esmaltada.</p></a></article>
-<article class="tarjeta"><a href="#cilindro-grande"><div class="foto"><img src="cilindro-grande-1.webp?v=2468dd2b" alt="Cilindro Grande a escala" loading="lazy"><span class="etiqueta">Con plato</span></div><h3>Cilindro Grande</h3><p class="tarjeta-precio">$40.000</p><p class="tarjeta-medida">Ancho 14 cm · Alto 11 cm</p><p class="tarjeta-resumen">Cilindro liso en cerámica esmaltada amarillo mostaza, con plato a juego. Tiene orificio de drenaje, así que se planta directo.</p><p class="tarjeta-resumen">Medidas y datos: Diámetro: 14 cm; Alto: 11 cm; Plato: 16,5 cm; Material: Cerámica esmaltada.</p></a></article>
-<article class="tarjeta"><a href="#florencia-esfera"><div class="foto"><img src="florencia-esfera-1.webp?v=2468dd2b" alt="Florencia Esfera a escala" loading="lazy"><span class="etiqueta">Con plato</span></div><h3>Florencia Esfera</h3><p class="tarjeta-precio">$23.000</p><p class="tarjeta-medida">Ancho 27 cm · Alto 19 cm</p><p class="tarjeta-resumen">Esfera de 7 litros con acabado símil piedra, liviana y resistente. Es apta para intemperie: soporta sol, lluvia y humedad sin decolorarse. Tiene agujero de drenaje y plato incluido.</p><p class="tarjeta-resumen">Medidas y datos: Alto: 19 cm; Ancho máximo: 27 cm; Diámetro de la boca: 17 cm; Diámetro de la base: 9 cm; Capacidad: 7 litros; Peso: 0,4 kg; Material: Polietileno rotomoldeado; Acabado: Símil piedra; Plato: Incluido.</p></a></article>
-<article class="tarjeta"><a href="#cilindro-combinado-rosa"><div class="foto"><img src="cilindro-grande-rosa-1.webp?v=2468dd2b" alt="Cilindro Combinado Rosa y Champagne a escala" loading="lazy"><span class="etiqueta">Con plato</span></div><h3>Cilindro Combinado Rosa y Champagne</h3><p class="tarjeta-precio">$42.500</p><p class="tarjeta-medida">Ancho 14 cm · Alto 11 cm</p><p class="tarjeta-resumen">Cilindro esmaltado a mano en dos tonos: rosa claro brillante arriba y champagne mate abajo, con plato a juego. Tiene orificio de drenaje, así que se planta directo. Sirve para interior y exterior. No conviene dejar agua estancada en el plato.</p><p class="tarjeta-resumen">Medidas y datos: Diámetro: 14 cm; Alto: 11 cm; Plato: 16,5 cm; Material: Cerámica esmaltada a mano.</p></a></article>
+<article class="tarjeta"><a href="#samba"><div class="foto"><img src="samba-1.webp?v=9515ad5e" alt="Samba a escala" loading="lazy"></div><h3>Samba</h3><p class="tarjeta-precio">$35.000</p><p class="tarjeta-medida">Ancho 15,5 cm · Alto 13 cm</p><p class="tarjeta-resumen">Tres anillos ondulados en cerámica esmaltada verde pastel. Chica y con mucha presencia, va bien con suculentas y plantas colgantes cortas. Tiene orificio de drenaje, así que se planta directo.</p><p class="tarjeta-resumen">Medidas y datos: Diámetro: 15,5 cm; Alto: 13 cm; Boca interna: 12,5 cm; Peso: 1 kg; Material: Cerámica esmaltada.</p></a></article>
+<article class="tarjeta"><a href="#diamante"><div class="foto"><img src="diamante-1.webp?v=9515ad5e" alt="Diamante a escala" loading="lazy"></div><h3>Diamante</h3><p class="tarjeta-precio">$32.000</p><p class="tarjeta-medida">Ancho 15 cm · Alto 15 cm</p><p class="tarjeta-resumen">Cerámica esmaltada verde pastel con pliegues facetados que cambian con la luz. Tiene orificio de drenaje, así que se planta directo.</p><p class="tarjeta-resumen">Medidas y datos: Boca: 15 cm; Alto: 15 cm; Base: 11 cm; Material: Cerámica esmaltada.</p></a></article>
+<article class="tarjeta"><a href="#cilindro-grande"><div class="foto"><img src="cilindro-grande-1.webp?v=9515ad5e" alt="Cilindro Grande a escala" loading="lazy"><span class="etiqueta">Con plato</span></div><h3>Cilindro Grande</h3><p class="tarjeta-precio">$40.000</p><p class="tarjeta-medida">Ancho 14 cm · Alto 11 cm</p><p class="tarjeta-resumen">Cilindro liso en cerámica esmaltada amarillo mostaza, con plato a juego. Tiene orificio de drenaje, así que se planta directo.</p><p class="tarjeta-resumen">Medidas y datos: Diámetro: 14 cm; Alto: 11 cm; Plato: 16,5 cm; Material: Cerámica esmaltada.</p></a></article>
+<article class="tarjeta"><a href="#florencia-esfera"><div class="foto"><img src="florencia-esfera-1.webp?v=9515ad5e" alt="Florencia Esfera a escala" loading="lazy"><span class="etiqueta">Con plato</span></div><h3>Florencia Esfera</h3><p class="tarjeta-precio">$23.000</p><p class="tarjeta-medida">Ancho 27 cm · Alto 19 cm</p><p class="tarjeta-resumen">Esfera de 7 litros con acabado símil piedra, liviana y resistente. Es apta para intemperie: soporta sol, lluvia y humedad sin decolorarse. Tiene agujero de drenaje y plato incluido.</p><p class="tarjeta-resumen">Medidas y datos: Alto: 19 cm; Ancho máximo: 27 cm; Diámetro de la boca: 17 cm; Diámetro de la base: 9 cm; Capacidad: 7 litros; Peso: 0,4 kg; Material: Polietileno rotomoldeado; Acabado: Símil piedra; Plato: Incluido.</p></a></article>
+<article class="tarjeta"><a href="#cilindro-combinado-rosa"><div class="foto"><img src="cilindro-grande-rosa-1.webp?v=9515ad5e" alt="Cilindro Combinado Rosa y Champagne a escala" loading="lazy"><span class="etiqueta">Con plato</span></div><h3>Cilindro Combinado Rosa y Champagne</h3><p class="tarjeta-precio">$42.500</p><p class="tarjeta-medida">Ancho 14 cm · Alto 11 cm</p><p class="tarjeta-resumen">Cilindro esmaltado a mano en dos tonos: rosa claro brillante arriba y champagne mate abajo, con plato a juego. Tiene orificio de drenaje, así que se planta directo. Sirve para interior y exterior. No conviene dejar agua estancada en el plato.</p><p class="tarjeta-resumen">Medidas y datos: Diámetro: 14 cm; Alto: 11 cm; Plato: 16,5 cm; Material: Cerámica esmaltada a mano.</p></a></article>
+<article class="tarjeta"><a href="#cilindro-combinado-maiz"><div class="foto"><img src="cilindro-combinado-maiz-1.webp?v=9515ad5e" alt="Cilindro Combinado Chico Maíz a escala" loading="lazy"><span class="etiqueta">Con plato</span></div><h3>Cilindro Combinado Chico Maíz</h3><p class="tarjeta-precio">$26.000</p><p class="tarjeta-medida">Ancho 10,5 cm · Alto 8,5 cm</p><p class="tarjeta-resumen">La versión chica del cilindro combinado: esmalte maíz brillante arriba y champagne mate abajo, con plato a juego. Tiene orificio de drenaje, así que se planta directo. Ideal para suculentas, cactus o una planta chica de escritorio.</p><p class="tarjeta-resumen">Medidas y datos: Diámetro: 10,5 cm; Alto: 8,5 cm; Plato: 12 cm; Material: Cerámica esmaltada.</p></a></article>
 <!--PRE:FIN--></section>
   <noscript><p class="vacio">Para ver los productos necesitás tener JavaScript activado. Escribinos por WhatsApp y te contamos qué tenemos.</p></noscript>
 
@@ -718,7 +831,7 @@ body:has(dialog[open]){overflow:hidden}
 
 </div>
 
-<script src="productos.js?v=2468dd2b"></script>
+<script src="productos.js?v=9515ad5e"></script>
 <script>
 (function(){
   var P = PRODUCTOS, W = TIENDA.whatsapp;
@@ -729,7 +842,7 @@ body:has(dialog[open]){overflow:hidden}
      es el mismo recorte para todas, las diferencias de tamaño se ven de un vistazo. */
   /* VER cambia solo cuando cambian productos.js o las fotos (lo actualiza prerender.py);
      se agrega a los links para que el navegador no use copias viejas guardadas. */
-  var VER = '2468dd2b';
+  var VER = '9515ad5e';
   function F(f){ return f + '?v=' + VER; }
   var PX_CM = 24, BASE_Y = 782;
   var maxAncho = Math.max.apply(null, P.map(function(p){ return p.ancho; }));

@@ -139,6 +139,27 @@ var PRODUCTOS = [
       ["Plato", "16,5 cm"],
       ["Material", "Cerámica esmaltada a mano"]
     ]
+  },
+
+  {
+    id: "cilindro-combinado-maiz",
+    nombre: "Cilindro Combinado Chico Maíz",
+    categoria: "Macetas",
+    tipo: "la maceta",
+    precio: 26000,
+    ancho: 10.5,
+    alto: 8.5,
+    material: "Cerámica esmaltada",
+    plato: true,
+    agotado: false,
+    resumen: "La versión chica del cilindro combinado: esmalte maíz brillante arriba y champagne mate abajo, con plato a juego. Tiene orificio de drenaje, así que se planta directo. Ideal para suculentas, cactus o una planta chica de escritorio.",
+    fotos: ["cilindro-combinado-maiz-medidas.webp", "cilindro-combinado-maiz-1.webp"],
+    medidas: [
+      ["Diámetro", "10,5 cm"],
+      ["Alto", "8,5 cm"],
+      ["Plato", "12 cm"],
+      ["Material", "Cerámica esmaltada"]
+    ]
   }
 
 ];
