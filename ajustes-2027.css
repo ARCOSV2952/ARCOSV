@@ -46,3 +46,7 @@ body { background-color: #FFFBF2; }
 .tapa-ver, .boton { font-family: 'Work Sans', sans-serif !important; }
 .diez .num { font-weight: 300 !important; }
 img, video { border-radius: 2px !important; }
+
+/* Sobre terracota los botones van en lino, no en amarillo */
+.card-madera .btn-cta, .cta-final .btn-cta, .cta-box .btn-cta { background: #FFFBF2 !important; color: #8A3820 !important; }
+.card-madera .btn-cta:hover, .cta-final .btn-cta:hover, .cta-box .btn-cta:hover { background: #F4E3C8 !important; }
