@@ -19,8 +19,8 @@ h3 { font-weight: 400 !important; }
 .stat-box .num, .tarifa-row .precio, .tarifa-row .valor { font-weight: 300 !important; }
 .card-suave, .stat-box { border: 1px solid #D9CCB4; }
 .card-oscura, .card-destacada { background: #333C27 !important; }
-.card-madera, .cta-final, .cta-box { background: #A8482B !important; }
-.eyebrow, .articulo-eyebrow, .event-category { color: #A8482B !important; }
+.card-madera, .cta-final, .cta-box { background: #913B22 !important; }
+.eyebrow, .articulo-eyebrow, .event-category { color: #913B22 !important; }
 body { background-color: #FFFBF2; }
 .hero-simple { background: #F4E3C8 !important; }
 .aviso-precios, .nota { background: transparent !important; border: 0 !important; border-top: 1px solid #D9CCB4 !important; padding: 16px 0 !important; }
@@ -48,5 +48,5 @@ body { background-color: #FFFBF2; }
 img, video { border-radius: 2px !important; }
 
 /* Sobre terracota los botones van en lino, no en amarillo */
-.card-madera .btn-cta, .cta-final .btn-cta, .cta-box .btn-cta { background: #FFFBF2 !important; color: #8A3820 !important; }
+.card-madera .btn-cta, .cta-final .btn-cta, .cta-box .btn-cta { background: #FFFBF2 !important; color: #7A2F1A !important; }
 .card-madera .btn-cta:hover, .cta-final .btn-cta:hover, .cta-box .btn-cta:hover { background: #F4E3C8 !important; }

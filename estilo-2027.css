@@ -6,9 +6,9 @@
 :root {
   /* Los colores de los bloques grandes: cambiando estos cambia el carácter de la página */
   --bloque: #333C27;     /* oliva profundo: tarifas y opiniones */
-  --fuerte: #A8482B;     /* terracota, como el piso de la sala */
+  --fuerte: #913B22;     /* terracota, como el piso de la sala */
   --fuerte-t: #FFF9EC;   /* texto sobre terracota */
-  --acento: #A8482B;     /* links al pasar el mouse, detalles */
+  --acento: #913B22;     /* links al pasar el mouse, detalles */
   --ink: #2C3421;        /* oliva muy oscuro: títulos */
   --ink-mid: #566047;
   --wood: #3D2A1D;       /* madera: textos */
