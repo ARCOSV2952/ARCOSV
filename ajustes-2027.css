@@ -18,7 +18,11 @@ h3 { font-weight: 400 !important; }
 .card-suave, .card-oscura, .card-madera, .card-destacada, .stat-box, .nota, .ejemplo, .aviso-alt, .cta-final, .cta-box, .rubro, .aviso-precios, .box-info, .proxima, .main-image, .galeria img, .galeria video, .articulo-hero, .btn-cta, .btn-ws, .proxima-flyer, iframe { border-radius: 2px !important; box-shadow: none !important; }
 .stat-box .num, .tarifa-row .precio, .tarifa-row .valor { font-weight: 300 !important; }
 .card-suave, .stat-box { border: 1px solid #D9CCB4; }
-.card-madera, .cta-final, .cta-box { background: #3B4430 !important; }
+.card-oscura, .card-destacada { background: #333C27 !important; }
+.card-madera, .cta-final, .cta-box { background: #A8482B !important; }
+.eyebrow, .articulo-eyebrow, .event-category { color: #A8482B !important; }
+body { background-color: #FFFBF2; }
+.hero-simple { background: #F4E3C8 !important; }
 .aviso-precios, .nota { background: transparent !important; border: 0 !important; border-top: 1px solid #D9CCB4 !important; padding: 16px 0 !important; }
 .card-oscura .nota, .card-madera .nota { border-top-color: rgba(250,246,236,0.3) !important; }
 .btn-cta, .btn-ws { font-weight: 600 !important; }

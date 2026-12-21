@@ -4,17 +4,22 @@
    El amarillo se usa SOLO en los botones principales.
    ========================================================== */
 :root {
-  --ink: #3B4430;        /* verde oliva: color principal */
+  /* Los colores de los bloques grandes: cambiando estos cambia el carácter de la página */
+  --bloque: #333C27;     /* oliva profundo: tarifas y opiniones */
+  --fuerte: #A8482B;     /* terracota, como el piso de la sala */
+  --fuerte-t: #FFF9EC;   /* texto sobre terracota */
+  --acento: #A8482B;     /* links al pasar el mouse, detalles */
+  --ink: #2C3421;        /* oliva muy oscuro: títulos */
   --ink-mid: #566047;
   --wood: #3D2A1D;       /* madera: textos */
   --wood-mid: #6B4E3A;
   --ink-soft: #5A4A38;   /* texto secundario */
-  --cream: #FAF6EC;      /* lino: fondo */
-  --cream-deep: #EDE3D1; /* arena: secciones */
+  --cream: #FFFBF2;      /* lino: fondo */
+  --cream-deep: #F4E3C8; /* arena: secciones */
   --wine: #6E5A3E;       /* textos chicos */
   --wine-deep: #55442D;
   --ratan: #8A6A3B;
-  --linea: #D9CCB4;
+  --linea: #DCC9A6;
   --gold: #FFC107;
   --gold-deep: #EDB200;
   --white: #FFFFFF;
@@ -26,20 +31,25 @@
 html { scroll-behavior: smooth; scroll-padding-top: var(--alto-nav); overflow-x: clip; }
 body { font-family: 'Work Sans', sans-serif; background: var(--cream); color: var(--wood); padding-top: var(--alto-nav); overflow-x: clip; -webkit-font-smoothing: antialiased; line-height: 1.6; }
 img { max-width: 100%; }
-h1, h2, h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; color: var(--ink); text-wrap: balance; }
+h1, h2, h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 400; color: var(--ink); text-wrap: balance; }
 a { color: inherit; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--ratan); outline-offset: 3px; }
 
 .seccion-centrada { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 24px; }
 section { padding: 108px 0; }
 .arena { background: var(--cream-deep); }
-.oliva { background: var(--ink); color: var(--cream); }
+.oliva { background: var(--bloque); color: var(--cream); }
+.fuerte { background: var(--fuerte); color: var(--fuerte-t); }
+.fuerte h2, .fuerte .bajada { color: var(--fuerte-t); }
+.fuerte .btn-linea { border-color: var(--fuerte-t); color: var(--fuerte-t); }
+.fuerte .btn-linea:hover { background: rgba(255,255,255,0.14); }
+.que-es-texto { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(21px, 2.1vw, 28px); line-height: 1.4; margin-bottom: 40px; }
 .oliva h2, .oliva h3 { color: var(--cream); }
 
 /* Títulos */
 .titulo { font-size: clamp(34px, 4.2vw, 58px); line-height: 1.06; letter-spacing: -0.02em; }
 .bajada { font-size: 17px; line-height: 1.65; color: var(--ink-soft); }
-.oliva .bajada { color: rgba(250,246,236,0.82); }
+.oliva .bajada { color: rgba(255,251,242,0.82); }
 .encabezado { display: flex; flex-wrap: wrap; gap: 20px 80px; align-items: flex-end; margin-bottom: 52px; }
 .encabezado .titulo { flex: 1 1 420px; }
 .encabezado .bajada { flex: 1 1 340px; }
@@ -50,12 +60,12 @@ section { padding: 108px 0; }
 .btn-principal:hover { background: var(--gold-deep); }
 .btn-linea { border: 1px solid var(--ink); color: var(--ink); font-weight: 500; padding: 15px 26px; }
 .btn-linea:hover { background: var(--cream-deep); }
-.btn-linea-clara { border: 1px solid rgba(250,246,236,0.6); color: var(--cream); font-weight: 500; padding: 15px 26px; }
-.btn-linea-clara:hover { background: rgba(250,246,236,0.12); border-color: var(--cream); }
+.btn-linea-clara { border: 1px solid rgba(255,251,242,0.6); color: var(--cream); font-weight: 500; padding: 15px 26px; }
+.btn-linea-clara:hover { background: rgba(255,251,242,0.12); border-color: var(--cream); }
 .botones { display: flex; flex-wrap: wrap; gap: 14px; }
 .link { font-weight: 600; font-size: 15px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 4px; }
-.link:hover { color: var(--ratan); border-color: var(--ratan); }
-.oliva .link { color: var(--cream); border-color: rgba(250,246,236,0.6); }
+.link:hover { color: var(--acento); border-color: var(--acento); }
+.oliva .link { color: var(--cream); border-color: rgba(255,251,242,0.6); }
 
 /* Menú */
 header { position: fixed; top: 0; left: 0; width: 100%; height: var(--alto-nav); z-index: 1000; background: var(--cream); border-bottom: 1px solid var(--linea); display: flex; align-items: center; }
@@ -64,9 +74,9 @@ header { position: fixed; top: 0; left: 0; width: 100%; height: var(--alto-nav);
 .logo img { height: 64px; width: auto; }
 .nav-links { display: flex; align-items: center; gap: 30px; }
 .nav-links a { text-decoration: none; color: var(--wood); font-size: 14.5px; font-weight: 500; }
-.nav-links a:hover { color: var(--ratan); }
+.nav-links a:hover { color: var(--acento); }
 .nav-links a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--ratan); text-underline-offset: 7px; }
-.nav-links a.nav-boton { background: var(--ink); color: var(--cream); padding: 12px 20px; border-radius: 2px; font-weight: 600; }
+.nav-links a.nav-boton { background: var(--bloque); color: var(--cream); padding: 12px 20px; border-radius: 2px; font-weight: 600; }
 .nav-links a.nav-boton:hover { background: var(--ink-mid); color: var(--cream); }
 .nav-item-drop { position: relative; }
 .nav-submenu { display: none; position: absolute; top: calc(100% + 18px); left: -20px; min-width: 250px; background: var(--cream); border: 1px solid var(--linea); padding: 8px 0; }
@@ -87,28 +97,28 @@ header { position: fixed; top: 0; left: 0; width: 100%; height: var(--alto-nav);
 .hero-content { position: relative; width: 100%; max-width: 1240px; margin: 0 auto; padding: 120px 24px 60px; color: var(--cream); }
 .hero-title { color: var(--cream); font-size: clamp(44px, 6.4vw, 92px); line-height: 1; letter-spacing: -0.02em; max-width: 920px; }
 .hero-title em { font-style: normal; }
-.hero-subtitle { margin: 22px 0 0; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.6; max-width: 600px; color: rgba(250,246,236,0.92); }
-.hero-h2 { font-family: 'Work Sans', sans-serif; font-weight: 400; font-size: 14.5px; line-height: 1.5; color: rgba(250,246,236,0.8); margin-top: 12px; }
+.hero-subtitle { margin: 22px 0 0; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.6; max-width: 600px; color: rgba(255,251,242,0.92); }
+.hero-h2 { font-family: 'Work Sans', sans-serif; font-weight: 400; font-size: 14.5px; line-height: 1.5; color: rgba(255,251,242,0.8); margin-top: 12px; }
 .hero-content .botones { margin-top: 32px; }
-.hero-sello { display: inline-block; margin-top: 26px; font-size: 14px; color: rgba(250,246,236,0.85); text-decoration: underline; text-decoration-color: rgba(250,246,236,0.4); text-underline-offset: 5px; }
+.hero-sello { display: inline-block; margin-top: 26px; font-size: 14px; color: rgba(255,251,242,0.85); text-decoration: underline; text-decoration-color: rgba(255,251,242,0.4); text-underline-offset: 5px; }
 .hero-sello:hover { color: #fff; text-decoration-color: #fff; }
 .hero-sello strong { font-weight: 600; }
 
 /* Franja de clientes */
-.confianza { border-bottom: 1px solid var(--linea); }
+.confianza { background: var(--fuerte); }
 .confianza .seccion-centrada { padding-top: 28px; padding-bottom: 28px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 36px; }
-.confianza p { font-size: 15px; color: var(--wine); }
-.confianza .clientes { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(19px, 1.8vw, 23px); color: var(--ink); }
+.confianza p { font-size: 15px; color: var(--fuerte-t); }
+.confianza .clientes { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(20px, 2vw, 26px); color: var(--fuerte-t); }
 
 /* Grilla con filetes (usos, servicios, llegar) */
 .filetes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 48px; }
 .filetes.dos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 72px; }
 .filetes > div { border-top: 1px solid var(--linea); padding: 26px 0 36px; }
-.arena .filetes > div { border-color: #CDBD9F; }
-.oliva .filetes > div { border-color: rgba(250,246,236,0.3); }
+.arena .filetes > div { border-color: #D9BF93; }
+.oliva .filetes > div { border-color: rgba(255,251,242,0.3); }
 .filetes h3 { font-weight: 400; font-size: 24px; line-height: 1.2; margin-bottom: 10px; }
 .filetes p, .filetes li { font-size: 15.5px; line-height: 1.65; color: var(--ink-soft); }
-.oliva .filetes p, .oliva .filetes li { color: rgba(250,246,236,0.82); }
+.oliva .filetes p, .oliva .filetes li { color: rgba(255,251,242,0.82); }
 .oliva .filetes strong { color: var(--cream); }
 .filetes p + p { margin-top: 12px; }
 .filetes ul { list-style: none; }
@@ -121,10 +131,10 @@ header { position: fixed; top: 0; left: 0; width: 100%; height: var(--alto-nav);
 .duo .titulo { margin-bottom: 22px; }
 .duo .bajada + .bajada { margin-top: 14px; }
 .lista { list-style: none; margin: 28px 0 32px; }
-.lista li { border-top: 1px solid #CDBD9F; padding: 12px 0; font-size: 16px; color: var(--wood); }
-.lista li:last-child { border-bottom: 1px solid #CDBD9F; }
+.lista li { border-top: 1px solid #D9BF93; padding: 12px 0; font-size: 16px; color: var(--wood); }
+.lista li:last-child { border-bottom: 1px solid #D9BF93; }
 .nota { font-size: 14.5px; line-height: 1.65; color: var(--ink-soft); }
-.oliva .nota { color: rgba(250,246,236,0.78); }
+.oliva .nota { color: rgba(255,251,242,0.78); }
 
 .foto-ancha { display: block; width: 100%; height: min(620px, 62vw); object-fit: cover; }
 .fotos-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -147,10 +157,10 @@ figcaption, .pie-foto { font-size: 14.5px; color: var(--wine); margin-top: 12px;
 
 /* Tarifas */
 .precios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin-bottom: 36px; }
-.precios > div { border-top: 1px solid rgba(250,246,236,0.3); padding: 24px 0 28px; }
-.precios .que { font-size: 15.5px; color: rgba(250,246,236,0.82); }
+.precios > div { border-top: 1px solid rgba(255,251,242,0.3); padding: 24px 0 28px; }
+.precios .que { font-size: 15.5px; color: rgba(255,251,242,0.82); }
 .precios .valor { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: clamp(32px, 3.5vw, 46px); line-height: 1.15; margin: 6px 0 12px; white-space: nowrap; }
-.precios .desc { font-size: 15px; line-height: 1.6; color: rgba(250,246,236,0.78); }
+.precios .desc { font-size: 15px; line-height: 1.6; color: rgba(255,251,242,0.78); }
 .oliva .nota { max-width: 760px; }
 .oliva .nota + .nota { margin-top: 12px; }
 .oliva .nota strong { color: var(--cream); font-weight: 600; }
@@ -169,14 +179,14 @@ figcaption, .pie-foto { font-size: 14.5px; color: var(--wine); margin-top: 12px;
 .evento-grid-title { font-weight: 400; font-size: 24px; line-height: 1.2; margin: 4px 0 8px; }
 .evento-grid-date { font-size: 15px; line-height: 1.55; color: var(--ink-soft); margin-bottom: 14px; }
 .evento-grid-cta { margin-top: auto; align-self: flex-start; font-size: 14.5px; font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 3px; }
-a.evento-grid-card:hover .evento-grid-title, a.evento-grid-card:hover .evento-grid-cta { color: var(--ratan); border-color: var(--ratan); }
+a.evento-grid-card:hover .evento-grid-title, a.evento-grid-card:hover .evento-grid-cta { color: var(--acento); border-color: var(--acento); }
 
 /* Opiniones */
-.opiniones { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 72px; }
-.testi-text { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: clamp(20px, 1.9vw, 25px); line-height: 1.4; color: var(--ink); }
+.opiniones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 56px; }
+.testi-text { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 400; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.45; color: var(--ink); }
 .testi-name { margin-top: 18px; font-size: 14.5px; color: var(--wine); }
 .oliva .testi-text { color: var(--cream); }
-.oliva .testi-name { color: rgba(250,246,236,0.75); }
+.oliva .testi-name { color: rgba(255,251,242,0.75); }
 
 /* Fotos de lo que pasó */
 .grid-pasado-fotos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
@@ -190,7 +200,7 @@ a.evento-grid-card:hover .evento-grid-title, a.evento-grid-card:hover .evento-gr
 .notas img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; display: block; margin-bottom: 18px; }
 .notas h3 { font-weight: 400; font-size: 25px; line-height: 1.2; margin-bottom: 8px; }
 .notas p { font-size: 15.5px; color: var(--ink-soft); }
-.notas a:hover h3 { color: var(--ratan); }
+.notas a:hover h3 { color: var(--acento); }
 
 /* Cómo llegar */
 .entrada { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 24px; margin-top: 12px; }
@@ -225,16 +235,17 @@ footer .seccion-centrada { display: flex; flex-wrap: wrap; justify-content: spac
 footer img { height: 46px; width: auto; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 6px 24px; }
 .footer-links a { color: var(--ink); text-decoration: none; font-weight: 500; padding: 6px 0; }
-.footer-links a:hover { color: var(--ratan); }
+.footer-links a:hover { color: var(--acento); }
 .derechos { width: 100%; font-size: 13px; color: var(--wine); }
 
 /* Botón flotante de WhatsApp (solo en la compu) */
-.wa-flotante { position: fixed; right: 24px; bottom: 24px; z-index: 900; display: flex; align-items: center; gap: 10px; background: var(--ink); color: var(--cream); text-decoration: none; font-weight: 600; font-size: 14.5px; padding: 13px 20px 13px 16px; border-radius: 2px; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.wa-flotante { position: fixed; right: 24px; bottom: 24px; z-index: 900; display: flex; align-items: center; gap: 10px; background: var(--bloque); color: var(--cream); text-decoration: none; font-weight: 600; font-size: 14.5px; padding: 13px 20px 13px 16px; border-radius: 2px; opacity: 0; pointer-events: none; transition: opacity .3s; }
 .wa-flotante.visible { opacity: 1; pointer-events: auto; }
 .wa-flotante:hover { background: var(--ink-mid); }
 .wa-flotante svg { width: 22px; height: 22px; fill: #25D366; }
 
 @media (max-width: 960px) {
+  .opiniones { grid-template-columns: minmax(0, 1fr); }
   .filetes, .precios, .notas, .editorial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .duo, .con-lateral { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .nav-links { gap: 20px; }
