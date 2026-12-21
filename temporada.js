@@ -12,7 +12,7 @@
    · Enero:     cartel "Cerrado por vacaciones" en todas las páginas,
                 con la playa animada (perrito, sombrilla y delfín)
                 y botón para consultar fechas de febrero y marzo
-   · Todo el año: las hojas de la palmera del logo se mecen suavemente
+   · Las hojas de la palmera del logo pueden mecerse (hoy apagado: ver palmeraSeMueve)
 
    Para verlo antes de tiempo, agregá al final de la dirección:
      ?temporada=noviembre  ·  ?temporada=diciembre  ·  ?temporada=enero
@@ -22,6 +22,7 @@
 (function () {
   /* ---------- DATOS PARA EDITAR ---------- */
   var CONFIG = {
+    palmeraSeMueve: false,     // true = las hojas del logo se mecen (se apagó en el estilo 2027)
     diciembreDesde: '12-01',   // mes-día en que aparece lo navideño
     diciembreHasta: '12-31',
     noviembreDesde: '11-01',   // enredadera (solo inicio)
@@ -57,7 +58,7 @@
   var esInicio = /(^|\/)(index\.html)?$/.test(location.pathname);
   if (esNoviembre && esInicio) enredadera();
   if (esDiciembre && esInicio) ristra();
-  palmeraLogo();
+  if (CONFIG.palmeraSeMueve) palmeraLogo();
   var esNavidad = forzado ? forzado === 'navidad' : (md >= CONFIG.navidadDesde && md <= CONFIG.navidadHasta);
   var esAnioNuevo = forzado ? forzado === 'anionuevo' : (md === '12-31' || md === '01-01');
   if (esInicio && (esNavidad || esAnioNuevo)) franjaFiestas(esNavidad);
@@ -77,7 +78,7 @@
     '.tp-foco{animation:tpTitila 2.8s ease-in-out infinite}',
     '@keyframes tpTitila{0%,100%{opacity:1}50%{opacity:.35}}',
     /* Primer año — estilo editorial rústico */
-    '.tp-anio{background:#173A2A;color:#FAF6EC;padding:96px 24px 90px;position:relative;overflow:hidden;border-bottom:6px solid #FFC107}',
+    '.tp-anio{background:#3B4430;color:#FAF6EC;padding:96px 24px 90px;position:relative;overflow:hidden;border-bottom:6px solid #FFC107}',
     '.tp-anio::before{content:"";position:absolute;inset:14px;border:1px dashed rgba(250,246,236,.32);pointer-events:none}',
     '.tp-anio-in{max-width:1130px;margin:0 auto;position:relative;z-index:1}',
     '.tp-eyebrow{display:flex;align-items:center;gap:16px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:#FFC107}',
@@ -106,19 +107,19 @@
     '.tp-pie{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;border-top:1px solid rgba(250,246,236,.2);padding-top:28px}',
     '.tp-brindis{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;line-height:1.15;margin:0;max-width:560px}',
     '.tp-aviso{font-family:"Work Sans",sans-serif;font-size:15px;line-height:1.6;color:rgba(250,246,236,.78);margin:0;max-width:420px}',
-    '.tp-aviso a{display:inline-block;margin-top:14px;background:#FFC107;color:#173A2A;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:2px;box-shadow:4px 4px 0 rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}',
+    '.tp-aviso a{display:inline-block;margin-top:14px;background:#FFC107;color:#3B4430;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:2px;box-shadow:4px 4px 0 rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}',
     '.tp-aviso a:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(0,0,0,.35)}',
     '.tp-chispa{position:absolute;color:#FFC107;font-size:12px;line-height:1;opacity:0;animation:tpChispa 4s ease-in-out infinite}',
     '.tp-chispa::before{content:"✦"}',
     '@keyframes tpChispa{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:.7;transform:scale(1) rotate(45deg)}}',
     /* Cartel de vacaciones — papel sostenido con una chinche */
-    '.tp-vac{position:fixed;right:28px;bottom:28px;z-index:2000;width:300px;background:#F5F4F0;border:1px solid rgba(61,42,29,.35);border-radius:2px;box-shadow:6px 6px 0 rgba(61,42,29,.85);padding:6px 20px 20px;text-align:center;font-family:"Work Sans",sans-serif;color:#173A2A;transform:rotate(-1.2deg);animation:tpEntra .6s ease-out}',
+    '.tp-vac{position:fixed;right:28px;bottom:28px;z-index:2000;width:300px;background:#F5F4F0;border:1px solid rgba(61,42,29,.35);border-radius:2px;box-shadow:6px 6px 0 rgba(61,42,29,.85);padding:6px 20px 20px;text-align:center;font-family:"Work Sans",sans-serif;color:#3B4430;transform:rotate(-1.2deg);animation:tpEntra .6s ease-out}',
     '.tp-vac::before{content:"📌";position:absolute;top:-20px;left:50%;font-size:32px;line-height:1;transform:translateX(-50%) rotate(-12deg);filter:drop-shadow(1px 3px 2px rgba(61,42,29,.35));pointer-events:none}',
     '@keyframes tpEntra{from{opacity:0;transform:translateY(24px) rotate(-1.2deg)}to{opacity:1;transform:rotate(-1.2deg)}}',
-    '.tp-cerrar{position:absolute;top:8px;right:8px;width:30px;height:30px;background:none;border:1px solid rgba(23,58,42,.35);border-radius:50%;font-size:18px;line-height:1;color:#173A2A;cursor:pointer;padding:0}',
-    '.tp-cerrar:hover{background:#173A2A;color:#FAF6EC}',
-    '.tp-playa{display:block;margin:16px auto 8px;width:100%;max-width:270px;height:auto;aspect-ratio:9/4;object-fit:cover;border-radius:3px;background:#F0E8D5}',
-    '.tp-cerrado{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:15px;margin:2px 0 0;color:#3D2A1D}.tp-cerrado em{font-style:normal;color:#9C6B1F}',
+    '.tp-cerrar{position:absolute;top:8px;right:8px;width:30px;height:30px;background:none;border:1px solid rgba(59,68,48,.35);border-radius:50%;font-size:18px;line-height:1;color:#3B4430;cursor:pointer;padding:0}',
+    '.tp-cerrar:hover{background:#3B4430;color:#FAF6EC}',
+    '.tp-playa{display:block;margin:16px auto 8px;width:100%;max-width:270px;height:auto;aspect-ratio:9/4;object-fit:cover;border-radius:3px;background:#EDE3D1}',
+    '.tp-cerrado{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:15px;margin:2px 0 0;color:#3D2A1D}.tp-cerrado em{font-style:normal;color:#6E5A3E}',
     '.tp-sombrilla{transform-origin:80px 140px;animation:tpViento 4s ease-in-out infinite}',
     '@keyframes tpViento{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}',
     '.tp-sol{transform-origin:222px 26px;animation:tpSol 6s ease-in-out infinite}',
@@ -126,8 +127,8 @@
     '.tp-cartelito{transform-origin:128px 50px;animation:tpHamaca 3s ease-in-out infinite}',
     '@keyframes tpHamaca{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}',
     '.tp-vuelta{font-family:"Bricolage Grotesque",sans-serif;font-size:19px;font-weight:600;letter-spacing:-.01em;margin:6px 0 4px}',
-    '.tp-faltan{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#9C6B1F;margin:0 0 16px}',
-    '.tp-btn{display:block;background:#173A2A;color:#FAF6EC;text-decoration:none;border-radius:2px;padding:13px 14px;font-size:13px;font-weight:700;box-shadow:4px 4px 0 #FFC107;transition:transform .15s,box-shadow .15s}',
+    '.tp-faltan{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#6E5A3E;margin:0 0 16px}',
+    '.tp-btn{display:block;background:#3B4430;color:#FAF6EC;text-decoration:none;border-radius:2px;padding:13px 14px;font-size:13px;font-weight:700;box-shadow:4px 4px 0 #FFC107;transition:transform .15s,box-shadow .15s}',
     '.tp-btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #FFC107}',
     '@media (max-width:900px){.tp-sello{display:none}}',
     'body.tp-vac-abierto .wa-flotante{display:none!important}',
@@ -360,11 +361,11 @@
       st.textContent = [
         '.tp-enr{position:absolute;top:0;right:0;width:110px;pointer-events:none;z-index:40;transform:scaleX(-1)}',
         '.tp-enr svg{display:block;width:100%;height:100%;overflow:visible}',
-        '.tp-enr .tl{fill:none;stroke:#173A2A;stroke-width:1.6;stroke-linecap:round;opacity:.55}',
-        '.tp-enr .zc{fill:none;stroke:#173A2A;stroke-width:1.1;opacity:.4;transition:stroke-dashoffset 1.4s}',
+        '.tp-enr .tl{fill:none;stroke:#3B4430;stroke-width:1.6;stroke-linecap:round;opacity:.55}',
+        '.tp-enr .zc{fill:none;stroke:#3B4430;stroke-width:1.1;opacity:.4;transition:stroke-dashoffset 1.4s}',
         '.tp-enr .hj{transform-box:fill-box;transform-origin:0% 50%;transform:scale(0);transition:transform 1.1s cubic-bezier(.2,1.4,.4,1)}',
         '.tp-enr .hj.ab{transform:scale(1)}',
-        '.tp-enr .hj path{fill:#173A2A;fill-opacity:.1;stroke:#173A2A;stroke-width:1.2;opacity:.7}',
+        '.tp-enr .hj path{fill:#3B4430;fill-opacity:.1;stroke:#3B4430;stroke-width:1.2;opacity:.7}',
         '.tp-enr .hj .nv{fill:none;stroke-width:.8;opacity:.45}',
         '.tp-enr .hj.am path{fill:#FFC107;fill-opacity:.35}',
         '@media (max-width:700px){.tp-enr{width:56px;opacity:.8}}'
@@ -482,7 +483,7 @@
   function franjaFiestas(navidad) {
     var arrancar = function () {
       var css = document.createElement('style');
-      css.textContent = '.tp-fiestas{position:relative;z-index:4;background:#173A2A;color:#FAF6EC;text-align:center;padding:14px 48px 14px 20px;font-family:"Work Sans",sans-serif;font-size:15px;line-height:1.4}' +
+      css.textContent = '.tp-fiestas{position:relative;z-index:4;background:#3B4430;color:#FAF6EC;text-align:center;padding:14px 48px 14px 20px;font-family:"Work Sans",sans-serif;font-size:15px;line-height:1.4}' +
         '.tp-fiestas strong{font-family:"Bricolage Grotesque",sans-serif;font-size:19px;color:#FFC107;margin-right:8px;letter-spacing:-.01em}' +
         '.tp-fiestas button{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:1px solid rgba(250,246,236,.4);color:#FAF6EC;border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:16px;line-height:1;padding:0}' +
         '@media (max-width:700px){.tp-fiestas{font-size:13px;padding:12px 44px 12px 14px}.tp-fiestas strong{display:block;margin:0 0 2px;font-size:17px}}';

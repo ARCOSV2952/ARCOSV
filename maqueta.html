@@ -49,8 +49,8 @@
 /* Layout: una sola pantalla. La maqueta ocupa todo; arriba el nombre, abajo los selectores.
    Colores y tipografías del sitio de Arcos V (crema, verde profundo, madera, dorado). Un solo tema, claro. */
 :root{
-  --bg:#FAF6EC; --fg:#173A2A; --muted:#5A6660; --panel:#FFFFFF; --line:#E6DCC6;
-  --accent:#173A2A; --accent-fg:#FAF6EC; --gold:#FFC107; --wood:#3D2A1D;
+  --bg:#FAF6EC; --fg:#3B4430; --muted:#5A4A38; --panel:#FFFFFF; --line:#E6DCC6;
+  --accent:#3B4430; --accent-fg:#FAF6EC; --gold:#FFC107; --wood:#3D2A1D;
   --display:"Bricolage Grotesque","Work Sans",system-ui,sans-serif;
   --body:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
@@ -298,7 +298,7 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
   function signTexture(){
     var cv = mkCanvas(512, 192), g = cv.getContext('2d');
     g.fillStyle = '#f5f5f0'; g.fillRect(0, 0, 512, 192);
-    g.fillStyle = '#173A2A'; g.textAlign = 'center';
+    g.fillStyle = '#3B4430'; g.textAlign = 'center';
     g.font = '500 92px "Bricolage Grotesque", "Work Sans", sans-serif';
     g.fillText('ARCOS V', 256, 108);
     g.font = '500 22px "Work Sans", sans-serif';
@@ -682,13 +682,13 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
   // Globitos de diálogo para la charla en el arco
   function bubbleTexture(txt){
     var cv = mkCanvas(256, 160), g = cv.getContext('2d');
-    g.fillStyle = '#ffffff'; g.strokeStyle = '#173A2A'; g.lineWidth = 5;
+    g.fillStyle = '#ffffff'; g.strokeStyle = '#3B4430'; g.lineWidth = 5;
     g.beginPath();
     g.moveTo(40, 12); g.lineTo(216, 12); g.quadraticCurveTo(244, 12, 244, 40); g.lineTo(244, 88);
     g.quadraticCurveTo(244, 116, 216, 116); g.lineTo(120, 116); g.lineTo(96, 148); g.lineTo(98, 116);
     g.lineTo(40, 116); g.quadraticCurveTo(12, 116, 12, 88); g.lineTo(12, 40); g.quadraticCurveTo(12, 12, 40, 12);
     g.closePath(); g.fill(); g.stroke();
-    g.fillStyle = '#173A2A'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = '#3B4430'; g.textAlign = 'center'; g.textBaseline = 'middle';
     var size = 46;
     do { g.font = '700 ' + size + 'px "Work Sans", "Segoe UI Emoji", "Apple Color Emoji", sans-serif'; size -= 2; }
     while (g.measureText(txt).width > 206 && size > 20);

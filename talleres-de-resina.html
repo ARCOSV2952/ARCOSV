@@ -53,13 +53,13 @@
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
     <link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Work+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Work+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #9C6B1F;
+            --primary: #6E5A3E;
             --bg: #FAF6EC;
-            --text: #173A2A;
-            --text-light: #5A6660;
+            --text: #3B4430;
+            --text-light: #5A4A38;
             --radius: 8px;
         }
 
@@ -194,8 +194,8 @@
         h1, h2 { letter-spacing: -0.9px; font-weight: 700; }
         h1 { letter-spacing: -1.4px; line-height: 1.06; color: var(--text); }
         .event-category { font-family: 'JetBrains Mono', monospace; letter-spacing: 2.5px; font-size: 11px; color: var(--primary); }
-        .main-image { border-radius: 8px; box-shadow: 0 8px 24px rgba(23,58,42,0.10); }
-        .box-info, .proxima { border: none; box-shadow: 0 8px 24px rgba(23,58,42,0.10); }
+        .main-image { border-radius: 8px; box-shadow: 0 8px 24px rgba(59,68,48,0.10); }
+        .box-info, .proxima { border: none; box-shadow: 0 8px 24px rgba(59,68,48,0.10); }
         .proxima { border-left: 4px solid #FFC107; }
         .btn-ws:hover { background-color: #E6AC00; }
         .back:hover { color: var(--text); }
@@ -212,7 +212,7 @@
         .site-header {
             position: fixed; top: 0; left: 0; width: 100%; height: 96px; z-index: 1000;
             background: rgba(250,246,236,0.94); backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(23,58,42,0.10); display: flex; align-items: center;
+            border-bottom: 1px solid rgba(59,68,48,0.10); display: flex; align-items: center;
         }
         .site-header .nav-container {
             width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 40px;
@@ -220,8 +220,8 @@
         }
         .site-header .logo img { height: 58px; width: auto; display: block; }
         .site-header .nav-right { display: flex; align-items: center; gap: 22px; }
-        .site-header .nav-back { text-decoration: none; color: #173A2A; font-size: 13px; font-weight: 500; letter-spacing: 0.4px; white-space: nowrap; transition: 0.3s; }
-        .site-header .nav-back:hover { color: #9C6B1F; }
+        .site-header .nav-back { text-decoration: none; color: #3B4430; font-size: 13px; font-weight: 500; letter-spacing: 0.4px; white-space: nowrap; transition: 0.3s; }
+        .site-header .nav-back:hover { color: #6E5A3E; }
         @media (max-width: 700px) {
             body { padding-top: 92px; }
             .site-header { height: 72px; }
@@ -231,6 +231,7 @@
             .site-header .nav-back { font-size: 12px; letter-spacing: 0; }
         }
     </style>
+<link rel="stylesheet" href="ajustes-2027.css?v=1">
 </head>
 <body>
 
@@ -252,7 +253,7 @@
 
         <!-- PRÓXIMA EDICIÓN -->
         <div class="proxima">
-            <h2>Próxima edición: shakers en resina</h2>
+            <h2>Última edición: shakers en resina</h2>
             <p class="event-meta">Domingo 22 de noviembre, 15 hs.</p>
 
             <video class="video-edicion" src="shakers-nov26.mp4" autoplay loop muted playsinline></video>

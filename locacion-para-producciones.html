@@ -30,27 +30,27 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Work+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Work+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { width: 100%; overflow-x: hidden; background-color: #FAF6EC; scroll-behavior: smooth; }
 
     :root {
-        --ink: #173A2A;
-        --ink-mid: #2C5A43;
+        --ink: #3B4430;
+        --ink-mid: #566047;
         --wood: #3D2A1D;
         --wood-mid: #6B4E3A;
-        --ink-soft: #5A6660;
+        --ink-soft: #5A4A38;
         --cream: #FAF6EC;
-        --cream-deep: #F0E8D5;
-        --wine: #9C6B1F;
-        --wine-deep: #85591A;
+        --cream-deep: #EDE3D1;
+        --wine: #6E5A3E;
+        --wine-deep: #55442D;
         --gold: #FFC107;
         --gold-deep: #E6AC00;
         --white: #FFFFFF;
         --radius: 8px;
-        --shadow: 0 8px 24px rgba(23,58,42,0.10);
+        --shadow: 0 8px 24px rgba(59,68,48,0.10);
     }
 
     body {
@@ -73,7 +73,7 @@
     /* --- NAVBAR --- */
     header {
         position: fixed; top: 0; left: 0; background: rgba(250,246,236,0.94); backdrop-filter: blur(10px);
-        z-index: 1000; width: 100%; border-bottom: 1px solid rgba(23,58,42,0.10);
+        z-index: 1000; width: 100%; border-bottom: 1px solid rgba(59,68,48,0.10);
         height: 96px; display: flex; align-items: center;
     }
     .nav-container {
@@ -106,7 +106,7 @@
     }
     .hero-foto::before {
         content: ""; position: absolute; inset: 0;
-        background: linear-gradient(180deg, rgba(23,58,42,0) 15%, rgba(23,58,42,0.62) 50%, rgba(23,58,42,0.9) 100%);
+        background: linear-gradient(180deg, rgba(59,68,48,0) 15%, rgba(59,68,48,0.62) 50%, rgba(59,68,48,0.9) 100%);
     }
     .hero-foto .seccion-centrada { position: relative; text-align: left; }
     .hero-foto .eyebrow { color: var(--gold); }
@@ -169,7 +169,7 @@
     }
 
     .nota { font-size: 13.5px; line-height: 1.7; margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.18); color: rgba(255,255,255,0.68); }
-    .card-suave .nota, .bloque > .nota { border-top: 1px solid rgba(23,58,42,0.12); color: var(--ink-soft); }
+    .card-suave .nota, .bloque > .nota { border-top: 1px solid rgba(59,68,48,0.12); color: var(--ink-soft); }
     .card-oscura > .nota, .card-madera > .nota { border-top: 1px solid rgba(255,255,255,0.18); color: rgba(255,255,255,0.75); }
 
     .ejemplo { background: rgba(255,255,255,0.07); border-radius: var(--radius); padding: 18px 22px; margin-top: 20px; font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.84); }
@@ -197,7 +197,7 @@
         border-radius: var(--radius); box-shadow: var(--shadow);
     }
     .produccion-fotos figcaption {
-        position: absolute; left: 10px; bottom: 10px; background: rgba(23,58,42,0.82); color: #fff;
+        position: absolute; left: 10px; bottom: 10px; background: rgba(59,68,48,0.82); color: #fff;
         font-size: 12px; padding: 5px 10px; border-radius: 4px; line-height: 1.3;
     }
     .produccion-credito { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--wine); margin-top: 16px; }
@@ -222,7 +222,7 @@
     .btn-cta:hover { background: var(--gold-deep); }
 
     /* --- FOOTER --- */
-    footer { text-align: center; padding: 60px 20px; border-top: 1px solid rgba(23,58,42,0.10); background: var(--cream); width: 100%; }
+    footer { text-align: center; padding: 60px 20px; border-top: 1px solid rgba(59,68,48,0.10); background: var(--cream); width: 100%; }
     footer p { color: var(--ink-soft); font-size: 14px; }
     .footer-links { margin-top: 15px; }
     .footer-links a { color: var(--ink); text-decoration: none; font-weight: 600; padding: 10px; }
@@ -252,6 +252,7 @@
       .aviso-precios { margin: 4px 0 22px; padding: 12px 16px; border-left: 3px solid var(--gold); background: rgba(255,193,7,0.12); border-radius: 0 8px 8px 0; font-size: 14px; line-height: 1.6; color: rgba(255,255,255,0.88); }
     .bloque .aviso-precios strong, .aviso-precios strong { color: var(--gold) !important; }
   </style>
+<link rel="stylesheet" href="ajustes-2027.css?v=1">
 </head>
 
 <body>

@@ -60,697 +60,10 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Work+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-    <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { width: 100%; overflow-x: hidden; background-color: #FCFAF5; scroll-behavior: smooth; }
-
-    :root {
-        --ink: #173A2A;         /* verde profundo — color principal */
-        --ink-mid: #2C5A43;     /* verde medio */
-        --wood: #3D2A1D;        /* madera — color secundario */
-        --wood-mid: #6B4E3A;    /* madera media */
-        --ink-soft: #5A6660;
-        --cream: #FCFAF5;       /* crema cálido */
-        --cream-deep: #F0E8D5;  /* crema tostado */
-        --wine: #9C6B1F;        /* dorado apagado, para textos chicos */
-        --wine-deep: #85591A;
-        --plum: #3D2A1D;
-        --gold: #FFC107;
-        --gold-deep: #E6AC00;
-        --white: #FFFFFF;
-        --radius: 8px;
-        --shadow: 0 8px 24px rgba(23,58,42,0.10);
-    }
-
-    body {
-        font-family: 'Work Sans', sans-serif;
-        color: var(--ink);
-        -webkit-font-smoothing: antialiased;
-        padding-top: 96px;
-    }
-
-    section { width: 100%; padding: 100px 0; }
-    .seccion-centrada { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 25px; box-sizing: border-box; }
-
-    h1, h2, h3, .display { font-family: 'Bricolage Grotesque', sans-serif; }
-
-    .eyebrow {
-        font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 2.5px;
-        color: var(--wine); display: inline-block; margin-bottom: 14px;
-    }
-
-    /* --- NAVBAR --- */
-    header {
-        position: fixed; top: 0; left: 0; background: rgba(250,246,236,0.94); backdrop-filter: blur(10px);
-        z-index: 1000; width: 100%; border-bottom: 1px solid rgba(23,58,42,0.10);
-        height: 96px; display: flex; align-items: center;
-    }
-    .nav-container {
-        width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 40px;
-        display: flex; justify-content: space-between; align-items: center; box-sizing: border-box; position: relative;
-    }
-    .logo img { height: 58px; width: auto; }
-    .nav-links { display: flex; gap: 34px; }
-    .nav-links a { text-decoration: none; color: var(--ink); font-size: 13px; font-weight: 500; letter-spacing: 0.4px; transition: 0.3s; }
-    .nav-links a:hover { color: var(--wine); }
-    /* Tarifas se destaca del resto del menú */
-    .nav-links a.nav-destacado { color: var(--wine); font-weight: 700; }
-    .nav-links a.nav-destacado:hover { color: var(--wine-deep); }
-    /* Desplegable de Tarifas */
-    .nav-item-drop { position: relative; }
-    .nav-submenu {
-        display: none; position: absolute; top: 100%; left: -18px; min-width: 250px;
-        background: var(--cream); border: 1px solid rgba(23,58,42,0.12);
-        border-radius: var(--radius); box-shadow: var(--shadow); padding: 8px 0; margin-top: 0; top: calc(100% + 22px);
-    }
-    /* Puente invisible: evita que el menu se cierre al bajar el mouse */
-    .nav-item-drop::after {
-        content: ""; position: absolute; top: 100%; left: -18px; width: 250px; height: 26px;
-    }
-    .nav-item-drop:hover .nav-submenu, .nav-item-drop:focus-within .nav-submenu { display: block; }
-    .nav-submenu a { display: block; padding: 11px 20px; font-size: 13px; color: var(--ink); font-weight: 500; }
-    .nav-submenu a:hover { background: var(--cream-deep); color: var(--wine); }
-    .menu-toggle { display: none; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--ink); }
-
-    /* --- HERO --- */
-    .hero-container { position: relative; overflow: hidden; height: 88vh; min-height: 560px; max-height: 760px; }
-    .carousel-box { position: absolute; width: 100%; height: 100%; top: 0; left: 0; z-index: 1; background: #eee; }
-    .split-slide { position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.8s ease-in-out; filter: saturate(0.9); }
-    .split-slide.active { opacity: 1; }
-    .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(10,10,10,0.15) 0%, rgba(10,10,10,0.55) 100%); z-index: 2; }
-
-    .hero-content { position: absolute; bottom: 0; left: 0; width: 100%; z-index: 3; padding-bottom: 0; }
-    .hero-text { padding: 0 8%; max-width: 820px; }
-    .hero-eyebrow { color: var(--cream); font-size: 14px; text-transform: uppercase; letter-spacing: 3px; font-weight: 600; opacity: 0.8; }
-    .hero-title {
-        font-family: 'Bricolage Grotesque', sans-serif;
-        font-weight: 700; color: #ffffff; font-size: 4.4rem; line-height: 1.0; margin: 14px 0 18px;
-        letter-spacing: -2px;
-    }
-    .hero-title em { font-style: normal; font-weight: 700; color: var(--gold); }
-    .hero-subtitle { font-size: 19px; color: rgba(255,255,255,0.88); max-width: 480px; line-height: 1.5; margin-bottom: 14px; }
-    .hero-h2 { font-family: 'Work Sans', sans-serif; font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.75); max-width: 520px; line-height: 1.5; margin-bottom: 28px; letter-spacing: 0.2px; }
-
-    .hero-buttons { display: flex; gap: 14px; padding: 0 8%; margin-bottom: 40px; }
-    .hero-sello {
-        display: inline-block; margin: -10px 0 22px; padding: 8px 14px; border-radius: 4px;
-        background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.35); backdrop-filter: blur(6px);
-        color: #fff; font-size: 13.5px; text-decoration: none; transition: 0.2s;
-    }
-    .hero-sello strong { color: var(--gold); font-weight: 600; }
-    .hero-sello:hover { background: rgba(255,255,255,0.24); }
-    .btn-primary { background-color: var(--gold); color: var(--ink); padding: 15px 30px; border-radius: 2px; text-decoration: none; font-weight: 700; font-size: 14px; letter-spacing: 0.3px; transition: 0.3s ease; }
-    .btn-primary:hover { background-color: var(--gold-deep); transform: translateY(-2px); }
-    .btn-secondary { background-color: var(--white); color: var(--ink); border: 1px solid var(--white); padding: 14px 28px; border-radius: 2px; text-decoration: none; font-weight: 700; font-size: 14px; transition: 0.3s ease; }
-    .btn-secondary:hover { background-color: var(--cream); border-color: var(--cream); transform: translateY(-2px); }
-
-    /* --- SUMARIO (elemento de firma) --- */
-    .sumario { background: var(--ink); border-top: 1px solid rgba(255,255,255,0.08); }
-    .sumario-track { display: flex; overflow-x: auto; }
-    .sumario-item {
-        flex: 1; min-width: 150px; padding: 22px 20px; text-decoration: none; color: rgba(255,255,255,0.6);
-        border-right: 1px solid rgba(255,255,255,0.08); transition: 0.25s; display: flex; align-items: baseline; gap: 10px;
-    }
-    .sumario-item:last-child { border-right: none; }
-    .sumario-item:hover { color: #fff; background: rgba(255,255,255,0.04); }
-    .sumario-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--gold); }
-    .sumario-item span.label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; white-space: nowrap; }
-    .sumario-item.sumario-tarifas { color: #fff; background: rgba(255,193,7,0.10); }
-    .sumario-item.sumario-tarifas:hover { background: rgba(255,193,7,0.18); }
-
-    /* --- SECTION TITLES --- */
-    .section-title { font-size: 44px; font-weight: 700; letter-spacing: -1.2px; color: var(--ink); margin-bottom: 10px; line-height: 1.02; }
-    .section-tagline { color: var(--ink-soft); margin-bottom: 44px; font-size: 16px; max-width: 500px; }
-
-    /* --- ENCUENTROS: layout tipo revista, asimétrico --- */
-    .firma { display: flex; height: 6px; border-radius: 3px; overflow: hidden; width: 200px; margin-bottom: 26px; }
-    .firma span { flex: 1; }
-    .firma .f-verde { background: var(--ink); }
-    .firma .f-madera { background: var(--wood); }
-    .firma .f-oro { background: var(--gold); }
-
-    .filters { display: flex; gap: 10px; margin-bottom: 40px; overflow-x: auto; white-space: nowrap; padding-bottom: 6px; }
-    .filter-btn { padding: 9px 18px; border-radius: 3px; border: 1px solid rgba(23,58,42,0.20); background: transparent; cursor: pointer; font-size: 13px; font-weight: 500; font-family: 'Work Sans', sans-serif; transition: 0.2s; color: var(--ink); }
-    .filter-btn.active { background: var(--ink); color: white; border-color: var(--ink); }
-
-    /* Aviso de que las tarjetas se pueden tocar */
-    .agenda-hint {
-        display: inline-flex; align-items: center; gap: 8px;
-        font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px;
-        color: var(--wine); background: rgba(184,134,11,0.10);
-        padding: 9px 14px; border-radius: 999px; margin-bottom: 22px;
-    }
-
-    /* Link a la galería, arriba de la agenda */
-    .agenda-fotos { margin: -6px 0 18px; }
-    .agenda-fotos a { font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: #FFC107; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-    .agenda-fotos a:hover { color: #3D2A1D; }
-
-     /* --- ENCUENTROS: 2 por fila --- */
-    .editorial-grid { 
-        display: grid; 
-        grid-template-columns: repeat(2, 1fr); 
-        gap: 24px; 
-    }
-    
-    /* Hacemos que todas las tarjetas tengan el mismo estilo uniforme */
-    .evento-grid-card { 
-        text-decoration: none; 
-        color: inherit; 
-        display: flex;
-        flex-direction: column-reverse;
-        position: relative; 
-        border-radius: var(--radius); 
-        overflow: hidden; 
-        box-shadow: var(--shadow);
-        background: white;
-    }
-    /* Sólo las tarjetas que son link: se comportan y se ven como tocables */
-    a.evento-grid-card {
-        cursor: pointer;
-        border: 1px solid rgba(23,58,42,0.12);
-        box-shadow: 0 10px 26px rgba(23,58,42,0.16);
-        transition: transform 0.18s ease, box-shadow 0.18s ease;
-        -webkit-tap-highlight-color: transparent;
-    }
-    a.evento-grid-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(23,58,42,0.22); }
-    /* Feedback al tocar en el celular (no hay hover en mobile) */
-    a.evento-grid-card:active { transform: scale(0.985); box-shadow: 0 6px 16px rgba(23,58,42,0.18); }
-    a.evento-grid-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-
-    .evento-grid-card img { 
-        width: 100%; 
-        aspect-ratio: 1 / 1; 
-        height: auto; 
-        object-fit: cover; 
-        display: block; 
-        transition: transform 0.5s ease; 
-    }
-    .evento-grid-card:hover img { transform: scale(1.04); }
-
-    /* Eventos que ya pasaron: siguen visibles pero atenuados */
-    .evento-grid-card.pasado img { filter: grayscale(60%); opacity: 0.75; }
-    .evento-grid-card.pasado .evento-grid-tag { color: rgba(255,255,255,0.5); }
-    .evento-grid-card.pasado:hover img { transform: none; }
-
-    /* Panel para eventos sin flyer todavía: ocupa el lugar de la imagen */
-    .evento-proximo {
-        aspect-ratio: 1 / 1;
-        background: var(--cream-deep);
-        display: flex; flex-direction: column; justify-content: center; align-items: center;
-        text-align: center; gap: 12px; padding: 30px;
-    }
-    .evento-proximo .ep-marca { font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -1px; color: var(--ink); line-height: 1.1; }
-    .evento-proximo .ep-nota { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 2.5px; color: var(--wine); }
-    
-    .evento-grid-content {
-        padding: 22px 24px 18px;
-        background: var(--ink);
-        position: relative;
-    }
-    /* Las tarjetas alternan verde y madera: la grilla respira y cada evento se distingue */
-    .editorial-grid > *:nth-child(even) .evento-grid-content { background: var(--wood); }
-    .editorial-grid > *:nth-child(even) .evento-proximo { background: var(--cream-deep); }
-    .evento-grid-tag { color: var(--gold); font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; }
-    .evento-grid-title { color: #fff; font-size: 23px; font-weight: 600; letter-spacing: -0.5px; margin: 6px 0; padding-right: 34px; }
-    .evento-grid-date { color: rgba(255,255,255,0.72); font-size: 13px; }
-
-    /* Chevron arriba a la derecha del bloque azul */
-    a.evento-grid-card .evento-grid-content::after {
-        content: "›";
-        position: absolute; top: 16px; right: 20px;
-        font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; line-height: 1;
-        color: var(--gold); opacity: 0.9;
-    }
-
-    /* Barra de acción: la señal más clara de que se puede tocar */
-    .evento-grid-cta {
-        display: flex; align-items: center; justify-content: space-between; gap: 10px;
-        margin-top: 16px; padding-top: 14px;
-        border-top: 1px solid rgba(255,255,255,0.18);
-        color: var(--gold);
-        font-size: 13px; font-weight: 700; letter-spacing: 0.4px;
-    }
-    .evento-grid-cta .cta-flecha { font-size: 17px; transition: transform 0.2s ease; }
-    a.evento-grid-card:hover .evento-grid-cta .cta-flecha { transform: translateX(4px); }
-
-    /* --- QUÉ ES --- */
-    .tres-columnas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 40px; background: rgba(23,58,42,0.10); border-radius: var(--radius); overflow: hidden; }
-    .columna-concepto { background: var(--white); padding: 42px 36px; }
-    .columna-concepto h3 { font-size: 25px; font-weight: 600; letter-spacing: -0.5px; color: var(--ink); margin-bottom: 16px; }
-    .columna-concepto ul { list-style: none; }
-    .columna-concepto ul li { margin-bottom: 10px; color: var(--ink-soft); font-size: 15px; padding-left: 16px; position: relative; }
-    .columna-concepto ul li::before { content: "—"; color: var(--wine); position: absolute; left: 0; }
-
-    /* --- QUIÉNES DICTAN (showcase talleristas) --- */
-    .talleristas-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; margin-top: 40px; }
-    .tallerista-card { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); text-decoration: none; color: inherit; }
-    .tallerista-card.destacada { grid-row: span 2; }
-    .tallerista-card img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(15%); }
-    .tallerista-card.destacada img { min-height: 480px; }
-    .tallerista-card:not(.destacada) img { height: 220px; }
-    .tallerista-overlay { position: absolute; bottom: 0; left: 0; width: 100%; padding: 24px; background: linear-gradient(0deg, rgba(23,58,42,0.92) 0%, transparent 100%); }
-    .tallerista-nombre { color: #fff; font-size: 23px; font-weight: 600; letter-spacing: -0.5px; }
-    .tallerista-especialidad { color: var(--cream-deep); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-top: 3px; }
-    .tallerista-bio { color: rgba(255,255,255,0.75); font-size: 13px; margin-top: 8px; line-height: 1.5; display: none; }
-    .tallerista-card.destacada .tallerista-bio { display: block; }
-    .placeholder-note { margin-top: 24px; font-size: 13px; color: var(--ink-soft); font-style: italic; }
-
-    /* --- B2B --- */
-    .b2b-layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 34px; margin-top: 34px; }
-    .b2b-info-box { background: var(--wood); color: white; padding: 48px; border-radius: var(--radius); display: flex; flex-direction: column; justify-content: center; }
-    .b2b-info-box h2 { font-size: 32px; margin-bottom: 16px; color: white; font-weight: 600; letter-spacing: -0.8px; }
-    .b2b-info-box p { opacity: 0.8; line-height: 1.6; margin-bottom: 22px; font-size: 15px; }
-    .b2b-info-box ul { list-style: none; margin-bottom: 28px; }
-    .b2b-info-box ul li { color: rgba(255,255,255,0.85); font-size: 14px; margin-bottom: 9px; padding-left: 18px; position: relative; }
-    .b2b-info-box ul li::before { content: "—"; color: var(--gold); position: absolute; left: 0; }
-    .btn-wine { background: var(--gold); color: var(--wood); text-decoration: none; font-weight: 700; padding: 15px 30px; border-radius: 2px; display: inline-block; align-self: flex-start; transition: 0.2s; font-size: 14px; }
-    .btn-wine:hover { background: var(--gold-deep); }
-    .btn-outline-dark { border: 1px solid rgba(255,255,255,0.4); color: #fff; text-decoration: none; font-weight: 600; padding: 14px 28px; border-radius: 4px; display: inline-block; font-size: 13px; }
-    .btn-outline-dark:hover { background: rgba(255,255,255,0.08); border-color: #fff; }
-    .b2b-botones-tarifas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; align-self: flex-start; }
-
-    /* Bloque de acción principal: tarifas primero, WhatsApp como alternativa */
-    .b2b-accion { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 6px; }
-    .b2b-accion-nota { font-size: 13px; color: rgba(255,255,255,0.65); margin: 0 0 18px; }
-    .b2b-otras-modalidades { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; font-family: 'JetBrains Mono', monospace; color: rgba(255,255,255,0.55); margin: 24px 0 4px; }
-
-    .espacio-detalles { display: flex; flex-direction: column; gap: 20px; }
-    .foto-jardin { width: 100%; height: 250px; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
-
-    /* --- TESTIMONIOS --- */
-    .testi-card { background: white; padding: 28px; border-radius: var(--radius); box-shadow: var(--shadow); }
-    .testi-stars { color: var(--wine); font-size: 15px; margin-bottom: 12px; }
-    .testi-text { font-size: 14px; color: var(--ink-soft); line-height: 1.6; margin-bottom: 14px; }
-    .testi-name { font-size: 13px; font-weight: 600; }
-    .testi-link { color: var(--wine); text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(156,107,31,0.35); }
-    .testi-link:hover { color: var(--wine-deep); border-bottom-color: var(--wine-deep); }
-
-    /* --- LO QUE PASÓ --- */
-    .pasado-banner { display: flex; justify-content: space-between; align-items: center; margin-bottom: 34px; flex-wrap: wrap; gap: 15px; }
-    .pasado-stats { font-family: 'Work Sans', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0.3px; color: var(--wine); margin-top: 6px; }
-    .grid-pasado-fotos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .grid-pasado-fotos img { 
-        width: 100%; 
-        aspect-ratio: 1 / 1; 
-        height: auto; 
-        object-fit: cover; 
-        border-radius: 12px; 
-        filter: grayscale(30%); 
-        opacity: 0.92; 
-    }
-
-    /* --- BLOG --- */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
-    .card { text-decoration: none; color: inherit; background: white; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: 0.3s; display: block; }
-    .card:hover { transform: translateY(-5px); }
-    .card img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; display: block; }
-    .card-content { padding: 24px; }
-    .card-tag { font-size: 11px; text-transform: uppercase; color: var(--wine); letter-spacing: 1px; font-weight: 700; }
-    .card-title { margin: 8px 0; font-size: 22px; font-weight: 600; letter-spacing: -0.5px; color: var(--ink); }
-    .card-date { font-size: 13px; color: var(--ink-soft); }
-
-    /* --- FAQ --- */
-    details { background: var(--white); padding: 20px; border-radius: 12px; cursor: pointer; }
-    summary { font-size: 16px; font-weight: 600; color: var(--ink); outline: none; }
-    details p { margin-top: 10px; font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
-
-    /* --- NEWSLETTER --- */
-    .newsletter-box { background: var(--wood); color: white; padding: 55px; border-radius: var(--radius); text-align: center; max-width: 700px; margin: 0 auto; }
-    .newsletter-box h2 { font-size: 30px; margin-bottom: 12px; color: white; font-weight: 600; letter-spacing: -0.6px; }
-    .newsletter-box p { color: rgba(255,255,255,0.75); margin-bottom: 26px; }
-
-    /* --- FOOTER --- */
-    footer { text-align: center; padding: 60px 20px; border-top: 1px solid rgba(23,58,42,0.10); background: var(--cream); width: 100%; }
-    footer p { color: var(--ink-soft); font-size: 14px; }
-    .footer-links { margin-top: 15px; }
-    .footer-links a { color: var(--ink); text-decoration: none; font-weight: 600; padding: 10px; }
-
-    @media (max-width: 900px) {
-        .editorial-grid, .b2b-layout, .talleristas-grid { grid-template-columns: 1fr; }
-        .tallerista-card.destacada img, .tallerista-card:not(.destacada) img { height: 280px; }
-        .tallerista-card.destacada { grid-row: span 1; }
-        .portada-card img { height: 360px; }
-    }
-
-    @media (max-width: 700px) {
-        header { height: 72px; } body { padding-top: 72px; }
-        .logo img { height: 46px; }
-        .menu-toggle { display: block; }
-        .nav-links { display: none; position: absolute; top: 72px; left: 0; width: 100%; background: var(--cream); flex-direction: column; align-items: flex-start; gap: 0; padding: 10px 25px 20px; box-shadow: var(--shadow); }
-        .nav-links a { width: 100%; padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,0.06); }
-        .nav-links.mobile-open { display: flex; }
-        .nav-item-drop { width: 100%; }
-        .nav-submenu { display: none; position: static; border: none; box-shadow: none; background: transparent; margin: 0; padding: 0 0 0 16px; min-width: 0; }
-        .nav-submenu a { border-bottom: 1px solid rgba(0,0,0,0.04); font-size: 12.5px; padding: 10px 0; color: var(--ink-soft); }
-        .nav-tarifas-label { display: block; color: var(--wine); cursor: pointer; }
-        .nav-item-drop::after { display: none; }
-        .nav-item-drop:hover .nav-submenu, .nav-item-drop:focus-within .nav-submenu { display: none; }
-        .nav-item-drop.sub-open .nav-submenu { display: block; }
-        section { padding: 60px 0; }
-        .hero-title { font-size: 2.5rem; letter-spacing: -1.4px; }
-        .hero-h2 { font-size: 13px; margin-bottom: 22px; }
-        .hero-sello { font-size: 12.5px; margin: -8px 0 18px; }
-        .hero-subtitle { font-size: 16px; margin-bottom: 10px; }
-        /* celu: título arriba, fotos al medio, resto abajo */
-        .hero-overlay { background: linear-gradient(180deg, rgba(10,10,10,0.62) 0%, rgba(10,10,10,0.05) 30%, rgba(10,10,10,0.05) 42%, rgba(10,10,10,0.72) 72%, rgba(10,10,10,0.8) 100%); }
-        .hero-content { top: 0; display: flex; flex-direction: column; }
-        .hero-text { flex: 1; display: flex; flex-direction: column; padding-top: 26px; }
-        .hero-title { order: 1; margin-bottom: 14px; }
-        .hero-eyebrow { order: 2; font-size: 12px; }
-        .hero-subtitle { order: 3; margin-top: auto; }
-        .hero-h2 { order: 4; }
-        .hero-sello { order: 5; align-self: flex-start; }
-        .hero-buttons { flex-direction: column; }
-        .btn-primary, .btn-secondary { width: 100%; text-align: center; }
-        .tres-columnas { grid-template-columns: 1fr; }
-        .grid-pasado-fotos { grid-template-columns: repeat(2, 1fr); }
-        .sumario-item { min-width: 130px; }
-        .b2b-botones-tarifas { flex-direction: column; }
-        .b2b-botones-tarifas .btn-outline-dark { text-align: center; }
-        .b2b-accion { flex-direction: column; align-items: stretch; }
-        .b2b-accion .btn-wine, .b2b-accion .btn-outline-dark { width: 100%; text-align: center; align-self: stretch; }
-
-        /* En el celular las tarjetas necesitan más separación y más relieve */
-        .editorial-grid { gap: 30px; }
-        a.evento-grid-card { box-shadow: 0 12px 28px rgba(23,58,42,0.22); }
-        .evento-grid-content { padding: 20px 20px 18px; }
-        .evento-grid-cta { font-size: 14px; }
-    }
-      .evento-grid-card video {
-    transition: transform 0.5s ease;
-}
-.evento-grid-card:hover video {
-    transform: scale(1.05);
-}
-   .evento-grid-content {
-    background: #3D2A1D !important;
-} 
-
-    /* --- Celular: agenda de a 2 por fila, estilo tienda (la tarjeta entera es el botón) --- */
-    @media (max-width: 700px) {
-        .editorial-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-        .evento-grid-card { flex-direction: column; }
-        a.evento-grid-card { box-shadow: 0 6px 16px rgba(23,58,42,0.18); }
-        .evento-grid-content { padding: 12px 12px 12px; flex: 1; display: flex; flex-direction: column; }
-        a.evento-grid-card .evento-grid-content::after { display: none; }
-        .evento-grid-tag { font-size: 9.5px; letter-spacing: 1.2px; }
-        .evento-grid-title { font-size: 16px; line-height: 1.2; margin: 4px 0 6px; padding-right: 0; letter-spacing: -0.2px; }
-        .evento-grid-date { font-size: 12px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-        /* El botón queda corto ("Ver más →") y siempre abajo de todo, alineado en las dos columnas */
-        .evento-grid-cta { margin-top: auto; padding-top: 10px; font-size: 0; border-top: none; }
-        .evento-grid-cta::before { content: "Ver más"; font-size: 12.5px; }
-        .evento-grid-cta .cta-flecha { font-size: 16px; }
-        .evento-grid-date { margin-bottom: 10px; }
-        .agenda-hint { margin-bottom: 18px; }
-        /* Panel de texto color tiza (no manteca): las fotos quedan protagonistas, sin la pared marrón */
-        .editorial-grid .evento-grid-content { background: #F5F4F0 !important; border-top: 1px solid rgba(23,58,42,0.08); }
-        a.evento-grid-card { border: 1px solid rgba(23,58,42,0.10); box-shadow: 0 4px 14px rgba(23,58,42,0.10); }
-        .evento-grid-tag { color: var(--wine); }
-        .evento-grid-title { color: var(--ink); }
-        .evento-grid-date { color: var(--ink-soft); }
-        .evento-grid-cta { color: var(--ink); }
-        .evento-grid-cta .cta-flecha { color: var(--wine); }
-    }
-    /* --- PLANTAS Y MACETAS --- */
-    .plantas-box { background: var(--cream-deep); border-radius: var(--radius); padding: 44px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; }
-    .plantas-titulo { font-size: 34px; font-weight: 700; letter-spacing: -0.8px; color: var(--ink); line-height: 1.05; }
-    .plantas-texto { color: var(--wood); font-size: 16px; line-height: 1.6; margin-top: 12px; max-width: 560px; }
-    .plantas-botones { display: flex; flex-wrap: wrap; gap: 12px; }
-    .plantas-botones .btn-wine { background: var(--ink); color: var(--cream); }
-    .plantas-botones .btn-wine:hover { background: var(--ink-mid); }
-    .plantas-btn-sec { border: 1px solid var(--wood); color: var(--wood); text-decoration: none; font-weight: 700; padding: 14px 26px; border-radius: 2px; font-size: 14px; }
-    .plantas-btn-sec:hover { background: var(--wood); color: var(--cream); }
-    @media (max-width: 700px) {
-        .plantas-box { padding: 28px; }
-        .plantas-titulo { font-size: 28px; }
-        .plantas-botones { flex-direction: column; width: 100%; }
-        .plantas-botones a { text-align: center; }
-    }
-
-    /* =====================================================
-       MEJORAS UI/UX (propuesta nov 2026) — todo en este bloque
-       ===================================================== */
-
-    /* 1. Al tocar un link del menú, el título de la sección no queda tapado por el encabezado */
-    section[id] { scroll-margin-top: 96px; }
-    @media (max-width: 700px) { section[id] { scroll-margin-top: 72px; } }
-
-    /* 2. Menos aire vacío entre secciones en la compu */
-    @media (min-width: 701px) { section { padding: 84px 0; } }
-
-    /* 3. Agenda en la compu: 3 por fila, foto arriba y texto en tiza (igual que en el celu) */
-    @media (min-width: 1000px) {
-        .editorial-grid { grid-template-columns: repeat(3, 1fr); gap: 26px; }
-        .evento-grid-card { flex-direction: column; }
-        .editorial-grid .evento-grid-content { background: #F5F4F0 !important; border-top: 1px solid rgba(23,58,42,0.08); padding: 18px 20px 16px; flex: 1; display: flex; flex-direction: column; }
-        .evento-grid-tag { color: var(--wine); }
-        .evento-grid-title { color: var(--ink); font-size: 20px; line-height: 1.2; padding-right: 0; }
-        .evento-grid-date { color: var(--ink-soft); margin-bottom: 12px; }
-        .evento-grid-cta { color: var(--ink); margin-top: auto; }
-        .evento-grid-cta .cta-flecha { color: var(--wine); }
-        a.evento-grid-card .evento-grid-content::after { display: none; }
-        a.evento-grid-card:hover .evento-grid-title { color: var(--wine-deep); }
-    }
-
-    /* 4. Celular: el sumario oscuro muestra que se puede deslizar (la portada queda como la original) */
-    @media (max-width: 700px) {
-        /* El sumario oscuro muestra que se puede deslizar */
-        .sumario { position: relative; }
-        .sumario::after { content: ""; position: absolute; top: 0; right: 0; width: 42px; height: 100%; background: linear-gradient(90deg, rgba(23,58,42,0), var(--ink)); pointer-events: none; }
-    }
-
-    /* 5. Preguntas frecuentes: signo + / − claro y área de toque más cómoda */
-    details { padding: 0; border: 1px solid rgba(23,58,42,0.08); transition: border-color .2s, box-shadow .2s; }
-    details:hover { border-color: rgba(23,58,42,0.22); }
-    details[open] { box-shadow: 0 6px 18px rgba(23,58,42,0.08); border-color: rgba(156,107,31,0.35); }
-    summary { list-style: none; padding: 18px 56px 18px 22px; position: relative; }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border-radius: 50%; background: var(--cream-deep); color: var(--ink); font-size: 18px; line-height: 26px; text-align: center; font-weight: 500; transition: background .2s; }
-    details[open] summary::after { content: "−"; background: var(--gold); }
-    details p { margin: 0; padding: 0 22px 20px; }
-
-    /* 6. Se ve claramente dónde está el foco al navegar con teclado */
-    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-
-    /* 7. Botón flotante de WhatsApp para consultas de alquiler */
-    .wa-flotante { position: fixed; right: 22px; bottom: 22px; z-index: 999; display: flex; align-items: center; gap: 10px; background: var(--ink); color: var(--cream); text-decoration: none; font-weight: 600; font-size: 14px; padding: 12px 18px 12px 14px; border-radius: 999px; box-shadow: 0 10px 28px rgba(23,58,42,0.30); border: 1px solid rgba(255,193,7,0.55); transition: transform .2s, opacity .3s; opacity: 0; transform: translateY(16px); pointer-events: none; }
-    .wa-flotante.visible { opacity: 1; transform: none; pointer-events: auto; }
-    .wa-flotante:hover { transform: translateY(-2px); }
-    .wa-flotante svg { width: 24px; height: 24px; fill: #25D366; flex-shrink: 0; }
-    @media (max-width: 700px) { .wa-flotante { display: none !important; } }
-
-    @media (prefers-reduced-motion: reduce) { html, body { scroll-behavior: auto; } * { transition: none !important; } }
-
-    /* =====================================================
-       ESTILO EDITORIAL RÚSTICO (propuesta v2, nov 2026)
-       Misma paleta y mismas tipografías. La portada no se toca.
-       ===================================================== */
-    :root { --radius: 2px; --paper: #F5F4F0; --rule: rgba(61,42,29,0.28); --hard: 5px 5px 0 rgba(61,42,29,0.85); }
-
-    /* Grano de papel sobre toda la página */
-    body::after { content: ""; position: fixed; inset: 0; z-index: 900; pointer-events: none; opacity: .22; mix-blend-mode: multiply;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .24 0 0 0 0 .16 0 0 0 0 .11 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-
-    /* Títulos de sección: grandes, de revista */
-    .section-title { font-size: clamp(40px, 5.4vw, 72px); letter-spacing: -0.035em; line-height: 0.95; font-weight: 800; margin-bottom: 18px; text-wrap: balance; }
-    .section-tagline { font-size: 17px; line-height: 1.55; max-width: 560px; color: var(--wood-mid); }
-    .seccion-centrada > .eyebrow:not([style]) { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
-    .seccion-centrada > .eyebrow:not([style])::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
-    .firma { width: 100%; height: 3px; border-radius: 0; margin-bottom: 30px; }
-    .firma .f-verde { flex: 6; } .firma .f-madera { flex: 2; } .firma .f-oro { flex: 1; }
-
-    /* Botones con sombra dura, tipo sello */
-    .btn-wine, .newsletter-box .btn-primary { border-radius: 2px; box-shadow: 4px 4px 0 rgba(0,0,0,0.35); transition: transform .15s, box-shadow .15s, background .2s; }
-    .btn-wine:hover, .newsletter-box .btn-primary:hover { transform: translate(2px,2px); box-shadow: 2px 2px 0 rgba(0,0,0,0.35); }
-    .btn-outline-dark { border-radius: 2px; }
-
-    /* Filtros como pestañas de índice */
-    .filters { gap: 26px; border-bottom: 1px solid var(--rule); padding-bottom: 0; margin-bottom: 46px; }
-    .filter-btn { border: none; border-bottom: 3px solid transparent; border-radius: 0; padding: 10px 2px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 1.6px; color: var(--wood-mid); }
-    .filter-btn:hover { color: var(--ink); }
-    .filter-btn.active { background: transparent; color: var(--ink); border-bottom-color: var(--gold); font-weight: 700; }
-    .pasado-banner .filter-btn { border: 1px solid var(--ink); padding: 12px 18px; color: var(--ink); text-decoration: none; }
-    .pasado-banner .filter-btn:hover { background: var(--ink); color: var(--cream); }
-
-    /* AGENDA: cada encuentro es una foto impresa, sostenida con una chinche */
-    .editorial-grid { gap: 44px 30px; padding-top: 14px; }
-    .editorial-grid .evento-grid-card { overflow: visible; border-radius: 2px; background: var(--paper); padding: 10px 10px 0; border: 1px solid rgba(61,42,29,0.22); box-shadow: var(--hard); transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
-    .editorial-grid .evento-grid-card:nth-child(3n+1) { transform: rotate(-0.9deg); }
-    .editorial-grid .evento-grid-card:nth-child(3n+2) { transform: rotate(0.5deg); }
-    .editorial-grid .evento-grid-card:nth-child(3n) { transform: rotate(-0.3deg); }
-    .editorial-grid a.evento-grid-card:hover { transform: rotate(0) translate(-3px,-5px); box-shadow: 10px 12px 0 rgba(61,42,29,0.85); }
-    .editorial-grid a.evento-grid-card:active { transform: rotate(0) translate(2px,2px); box-shadow: 2px 2px 0 rgba(61,42,29,0.85); }
-    .editorial-grid .evento-grid-card::before { content: ""; position: absolute; top: -10px; left: 50%; width: 20px; height: 20px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle at 35% 32%, #FFE9A3 0 16%, var(--gold) 22% 62%, var(--gold-deep) 100%); border: 1px solid #B88600; box-shadow: 1px 3px 3px rgba(61,42,29,0.35); z-index: 3; pointer-events: none; }
-    .editorial-grid .evento-grid-card img, .editorial-grid .evento-grid-card video, .editorial-grid .evento-proximo { border: 1px solid rgba(61,42,29,0.15); }
-    .editorial-grid .evento-grid-card:hover img { transform: none; }
-    .editorial-grid .evento-grid-card .evento-grid-content { background: transparent !important; border-top: none; padding: 16px 8px 16px; }
-    .editorial-grid .evento-grid-tag { font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 10.5px; letter-spacing: 2px; color: var(--wine); }
-    .editorial-grid .evento-grid-title { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
-    .editorial-grid .evento-grid-date { color: var(--wood-mid); }
-    .editorial-grid .evento-grid-cta { border-top: 1px dashed var(--rule); padding-top: 12px; color: var(--ink); }
-    .editorial-grid .evento-grid-card.pasado .evento-grid-tag { color: var(--wood-mid); opacity: .7; }
-    .editorial-grid .evento-grid-card.pasado { box-shadow: 3px 3px 0 rgba(61,42,29,0.35); }
-    /* "Ya pasó" con fotos (la tarjeta es un link a la galería): colores normales */
-    a.evento-grid-card.pasado img, a.evento-grid-card.pasado video { filter: none; opacity: 1; }
-    .editorial-grid a.evento-grid-card.pasado { box-shadow: var(--hard); }
-    .editorial-grid a.evento-grid-card.pasado .evento-grid-tag { opacity: 1; }
-    @media (min-width: 1000px) { .editorial-grid .evento-grid-title { font-size: 23px; } }
-    @media (max-width: 999px) and (min-width: 701px) {
-        .editorial-grid { grid-template-columns: repeat(2, 1fr); }
-        .editorial-grid .evento-grid-card { flex-direction: column; }
-        .editorial-grid a.evento-grid-card .evento-grid-content::after { display: none; }
-        .editorial-grid .evento-grid-cta .cta-flecha { color: var(--wine); }
-    }
-    @media (max-width: 700px) {
-        .editorial-grid { gap: 30px 14px; }
-        .editorial-grid .evento-grid-card { padding: 6px 6px 0; box-shadow: 3px 3px 0 rgba(61,42,29,0.85); }
-        .editorial-grid .evento-grid-card:nth-child(odd) { transform: rotate(-0.7deg); }
-        .editorial-grid .evento-grid-card:nth-child(even) { transform: rotate(0.6deg); }
-        .editorial-grid .evento-grid-card::before { width: 16px; height: 16px; top: -8px; }
-        .editorial-grid .evento-grid-card .evento-grid-content { padding: 10px 5px 10px; }
-        .editorial-grid .evento-grid-cta { border-top: none; padding-top: 6px; }
-    }
-
-
-
-    /* Tarjeta Galería: mosaico de 4 fotos de distintos encuentros */
-    .galeria-mosaico { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 4px; overflow: hidden; aspect-ratio: 1 / 1; background: var(--paper); }
-    .galeria-mosaico img { width: 100%; height: 100%; min-height: 0; aspect-ratio: auto !important; object-fit: cover; border: 1px solid rgba(61,42,29,0.15); }
-    .editorial-grid .tarjeta-galeria .galeria-mosaico img { border: 1px solid rgba(61,42,29,0.15); }
-    @media (max-width: 700px) { .galeria-mosaico { gap: 3px; } }
-    /* La tarjeta de la galería va primera y ocupa todo el ancho de la agenda */
-    .editorial-grid .tarjeta-galeria { grid-column: 1 / -1; transform: rotate(-0.4deg); }
-    @media (min-width: 701px) {
-        .editorial-grid .tarjeta-galeria .galeria-mosaico { grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr; aspect-ratio: 3 / 1; }
-    }
-    @media (max-width: 700px) {
-        .editorial-grid .tarjeta-galeria .galeria-mosaico { aspect-ratio: 2 / 1; }
-    }
-
-    /* La Tienda: etiqueta de papel */
-    #plantas { padding-bottom: 70px; }
-    .plantas-box { background: transparent; border: 1px dashed var(--wood-mid); border-radius: 2px; position: relative; }
-    .plantas-box::before { content: ""; position: absolute; left: -9px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: var(--cream); border: 1px dashed var(--wood-mid); }
-    .plantas-titulo { font-size: clamp(34px, 4vw, 52px); font-weight: 800; letter-spacing: -0.03em; }
-    .plantas-botones .btn-wine { box-shadow: 4px 4px 0 var(--gold); }
-    .plantas-botones .btn-wine:hover { box-shadow: 2px 2px 0 var(--gold); }
-
-    /* ¿Qué es Arcos V?: tres columnas de revista, sin cajas */
-    #que-es { padding-top: 110px; }
-    .tres-columnas { background: transparent; gap: 0; border-radius: 0; overflow: visible; border-top: 3px solid var(--ink); margin-top: 54px; counter-reset: col; }
-    .columna-concepto { background: transparent; padding: 30px 34px 10px 0; position: relative; counter-increment: col; }
-    .columna-concepto + .columna-concepto { padding-left: 34px; border-left: 1px solid var(--rule); }
-    .columna-concepto::before { content: "0" counter(col); display: block; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; color: var(--wine); margin-bottom: 18px; }
-    .columna-concepto h3 { font-size: clamp(38px, 4.4vw, 60px); font-weight: 800; letter-spacing: -0.04em; line-height: 0.95; margin-bottom: 26px; }
-    .columna-concepto:nth-child(2) h3 { color: var(--wood); }
-    .columna-concepto:nth-child(3) h3 { color: var(--wine); }
-    .columna-concepto ul li { padding: 12px 0; margin: 0; border-top: 1px solid var(--rule); font-size: 16px; color: var(--wood); }
-    .columna-concepto ul li::before { content: none; }
-    @media (max-width: 700px) {
-        .columna-concepto, .columna-concepto + .columna-concepto { padding: 26px 0 18px; border-left: none; }
-        .columna-concepto + .columna-concepto { border-top: 3px solid var(--ink); }
-    }
-
-    /* Organizá: bloque verde con marco fino, foto con sombra dura */
-    #organizar { padding-top: 40px; }
-    .b2b-info-box { background: var(--ink); border-radius: 2px; position: relative; padding: 58px 52px; box-shadow: 8px 8px 0 var(--wood); }
-    .b2b-info-box::before { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(255,193,7,0.38); pointer-events: none; }
-    .b2b-info-box > * { position: relative; }
-    .b2b-info-box h2 { font-size: clamp(32px, 3.6vw, 46px); font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
-    .b2b-info-box ul li { border-bottom: 1px solid rgba(255,255,255,0.14); padding: 0 0 9px 18px; }
-    .foto-jardin { height: 320px; border-radius: 2px; box-shadow: 8px 8px 0 var(--gold); border: 1px solid var(--wood); }
-    .espacio-detalles > div { border-radius: 2px !important; box-shadow: none !important; background: transparent !important; border-top: 3px solid var(--ink); padding: 22px 0 0 !important; margin-top: 14px; }
-    .espacio-detalles h4 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700 !important; font-size: 24px !important; letter-spacing: -0.02em; color: var(--ink); }
-    .espacio-detalles p { font-size: 15px !important; color: var(--wood) !important; line-height: 1.9 !important; }
-    @media (max-width: 700px) { .b2b-info-box { padding: 44px 30px; box-shadow: 5px 5px 0 var(--wood); } .foto-jardin { box-shadow: 5px 5px 0 var(--gold); } }
-
-    /* Opiniones: citas grandes, sin tarjeta */
-    .testi-card { background: transparent; box-shadow: none; border-radius: 0; border-top: 3px solid var(--ink); padding: 26px 0 0 64px; position: relative; }
-    .testi-card::before { content: "“"; position: absolute; left: -4px; top: 2px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 110px; line-height: 1; color: var(--gold); }
-    .testi-text { font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; line-height: 1.4; color: var(--ink); letter-spacing: -0.01em; }
-    .testi-name { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 500; color: var(--wood-mid); }
-    #organizar h4[style] { font-family: 'Bricolage Grotesque', sans-serif; font-size: 34px !important; font-weight: 800 !important; letter-spacing: -0.03em; color: var(--ink); }
-    #organizar iframe { border-radius: 2px !important; box-shadow: 8px 8px 0 var(--wood) !important; border: 1px solid var(--wood) !important; filter: sepia(0.28) saturate(0.85); box-sizing: border-box; }
-
-    /* Lo que ya pasó: fotos sueltas sobre la mesa */
-    .grid-pasado-fotos { gap: 26px; padding: 10px 6px 0; }
-    .grid-pasado-fotos img { border: 9px solid #fff; border-bottom-width: 30px; border-radius: 1px; box-shadow: 0 10px 22px rgba(61,42,29,0.22); box-sizing: border-box; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
-    .grid-pasado-fotos > *:nth-child(1) img, .grid-pasado-fotos > img:nth-child(1) { transform: rotate(-2.2deg); }
-    .grid-pasado-fotos > *:nth-child(2) img { transform: rotate(1.4deg) translateY(10px); }
-    .grid-pasado-fotos > img:nth-child(3) { transform: rotate(-1deg); }
-    .grid-pasado-fotos > *:nth-child(4) img { transform: rotate(2.4deg) translateY(8px); }
-    .grid-pasado-fotos a:hover img, .grid-pasado-fotos > img:hover { transform: rotate(0) scale(1.04); }
-    .pasado-stats { font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 2px; }
-
-    /* Detrás de escena: notas de revista */
-    #blog .grid { gap: 40px 34px; }
-    #blog .card { background: transparent; box-shadow: none; border-radius: 0; overflow: visible; border-top: 3px solid var(--ink); padding-top: 14px; }
-    #blog .card:hover { transform: none; }
-    #blog .card img { aspect-ratio: 4/3; border: 1px solid var(--wood); box-shadow: 6px 6px 0 var(--wood); transition: transform .2s, box-shadow .2s; }
-    #blog .card:hover img { transform: translate(-3px,-3px); box-shadow: 10px 10px 0 var(--gold); }
-    #blog .card-content { padding: 26px 0 0; }
-    #blog .card-tag { font-family: 'JetBrains Mono', monospace; font-weight: 500; letter-spacing: 2px; }
-    #blog .card-title { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 10px 0; }
-    #blog .card:hover .card-title { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 3px; text-underline-offset: 5px; }
-    #blog .card-date { font-size: 15px; color: var(--wood-mid); }
-
-    /* Preguntas: lista con filetes, como un índice */
-    #faq details { background: transparent; border: none; border-bottom: 1px solid var(--rule); border-radius: 0; box-shadow: none; }
-    #faq details[open] { box-shadow: none; border-color: var(--ink); }
-    #faq div[style*="flex-direction: column"] { gap: 0 !important; border-top: 3px solid var(--ink); margin-top: 0 !important; }
-    #faq summary { font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; padding: 22px 56px 22px 0; }
-    #faq summary::after { right: 0; background: transparent; border: 1px solid var(--ink); }
-    #faq details[open] summary::after { background: var(--gold); border-color: var(--gold); }
-    #faq details p { padding: 0 56px 24px 0; font-size: 15.5px; color: var(--wood); }
-    #faq h3[style] { border-bottom: none !important; font-family: 'JetBrains Mono', monospace; font-size: 12px !important; text-transform: uppercase; letter-spacing: 2.5px; color: var(--wine); margin-bottom: 12px !important; padding-bottom: 0 !important; }
-
-    /* Novedades: como una entrada/ticket */
-    .newsletter-box { border-radius: 2px; background: var(--ink); position: relative; padding: 70px 55px; box-shadow: 8px 8px 0 var(--wood); max-width: 820px; }
-    .newsletter-box::before { content: ""; position: absolute; inset: 12px; border: 1px dashed rgba(252,250,245,0.4); pointer-events: none; }
-    .newsletter-box h2 { font-size: clamp(30px, 4vw, 48px); font-weight: 800; letter-spacing: -0.035em; line-height: 1; margin-bottom: 16px; }
-    .newsletter-box > * { position: relative; }
-
-    /* Pie: verde profundo, con el lema en grande */
-    footer { background: var(--ink); border-top: 6px solid var(--gold); padding: 80px 20px 50px; }
-    footer img { filter: brightness(0) invert(1); height: 54px !important; opacity: .95; }
-    footer p { color: rgba(252,250,245,0.72); }
-    footer .footer-links { color: rgba(252,250,245,0.4); margin-top: 22px; }
-    footer .footer-links a { color: var(--cream); font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 2px; font-weight: 500; }
-    footer .footer-links a:hover { color: var(--gold); }
-    .pie-lema { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(34px, 6.4vw, 92px); letter-spacing: -0.045em; line-height: 0.95; color: var(--cream); margin: 0 auto 46px; max-width: 1100px; text-wrap: balance; }
-    .pie-lema em { font-style: normal; color: var(--gold); }
-
-    /* Las secciones aparecen suavemente al bajar */
-    .rv { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
-    .rv.in { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } }
-    
-    /* Dos caminos: empresas y encuentros */
-    .caminos { padding: 48px 0 8px; }
-    .caminos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .camino { display: flex; flex-direction: column; text-decoration: none; padding: 30px 30px 26px; border-radius: var(--radius); box-shadow: var(--shadow); transition: transform .25s ease; }
-    .camino:hover { transform: translateY(-3px); }
-    .camino h2 { font-size: 26px; line-height: 1.1; letter-spacing: -0.5px; margin: 0 0 10px; }
-    .camino p { font-size: 15px; line-height: 1.55; margin: 0 0 18px; }
-    .camino-link { margin-top: auto; font-weight: 700; font-size: 14px; }
-    .camino-empresas { background: var(--ink); color: var(--cream); }
-    .camino-empresas .eyebrow, .camino-empresas .camino-link { color: var(--gold); }
-    .camino-empresas p { color: rgba(252,250,245,0.82); }
-    .camino-encuentros { background: var(--cream-deep); color: var(--ink); }
-    .camino-encuentros p { color: var(--ink-soft); }
-    .camino-encuentros .camino-link { color: var(--wood); }
-    .camino:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-    .b2b-confianza { font-size: 14px; color: var(--ink); font-weight: 600; margin: 4px 0 20px; }
-    .b2b-info-box .b2b-confianza { color: var(--cream); }
-    .b2b-info-box .b2b-confianza span { color: var(--gold); }
-    .b2b-confianza span { display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 2px; color: var(--wine); margin-bottom: 4px; }
-    @media (max-width: 760px) { .caminos { padding: 32px 0 0; } .caminos-grid { grid-template-columns: 1fr; gap: 14px; } .camino { padding: 24px 22px 20px; } .camino h2 { font-size: 22px; } }
-</style>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilo-2027.css?v=1">
 </head>
 
 <body>
@@ -759,24 +72,25 @@
         <div class="nav-container">
             <div class="logo"><a href="#inicio"><img src="logo.png" alt="Arcos V Logo"></a></div>
             <nav class="nav-links" id="navLinks">
-                <a href="empresas.html" class="nav-destacado" onclick="closeMenu()">Para empresas</a>
+                <a href="empresas.html" onclick="closeMenu()">Empresas</a>
                 <a href="#encuentros" onclick="closeMenu()">Encuentros</a>
                 <span class="nav-item-drop">
-                    <a href="tarifas-generales.html" class="nav-destacado nav-tarifas-label">Tarifas ▾</a>
+                    <a href="tarifas-generales.html" class="nav-tarifas-label">Tarifas ▾</a>
                     <span class="nav-submenu">
-                        <a href="tarifas-generales.html" onclick="closeMenu()">Tarifas generales</a>
-                        <a href="empresas.html" onclick="closeMenu()">Para empresas</a>
+                        <a href="tarifas-generales.html" onclick="closeMenu()">Talleres y encuentros</a>
+                        <a href="empresas.html#tarifas" onclick="closeMenu()">Empresas</a>
                         <a href="locacion-para-producciones.html" onclick="closeMenu()">Locación para producciones</a>
                     </span>
                 </span>
+                <a href="galeria.html" onclick="closeMenu()">Fotos</a>
                 <a href="#faq" onclick="closeMenu()">Preguntas</a>
-                <a href="#novedades" onclick="closeMenu()">Novedades</a>
-              </nav>
+                <a href="https://wa.me/5491162834000?text=Hola!%20Quiero%20consultar%20por%20el%20alquiler%20de%20Arcos%20V.%20%F0%9F%8C%B4" class="nav-boton" target="_blank" rel="noopener">Pedir presupuesto</a>
+            </nav>
             <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" onclick="toggleMenu()">☰</button>
         </div>
     </header>
 
-    <div class="hero-container" id="inicio">
+    <div class="hero-container hero-inicio" id="inicio">
         <div class="carousel-box">
             <img class="split-slide active" src="hero-jardin-galeria.webp" fetchpriority="high" alt="Jardín de Arcos V visto desde la galería, con luz de la tarde">
             <picture><source media="(max-width: 700px)" srcset="hero-mivictoria-celu.webp"><img class="split-slide" src="hero-mivictoria.webp" style="object-position: 38% 0%;" loading="lazy" alt="Rodaje de la campaña de Mi Victoria en el jardín de Arcos V"></picture>
@@ -787,129 +101,83 @@
         </div>
         <div class="hero-overlay"></div>
         <div class="hero-content">
-            <div class="hero-text">
-                <span class="hero-eyebrow">Espacio boutique · Núñez</span>
-                <h1 class="hero-title">Por acá pasan los que <em>hacen</em>.</h1>
-                <p class="hero-subtitle">Jardín, sala taller y un bar — para realizadores, empresas y comunidades que crean experiencias presenciales.</p>
-                <h2 class="hero-h2">Espacio para eventos corporativos, talleres y capacitaciones en Núñez, CABA</h2>
-                <a href="locacion-para-producciones.html#mivictoria" class="hero-sello">Locación de la campaña de <strong>Mi Victoria</strong>&nbsp;→</a>
+            <h1 class="hero-title">Por acá pasan los que <em>hacen</em>.</h1>
+            <p class="hero-subtitle">Jardín, sala taller y un bar — para realizadores, empresas y comunidades que crean experiencias presenciales.</p>
+            <h2 class="hero-h2">Espacio para eventos corporativos, talleres y capacitaciones en Núñez, CABA</h2>
+            <div class="botones">
+                <a href="empresas.html" class="btn-principal">Alquilar para tu empresa</a>
+                <a href="#encuentros" class="btn-linea-clara">Ver encuentros abiertos</a>
             </div>
-            <div class="hero-buttons">
-                <a href="empresas.html" class="btn-primary">Alquilar para tu empresa</a>
-                <a href="#encuentros" class="btn-secondary">Ver encuentros abiertos</a>
-            </div>
+            <a href="locacion-para-producciones.html#mivictoria" class="hero-sello">Locación de la campaña de <strong>Mi Victoria</strong></a>
         </div>
     </div>
 
-    <nav class="sumario">
-        <div class="sumario-track">
-            <a href="#organizar" class="sumario-item"><span class="sumario-num">01</span><span class="label">Empresas</span></a>
-            <a href="#encuentros" class="sumario-item"><span class="sumario-num">02</span><span class="label">Encuentros</span></a>
-            <a href="#que-es" class="sumario-item"><span class="sumario-num">03</span><span class="label">Qué es</span></a>
-            <a href="tarifas-generales.html" class="sumario-item sumario-tarifas"><span class="sumario-num">04</span><span class="label">Tarifas</span></a>
-            <a href="#lo-que-paso" class="sumario-item"><span class="sumario-num">05</span><span class="label">Lo que pasó</span></a>
-            <a href="#faq" class="sumario-item"><span class="sumario-num">06</span><span class="label">Preguntas</span></a>
-        </div>
-    </nav>
-
-    <section id="organizar" style="background: var(--cream-deep);">
+    <div class="confianza">
         <div class="seccion-centrada">
-            <span class="eyebrow">Empresas</span>
-            <h2 class="section-title">Tu equipo, fuera de la oficina</h2>
-            <p class="section-tagline">Un espacio a puertas cerradas en Núñez para capacitar, planificar y encontrarse, con jardín, luz natural y bar propio.</p>
+            <p>Ya eligieron Arcos V</p>
+            <p class="clientes">Swiss Medical · Fundación FIC Argentina · Alcla</p>
+        </div>
+    </div>
 
-            <div class="b2b-layout">
-                <div class="b2b-info-box">
-                    <h2>Jornadas de trabajo con otro clima</h2>
-                    <p>Recibimos al equipo, armamos el espacio según el formato que necesites y nos ocupamos del bar durante toda la jornada, para que ustedes solo se concentren en el encuentro.</p>
-                    <ul>
+    <!-- ===== EMPRESAS ===== -->
+    <section id="organizar">
+        <div class="seccion-centrada">
+            <div class="duo">
+                <img src="mujeres-viajeras-12dic26-03-presentacion.webp" alt="Una presentación en la sala de Arcos V, con pantalla y vista al jardín" loading="lazy" width="1280" height="960">
+                <div>
+                    <h2 class="titulo">Tu equipo, fuera de la oficina</h2>
+                    <p class="bajada">Un espacio a puertas cerradas en Núñez para capacitar, planificar y encontrarse, con jardín, luz natural y bar propio.</p>
+                    <p class="bajada">Recibimos al equipo, armamos el espacio según el formato que necesites y nos ocupamos del bar durante toda la jornada, para que ustedes solo se concentren en el encuentro.</p>
+                    <ul class="lista">
                         <li>Capacitaciones y offsites de equipo</li>
                         <li>Reuniones de planificación y cierres de año</li>
                         <li>Lanzamientos de producto y presentaciones de marca</li>
                         <li>Team building y networking corporativo</li>
                     </ul>
-                    <p class="b2b-confianza"><span>Ya eligieron Arcos V</span>Swiss Medical · Fundación FIC Argentina · Alcla</p>
-                    <div class="b2b-accion">
-                        <a class="btn-wine" href="empresas.html">Ver la propuesta para empresas&nbsp;→</a>
-                        <a class="btn-outline-dark" href="https://wa.me/5491162834000?text=Hola!%20Quiero%20consultar%20por%20el%20alquiler%20de%20Arcos%20V.%20%F0%9F%8C%B4" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+                    <div class="botones">
+                        <a class="btn-principal" href="empresas.html">Ver la propuesta para empresas</a>
+                        <a class="btn-linea" href="https://wa.me/5491162834000?text=Hola!%20Quiero%20consultar%20por%20el%20alquiler%20de%20Arcos%20V.%20%F0%9F%8C%B4" target="_blank" rel="noopener">Consultar por WhatsApp</a>
                     </div>
-                    <p class="b2b-accion-nota">Valores por hora, por media jornada y por jornada completa.</p>
-                    <p class="b2b-otras-modalidades">¿Das talleres o tenés una comunidad?</p>
-                    <div class="b2b-botones-tarifas">
-                        <a class="btn-outline-dark" href="tarifas-generales.html">Tarifas para talleres y encuentros&nbsp;→</a>
-                        <a class="btn-outline-dark" href="locacion-para-producciones.html">Locación para producciones&nbsp;→</a>
-                    </div>
+                    <p class="nota" style="margin-top: 16px;">Valores por hora, por media jornada y por jornada completa.</p>
                 </div>
-
-                <div class="espacio-detalles">
-                    <img src="alcla-oct26-grupo.webp" class="foto-jardin" loading="lazy" alt="Equipo de Alcla en una jornada de trabajo en Arcos V">
-                    <div style="background: white; padding: 26px; border-radius: var(--radius); box-shadow: var(--shadow);">
-                        <h4 style="font-size: 18px; margin-bottom: 10px; font-weight: 500;">El espacio incluye</h4>
-                        <p style="font-size: 14px; color: var(--ink-soft); line-height: 1.6;">Ubicación estratégica en Núñez, CABA.<br>Jardín e interiores con luz natural.<br>Setup flexible para capacitación, catas o living.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div style="margin-top: 50px;">
-                <h4 style="font-size: 20px; text-align: center; margin-bottom: 8px; font-weight: 500;">Opiniones en Google</h4>
-                <p style="text-align: center; margin-bottom: 24px; font-size: 14px; color: var(--ink-soft);">
-                    <a class="testi-link" href="https://www.google.com/maps/place/ARCOS+V/@-34.5524075,-58.4635124,17z/data=!3m1!4b1!4m6!3m5!1s0x95bcb50f631272c9:0x79ac6cce1fb29c25!8m2!3d-34.5524119!4d-58.4609375" target="_blank" rel="noopener">Ver todas las reseñas en Google&nbsp;→</a>
-                </p>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
-                    <div class="testi-card">
-                        <div class="testi-stars">★★★★★</div>
-                        <p class="testi-text">"Hermoso lugar para eventos! Súper cálido, muy bien decorado y súper cómodo. Es fabuloso! Ya organicé 2 eventos de catas de vino allí y voy por el tercero! La atención de las chicas es un mil!!! Son súper atentas y están en cada detalle!!"</p>
-                        <p class="testi-name">Valeria González — Local Guide, Google</p>
-                    </div>
-                    <div class="testi-card">
-                        <div class="testi-stars">★★★★★</div>
-                        <p class="testi-text">"Hermoso lugar para realizar eventos. Muy atentas las chicas a lo que necesitábamos nosotras, ya estamos coordinando para repetir…"</p>
-                        <p class="testi-name">Sol Giaccone — Local Guide, Google</p>
-                    </div>
-                </div>
-            </div>
-
-            <div style="margin-top: 40px; text-align: center;">
-                <p style="margin-bottom:15px; color: var(--ink-soft); font-weight: 500;">Ubicación: Arcos 2952, Edificio Arcos, Núñez, CABA. Al llegar, buscá el cartel <strong>EDIFICIO ARCOS</strong>: la puerta de madera es Arcos V.</p>
-                <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3286.189686001097!2d-58.46162382425983!3d-34.542846872958316!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcb6a218524021%3A0x6b1c09d57a4e69b5!2sArcos%202952%2C%20C1429%20CABA!5e0!3m2!1ses-419!2sar!4v1717600000000!5m2!1ses-419!2sar"
-                    width="100%" height="320" style="border:0; border-radius:12px; box-shadow: var(--shadow);"
-                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
         </div>
     </section>
 
-    <section id="encuentros">
+    <img class="foto-ancha" src="locacion-jardin-salon.webp" alt="La sala de Arcos V vista desde el jardín privado" loading="lazy" width="1600" height="900">
+
+    <!-- ===== EL ESPACIO ===== -->
+    <section id="espacio">
         <div class="seccion-centrada">
-            <div class="firma"><span class="f-verde"></span><span class="f-madera"></span><span class="f-oro"></span></div>
-            <span class="eyebrow">Agenda</span>
-            <h2 class="section-title">Encuentros abiertos en Arcos V</h2>
-            <p class="section-tagline">¿Querés hacer tu propio encuentro, abierto al público o privado? Consultanos por fechas disponibles</p>
+            <div class="encabezado">
+                <h2 class="titulo">100 m² cubiertos y un jardín privado de 257 m²</h2>
+                <p class="bajada">Interiores con luz natural y un armado flexible para capacitaciones, talleres, catas o encuentros. Durante tu reserva, el espacio es solo de ustedes.</p>
+            </div>
+            <div class="filetes">
+                <div><h3>Sala taller, 30 m²</h3><p>Con vista al jardín. Entran 24 personas cómodas en mesas de trabajo o 30 en auditorio, hasta 36 como máximo.</p></div>
+                <div><h3>Bar y recepción</h3><p>El bar para los cortes, atendido por nuestro equipo, y la recepción para recibir a cada persona que llega.</p></div>
+                <div><h3>Jardín privado</h3><p>Con acceso directo desde el interior: el lugar del café, la pausa y las conversaciones.</p></div>
+            </div>
+            <p><a href="maqueta.html" class="link">Recorrer el espacio en 3D</a></p>
+        </div>
+    </section>
 
-            <p class="agenda-fotos"><a href="galeria.html">¿Viniste a un encuentro? Buscá tus fotos <span aria-hidden="true">→</span></a></p>
-
-            <p class="agenda-hint">Tocá cada encuentro para ver los detalles</p>
+    <!-- ===== AGENDA ===== -->
+    <section id="encuentros" class="arena">
+        <div class="seccion-centrada">
+            <div class="encabezado">
+                <h2 class="titulo">Encuentros abiertos en Arcos&nbsp;V</h2>
+                <p class="bajada">Talleres, catas y cursos para anotarse. ¿Querés hacer tu propio encuentro, abierto al público o privado? Consultanos por fechas disponibles.</p>
+            </div>
 
             <div class="filters">
                 <button class="filter-btn active" onclick="filter('all', this)">Todos</button>
                 <button class="filter-btn" onclick="filter('aprendizaje', this)">Aprendizaje</button>
                 <button class="filter-btn" onclick="filter('gastronomia', this)">Gastronomía</button>
                 <button class="filter-btn" onclick="filter('bienestar', this)">Bienestar</button>
-                <button class="filter-btn" onclick="filter('comunidad', this)">Comunidad</button>
             </div>
 
             <div class="editorial-grid">
-
-                <!-- Scrapbook - TOL -->
-                <a href="talleres-de-scrapbook.html" class="evento-grid-card" data-cat="aprendizaje">
-                    <img src="scrapbook-navidad-dic26-card.webp" alt="Flyer del Taller de Tarjetas navideñas con TOL en Arcos V" loading="lazy">
-                    <div class="evento-grid-content">
-                        <span class="evento-grid-tag">Workshop</span>
-                        <h3 class="evento-grid-title">Tarjetas navideñas</h3>
-                        <p class="evento-grid-date">Sábado 19 de diciembre, dos turnos: 11 a 13 y 15:30 a 17:30 hs.</p>
-                        <span class="evento-grid-cta">Ver detalles e inscripción <span class="cta-flecha" aria-hidden="true">→</span></span>
-                    </div>
-                </a>
 
                 <!-- Formación Actoral - Emilia Mazer -->
                 <a href="formacion-actoral.html" class="evento-grid-card" data-cat="aprendizaje">
@@ -918,7 +186,7 @@
                         <span class="evento-grid-tag">Formación</span>
                         <h3 class="evento-grid-title">Formación Actoral</h3>
                         <p class="evento-grid-date">Lunes de 19 a 22 hs, con Emilia Mazer. Inscripciones abiertas para 2027.</p>
-                        <span class="evento-grid-cta">Ver detalles e inscripción <span class="cta-flecha" aria-hidden="true">→</span></span>
+                        <span class="evento-grid-cta">Ver detalles e inscripción</span>
                     </div>
                 </a>
 
@@ -929,7 +197,7 @@
                         <span class="evento-grid-tag">Curso</span>
                         <h3 class="evento-grid-title">Laboratorio de Acuarela Profesional</h3>
                         <p class="evento-grid-date">Nuevas fechas a confirmar.</p>
-                        <span class="evento-grid-cta">Ver detalles <span class="cta-flecha" aria-hidden="true">→</span></span>
+                        <span class="evento-grid-cta">Ver detalles</span>
                     </div>
                 </a>
 
@@ -940,7 +208,7 @@
                         <span class="evento-grid-tag">Club</span>
                         <h3 class="evento-grid-title">Catas de vino</h3>
                         <p class="evento-grid-date">Próxima edición: febrero 2027.</p>
-                        <span class="evento-grid-cta">Ver detalles y avisame <span class="cta-flecha" aria-hidden="true">→</span></span>
+                        <span class="evento-grid-cta">Ver detalles y avisame</span>
                     </div>
                 </a>
 
@@ -951,7 +219,7 @@
                         <span class="evento-grid-tag">Taller</span>
                         <h3 class="evento-grid-title">Constelaciones Familiares</h3>
                         <p class="evento-grid-date">Nueva fecha: febrero 2027. Facilita Julieta Bal.</p>
-                        <span class="evento-grid-cta">Ver detalles y pre-inscripción <span class="cta-flecha" aria-hidden="true">→</span></span>
+                        <span class="evento-grid-cta">Ver detalles y pre-inscripción</span>
                     </div>
                 </a>
 
@@ -962,37 +230,69 @@
                         <span class="evento-grid-tag">Clase</span>
                         <h3 class="evento-grid-title">Jardinería para principiantes</h3>
                         <p class="evento-grid-date">Próxima edición: febrero 2027, fecha a confirmar.</p>
-                        <span class="evento-grid-cta">Ver detalles y avisame <span class="cta-flecha" aria-hidden="true">→</span></span>
+                        <span class="evento-grid-cta">Ver detalles y avisame</span>
                     </div>
                 </a>
 
-               </div>
-        </div>
-    </section>
+                <!-- Scrapbook - TOL -->
+                <a href="talleres-de-scrapbook.html" class="evento-grid-card" data-cat="aprendizaje">
+                    <img src="scrapbook-navidad-dic26-card.webp" alt="Flyer del Taller de Tarjetas navideñas con TOL en Arcos V" loading="lazy">
+                    <div class="evento-grid-content">
+                        <span class="evento-grid-tag">Ya pasó</span>
+                        <h3 class="evento-grid-title">Tarjetas navideñas</h3>
+                        <p class="evento-grid-date">Fue el sábado 19 de diciembre, en dos turnos.</p>
+                        <span class="evento-grid-cta">Ver los talleres de scrapbook</span>
+                    </div>
+                </a>
 
-    <section id="que-es" style="background: var(--cream-deep);">
-        <div class="seccion-centrada">
-            <span class="eyebrow">La idea</span>
-            <h2 class="section-title">¿Qué es Arcos V?</h2>
-            <p class="section-tagline">Un espacio boutique en Núñez donde especialistas, marcas y comunidades organizan talleres, catas, encuentros y experiencias guiadas</p>
-            <div class="tres-columnas">
-                <div class="columna-concepto"><h3>Aprender</h3><ul><li>Talleres y workshops</li><li>Cursos y capacitaciones</li><li>Charlas temáticas</li></ul></div>
-                <div class="columna-concepto"><h3>Conectar</h3><ul><li>Networking</li><li>Comunidades</li><li>Encuentros profesionales</li></ul></div>
-                <div class="columna-concepto"><h3>Disfrutar</h3><ul><li>Catas y degustaciones</li><li>Experiencias gastronómicas</li><li>Actividades recreativas</li></ul></div>
             </div>
         </div>
     </section>
 
+    <!-- ===== QUÉ ES ===== -->
+    <section id="que-es">
+        <div class="seccion-centrada">
+            <div class="encabezado">
+                <h2 class="titulo">¿Qué es Arcos&nbsp;V?</h2>
+                <p class="bajada">Un espacio boutique en Núñez donde especialistas, marcas y comunidades organizan talleres, catas, encuentros y experiencias guiadas.</p>
+            </div>
+            <div class="filetes">
+                <div><h3>Aprender</h3><ul><li>Talleres y workshops</li><li>Cursos y capacitaciones</li><li>Charlas temáticas</li></ul></div>
+                <div><h3>Conectar</h3><ul><li>Networking</li><li>Comunidades</li><li>Encuentros profesionales</li></ul></div>
+                <div><h3>Disfrutar</h3><ul><li>Catas y degustaciones</li><li>Experiencias gastronómicas</li><li>Actividades recreativas</li></ul></div>
+            </div>
+            <div style="border-top: 1px solid var(--linea); padding-top: 32px;">
+                <p class="bajada" style="margin-bottom: 20px;">¿Das talleres o tenés una comunidad?</p>
+                <div class="botones">
+                    <a class="btn-linea" href="tarifas-generales.html">Tarifas para talleres y encuentros</a>
+                    <a class="btn-linea" href="locacion-para-producciones.html">Locación para producciones</a>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- ===== OPINIONES ===== -->
+    <section id="opiniones" class="oliva">
+        <div class="seccion-centrada">
+            <div class="encabezado">
+                <h2 class="titulo">Opiniones en Google</h2>
+                <p class="bajada"><a class="link" href="https://www.google.com/maps/place/ARCOS+V/@-34.5524075,-58.4635124,17z/data=!3m1!4b1!4m6!3m5!1s0x95bcb50f631272c9:0x79ac6cce1fb29c25!8m2!3d-34.5524119!4d-58.4609375" target="_blank" rel="noopener">Ver todas las reseñas en Google</a></p>
+            </div>
+            <div class="opiniones">
+                <div><p class="testi-text">"Hermoso lugar para eventos! Súper cálido, muy bien decorado y súper cómodo. Es fabuloso! Ya organicé 2 eventos de catas de vino allí y voy por el tercero! La atención de las chicas es un mil!!! Son súper atentas y están en cada detalle!!"</p>
+                        <p class="testi-name">Valeria González — Local Guide, Google</p></div>
+                <div><p class="testi-text">"Hermoso lugar para realizar eventos. Muy atentas las chicas a lo que necesitábamos nosotras, ya estamos coordinando para repetir…"</p>
+                        <p class="testi-name">Sol Giaccone — Local Guide, Google</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LO QUE YA PASÓ ===== -->
     <section id="lo-que-paso">
         <div class="seccion-centrada">
-            <div class="pasado-banner">
-                <div>
-                    <span class="eyebrow" style="margin-bottom: 4px;">Archivo</span>
-                    <h2 class="section-title" style="margin-bottom: 0;">Lo que ya pasó</h2>
-                    <div class="pasado-stats">Más de 60 encuentros realizados</div>
-                </div>
-                <a href="galeria.html" class="filter-btn">Ver las fotos de los encuentros</a>
+            <div class="encabezado">
+                <h2 class="titulo">Lo que ya pasó</h2>
+                <p class="bajada">Más de 60 encuentros realizados. ¿Viniste a uno? <a href="galeria.html" class="link" style="font-size: inherit;">Buscá tus fotos</a></p>
             </div>
             <div class="grid-pasado-fotos">
                 <a href="galeria.html"><img src="collage-13nov-05-salon-trabajando.webp" alt="Participantes trabajando en el taller de collage en el salón" loading="lazy"></a>
@@ -1003,81 +303,99 @@
         </div>
     </section>
 
-    <section id="blog" style="background: var(--cream-deep);">
+    <!-- ===== DETRÁS DE ESCENA ===== -->
+    <section id="blog" class="arena">
         <div class="seccion-centrada">
-            <span class="eyebrow">Lo que nadie te cuenta</span>
-            <h2 class="section-title">Detrás de Escena</h2>
-            <p class="section-tagline">de Arcos V.</p>
-            <div class="grid">
-                <a href="como-elegimos-quien-da-un-taller-en-arcos-v.html" class="card">
-                    <img src="hero-4.webp" alt="Cómo elegimos quién da un taller o cata en Arcos V" loading="lazy">
-                    <div class="card-content"><span class="card-tag">Detrás de escena</span><h3 class="card-title">Cómo elegimos quién da un taller o cata</h3><p class="card-date">Por qué curamos en vez de alquilar sin más.</p></div>
-                </a>
-                <a href="capacitaciones-fuera-de-la-oficina.html" class="card">
+            <div class="encabezado">
+                <h2 class="titulo">Detrás de escena</h2>
+                <p class="bajada">Lo que nadie te cuenta de Arcos V.</p>
+            </div>
+            <div class="notas">
+                <a href="capacitaciones-fuera-de-la-oficina.html">
                     <img src="hero-2.webp" alt="Capacitaciones fuera de la oficina" loading="lazy">
-                    <div class="card-content"><span class="card-tag">Para organizadores</span><h3 class="card-title">Capacitaciones fuera de la oficina</h3><p class="card-date">Qué pedirle al espacio para que la jornada funcione.</p></div>
+                    <h3>Capacitaciones fuera de la oficina</h3><p>Qué pedirle al espacio para que la jornada funcione.</p>
                 </a>
-                <a href="un-edificio-con-historia.html" class="card">
-                    <img src="locacion-jardin-salon.webp" alt="El edificio de Arcos V visto desde el jardín" loading="lazy">
-                    <div class="card-content"><span class="card-tag">Detrás de escena</span><h3 class="card-title">Un edificio con historia</h3><p class="card-date">Una obra de 1941 proyectada por dos arquitectas.</p></div>
+                <a href="como-elegimos-quien-da-un-taller-en-arcos-v.html">
+                    <img src="collage-13nov-07-tallerista-ayudando.webp" alt="Una tallerista acompaña a una participante en Arcos V" loading="lazy">
+                    <h3>Cómo elegimos quién da un taller o cata</h3><p>Por qué curamos en vez de alquilar sin más.</p>
+                </a>
+                <a href="un-edificio-con-historia.html">
+                    <img src="jardin-03.webp" alt="El edificio de Arcos V visto desde el jardín" loading="lazy">
+                    <h3>Un edificio con historia</h3><p>Una obra de 1941 proyectada por dos arquitectas.</p>
                 </a>
             </div>
         </div>
     </section>
 
+    <!-- ===== PREGUNTAS ===== -->
     <section id="faq">
-        <div class="seccion-centrada" style="max-width: 800px;">
-            <span class="eyebrow" style="display:block; text-align:center;">Dudas</span>
-            <h2 class="section-title" style="text-align: center;">Preguntas frecuentes</h2>
-            <p class="section-tagline" style="text-align: center; margin: 0 auto 50px;">Despejá tus dudas sobre cómo sumarte o cómo organizar tu propuesta.</p>
-
-            <div style="display: grid; gap: 40px;">
-                <div>
-                    <h3 style="font-size: 20px; margin-bottom: 18px; font-weight: 500; border-bottom: 2px solid var(--wine); padding-bottom: 8px; display: inline-block;">Para asistentes</h3>
-                    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 10px;">
-                        <details><summary>¿Qué es Arcos V?</summary><p>Arcos V es un espacio boutique en Núñez donde especialistas, marcas y comunidades organizan talleres, catas, encuentros y experiencias presenciales.</p></details>
-                        <details><summary>¿Cómo participo de una experiencia?</summary><p>Podés inscribirte directamente en los encuentros publicados en nuestra agenda o sumarte a nuestra lista de difusión de WhatsApp.</p></details>
-                        <details><summary>¿Necesito ser socio para ir?</summary><p>No, el espacio funciona bajo un formato abierto. Cada taller tiene su propia inscripción independiente.</p></details>
-                        <details><summary>¿Dónde está ubicado Arcos V?</summary><p>Estamos en Arcos 2952, Edificio Arcos, Núñez, CABA (CP 1429). Al llegar, buscá el cartel EDIFICIO ARCOS: la puerta de madera es Arcos V. Excelente accesibilidad desde el centro y Zona Norte.</p></details>
-                    </div>
+        <div class="seccion-centrada con-lateral">
+            <div>
+                <h2 class="titulo">Preguntas frecuentes</h2>
+                <p class="bajada" style="margin-top: 18px;">Despejá tus dudas sobre cómo sumarte o cómo organizar tu propuesta.</p>
+            </div>
+            <div>
+                <h3 class="faq-grupo">Para organizadores</h3>
+                <div class="faq-lista">
+                    <details><summary>¿Cuánto cuesta y cómo se reserva?</summary><p>Tenemos tres modalidades: <a href="tarifas-generales.html" style="font-weight:600;">tarifas generales de alquiler</a>, que incluyen valores especiales para actividades que se repiten cada semana; para capacitaciones, offsites y encuentros de equipo, el <a href="empresas.html" style="font-weight:600;">alquiler para empresas</a>; y para shootings y contenido de marca, la <a href="locacion-para-producciones.html" style="font-weight:600;">locación para producciones</a>. En cada página encontrás el detalle completo de condiciones de seña y cancelación.</p></details>
+                    <details><summary>¿Puedo organizar mi evento en Arcos V?</summary><p>Sí. Recibimos propuestas de especialistas, marcas y comunidades que busquen un entorno premium para experiencias presenciales cuidadas.</p></details>
+                    <details><summary>¿Arcos V alquila para cualquier tipo de evento?</summary><p><strong>No.</strong> El espacio está pensado para talleres, experiencias, encuentros corporativos y presentaciones de marca — no para fiestas sociales o eventos masivos.</p></details>
+                    <details><summary>¿Qué espacios e infraestructura incluye?</summary><p>100 m² cubiertos en layout en L (Recepción 22 m², Bar 20,5 m², Sala Taller 30 m²) más un jardín privado de 257 m².</p></details>
+                    <details><summary>¿Se puede visitar antes de reservar?</summary><p>Sí, coordinamos visitas técnicas para que conozcas el espacio y evalúes los montajes posibles.</p></details>
                 </div>
-
-                <div>
-                    <h3 style="font-size: 20px; margin-bottom: 18px; font-weight: 500; border-bottom: 2px solid var(--wine); padding-bottom: 8px; display: inline-block;">Para organizadores</h3>
-                    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 10px;">
-                        <details><summary>¿Cuánto cuesta y cómo se reserva?</summary><p>Tenemos tres modalidades: <a href="tarifas-generales.html" style="color: var(--wine); font-weight:600;">tarifas generales de alquiler</a>, que incluyen valores especiales para actividades que se repiten cada semana; para capacitaciones, offsites y encuentros de equipo, el <a href="empresas.html" style="color: var(--wine); font-weight:600;">alquiler para empresas</a>; y para shootings y contenido de marca, la <a href="locacion-para-producciones.html" style="color: var(--wine); font-weight:600;">locación para producciones</a>. En cada página encontrás el detalle completo de condiciones de seña y cancelación.</p></details>
-                        <details><summary>¿Puedo organizar mi evento en Arcos V?</summary><p>Sí. Recibimos propuestas de especialistas, marcas y comunidades que busquen un entorno premium para experiencias presenciales cuidadas.</p></details>
-                        <details><summary>¿Arcos V alquila para cualquier tipo de evento?</summary><p><strong>No.</strong> El espacio está pensado para talleres, experiencias, encuentros corporativos y presentaciones de marca — no para fiestas sociales o eventos masivos.</p></details>
-                        <details><summary>¿Qué espacios e infraestructura incluye?</summary><p>100 m² cubiertos en layout en L (Recepción 22 m², Bar 20,5 m², Sala Taller 30 m²) más un jardín privado de 257 m².</p></details>
-                        <details><summary>¿Se puede visitar antes de reservar?</summary><p>Sí, coordinamos visitas técnicas para que conozcas el espacio y evalúes los montajes posibles.</p></details>
-                    </div>
+                <h3 class="faq-grupo">Para asistentes</h3>
+                <div class="faq-lista">
+                    <details><summary>¿Qué es Arcos V?</summary><p>Arcos V es un espacio boutique en Núñez donde especialistas, marcas y comunidades organizan talleres, catas, encuentros y experiencias presenciales.</p></details>
+                    <details><summary>¿Cómo participo de una experiencia?</summary><p>Podés inscribirte directamente en los encuentros publicados en nuestra agenda o sumarte a nuestra lista de difusión de WhatsApp.</p></details>
+                    <details><summary>¿Necesito ser socio para ir?</summary><p>No, el espacio funciona bajo un formato abierto. Cada taller tiene su propia inscripción independiente.</p></details>
+                    <details><summary>¿Dónde está ubicado Arcos V?</summary><p>Estamos en Arcos 2952, Edificio Arcos, Núñez, CABA (CP 1429). Al llegar, buscá el cartel EDIFICIO ARCOS: la puerta de madera es Arcos V. Excelente accesibilidad desde el centro y Zona Norte.</p></details>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="novedades" style="background: var(--cream-deep);">
+    <!-- ===== CÓMO LLEGAR ===== -->
+    <section id="llegar" class="arena">
         <div class="seccion-centrada">
-            <div class="newsletter-box">
-                <h2>Recibí primero los nuevos encuentros</h2>
-                <p>Sumate a nuestra lista exclusiva y enterate antes que nadie de las próximas fechas.</p>
-                <a href="https://wa.me/5491162834000?text=Hola!%20Quiero%20sumarme%20a%20la%20lista%20de%20difusi%C3%B3n%20de%20Arcos%20V.%20%F0%9F%8C%B4" target="_blank" rel="noopener" class="btn-primary" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 14px 40px;">Sumarme por WhatsApp</a>
-                <p style="font-size: 11px; opacity: 0.5; margin-top: 15px;">Formato club: te agendamos en nuestra lista privada. Cero spam.</p>
+            <div class="encabezado">
+                <h2 class="titulo">Dónde estamos</h2>
+                <p class="bajada">Arcos 2952, Edificio Arcos, Núñez, CABA. Al llegar, buscá el cartel <strong>EDIFICIO ARCOS</strong>: la puerta de madera es Arcos V.</p>
+            </div>
+            <div class="entrada">
+                <img src="entrada-edificio-arcos.webp" alt="Entrada de Arcos V: puerta de madera con vidrio bajo el cartel EDIFICIO ARCOS, en Arcos 2952, Núñez" loading="lazy" width="720" height="960">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3286.189686001097!2d-58.46162382425983!3d-34.542846872958316!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcb6a218524021%3A0x6b1c09d57a4e69b5!2sArcos%202952%2C%20C1429%20CABA!5e0!3m2!1ses-419!2sar!4v1717600000000!5m2!1ses-419!2sar"
+                    title="Ubicación de Arcos V — Arcos 2952, Núñez, CABA"
+                    allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== NOVEDADES ===== -->
+    <section id="novedades" class="cierre">
+        <img src="jardin-02.webp" alt="El jardín de Arcos V con pérgola, palmeras y lámparas de ratán" loading="lazy">
+        <div class="seccion-centrada">
+            <div class="cierre-caja">
+                <h2 class="titulo">Recibí primero los nuevos encuentros</h2>
+                <p class="bajada">Sumate a nuestra lista exclusiva y enterate antes que nadie de las próximas fechas.</p>
+                <div class="botones">
+                    <a href="https://wa.me/5491162834000?text=Hola!%20Quiero%20sumarme%20a%20la%20lista%20de%20difusi%C3%B3n%20de%20Arcos%20V.%20%F0%9F%8C%B4" target="_blank" rel="noopener" class="btn-principal">Sumarme por WhatsApp</a>
+                </div>
+                <p class="nota" style="margin-top: 18px;">Formato club: te agendamos en nuestra lista privada. Cero spam.</p>
             </div>
         </div>
     </section>
 
     <footer>
         <div class="seccion-centrada">
-            <p class="pie-lema">Por acá pasan los que <em>hacen</em>.</p>
-            <img src="logo.png" alt="Arcos V Logo" style="height: 40px; margin-bottom: 10px;">
+            <img src="logo.png" alt="Arcos V Logo">
             <p>Edificio Arcos · Arcos 2952, Núñez · Ciudad de Buenos Aires (CP 1429)</p>
             <div class="footer-links">
-                <a href="https://instagram.com/arcosv.ba" target="_blank" rel="noopener">Instagram</a> ·
+                <a href="https://instagram.com/arcosv.ba" target="_blank" rel="noopener">Instagram</a>
                 <a href="https://wa.me/5491162834000?text=Hola!%20Te%20escribo%20desde%20la%20web%20de%20Arcos%20V.%20%F0%9F%8C%B4" target="_blank" rel="noopener">WhatsApp</a>
-                · <a href="proveedores-aliados.html">Proveedores</a>
+                <a href="proveedores-aliados.html">Proveedores</a>
             </div>
-            <p style="font-size: 12px; color: #888; margin-top: 25px;">&copy; Arcos V - 2026. Todos los derechos reservados.</p>
+            <p class="derechos">&copy; Arcos V - 2027. Todos los derechos reservados.</p>
         </div>
     </footer>
 
@@ -1135,14 +453,5 @@
     <script>
     (function(){ var b=document.getElementById('waFlotante'); function f(){ b.classList.toggle('visible', window.scrollY > window.innerHeight*0.6); } window.addEventListener('scroll', f, {passive:true}); f(); })();
     </script>
-    <script>
-    /* Aparición suave de las secciones al bajar */
-    (function(){
-        if (!('IntersectionObserver' in window)) return;
-        var els = document.querySelectorAll('section .section-title, section .section-tagline, .tres-columnas, .b2b-layout, .testi-card, .grid-pasado-fotos, #blog .card, #faq details, .newsletter-box, .plantas-box, .pie-lema');
-        var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-        els.forEach(function(el){ el.classList.add('rv'); io.observe(el); });
-    })();
-    </script>
-</body>
+    </body>
 </html>
