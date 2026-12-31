@@ -9,7 +9,7 @@
                   encendiendo con el scroll (solo en el inicio)
    · 24 al 26 de diciembre: franja "Felices Fiestas" en el inicio
    · 31 de diciembre y 1 de enero: franja "Feliz 2027" en el inicio
-   · Enero:     cartel "Cerrado por vacaciones" en todas las páginas,
+   · 1 al 19 de enero: cartel "Cerrado por vacaciones" en todas las páginas,
                 con la playa animada (perrito, sombrilla y delfín)
                 y botón para consultar fechas de febrero y marzo
    · Todo el año: las hojas de la palmera del logo se mecen suavemente
@@ -28,9 +28,9 @@
     noviembreHasta: '11-30',
     navidadDesde: '12-24', navidadHasta: '12-26',   // franja Felices Fiestas
     eneroDesde: '01-01',       // cartel de vacaciones
-    eneroHasta: '01-31',
-    vuelta: '2027-02-01',      // fecha en que vuelven a abrir
-    vueltaTexto: 'el lunes 1° de febrero',
+    eneroHasta: '01-19',
+    vuelta: '2027-01-20',      // fecha en que vuelven a abrir
+    vueltaTexto: 'el miércoles 20 de enero',
     // Números del primer año (cambiá solo el número o el texto)
     // Fotos del año que aparecen en "Nuestro primer año" (llevan a la galería)
     fotosAnio: [
