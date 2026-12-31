@@ -299,3 +299,4 @@ footer img { height: 46px; width: auto; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 /* La foto de la entrada se ve entera: el cartel EDIFICIO ARCOS nunca se recorta */
 .entrada > img { height: auto; aspect-ratio: 3 / 4; object-position: top; }
+@media (min-width: 701px) { .entrada iframe { height: 100%; } }
