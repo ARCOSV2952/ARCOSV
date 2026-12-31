@@ -300,3 +300,9 @@ footer img { height: 46px; width: auto; }
 /* La foto de la entrada se ve entera: el cartel EDIFICIO ARCOS nunca se recorta */
 .entrada > img { height: auto; aspect-ratio: 3 / 4; object-position: top; }
 @media (min-width: 701px) { .entrada iframe { height: 100%; } }
+/* Palabras destacadas del título del inicio */
+.hero-inicio .hero-title em { color: var(--gold); }
+@media (max-width: 700px) {
+  .hero-inicio .split-slide[src*="jardin-03"], .hero-inicio .split-slide:first-child { object-position: 72% 50%; }
+  .hero-inicio .hero-overlay { background: linear-gradient(180deg, rgba(40,47,32,0.82) 0%, rgba(40,47,32,0.62) 16%, rgba(40,47,32,0.05) 34%, rgba(40,47,32,0.05) 38%, rgba(40,47,32,0.78) 56%, rgba(40,47,32,0.92) 100%); }
+}
