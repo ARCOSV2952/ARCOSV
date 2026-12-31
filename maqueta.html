@@ -30,7 +30,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300..800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
     * { box-sizing: border-box; }
@@ -51,7 +51,7 @@
 :root{
   --bg:#FAF6EC; --fg:#3B4430; --muted:#5A4A38; --panel:#FFFFFF; --line:#E6DCC6;
   --accent:#3B4430; --accent-fg:#FAF6EC; --gold:#FFC107; --wood:#3D2A1D;
-  --display:"Bricolage Grotesque","Work Sans",system-ui,sans-serif;
+  --display:"Montserrat","Work Sans",system-ui,sans-serif;
   --body:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light;
 }
@@ -299,7 +299,7 @@ footer.bar{padding-block:8px 16px; display:flex; flex-direction:column; align-it
     var cv = mkCanvas(512, 192), g = cv.getContext('2d');
     g.fillStyle = '#f5f5f0'; g.fillRect(0, 0, 512, 192);
     g.fillStyle = '#3B4430'; g.textAlign = 'center';
-    g.font = '500 92px "Bricolage Grotesque", "Work Sans", sans-serif';
+    g.font = '500 92px "Montserrat", "Work Sans", sans-serif';
     g.fillText('ARCOS V', 256, 108);
     g.font = '500 22px "Work Sans", sans-serif';
     g.fillText('EVENTOS  ·  CURSOS  ·  WORKSHOPS', 256, 152);

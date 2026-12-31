@@ -31,7 +31,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: var(--alto-nav); overflow-x: clip; }
 body { font-family: 'Work Sans', sans-serif; background: var(--cream); color: var(--wood); padding-top: var(--alto-nav); overflow-x: clip; -webkit-font-smoothing: antialiased; line-height: 1.6; }
 img { max-width: 100%; }
-h1, h2, h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 400; color: var(--ink); text-wrap: balance; }
+h1, h2, h3 { font-family: 'Montserrat', sans-serif; font-weight: 400; color: var(--ink); text-wrap: balance; }
 a { color: inherit; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--ratan); outline-offset: 3px; }
 
@@ -43,7 +43,7 @@ section { padding: 108px 0; }
 .fuerte h2, .fuerte .bajada { color: var(--fuerte-t); }
 .fuerte .btn-linea { border-color: var(--fuerte-t); color: var(--fuerte-t); }
 .fuerte .btn-linea:hover { background: rgba(255,255,255,0.14); }
-.que-es-texto { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(21px, 2.1vw, 28px); line-height: 1.4; margin-bottom: 40px; }
+.que-es-texto { font-family: 'Montserrat', sans-serif; font-size: clamp(21px, 2.1vw, 28px); line-height: 1.4; margin-bottom: 40px; }
 .oliva h2, .oliva h3 { color: var(--cream); }
 
 /* Títulos */
@@ -108,7 +108,7 @@ header { position: fixed; top: 0; left: 0; width: 100%; height: var(--alto-nav);
 .confianza { background: var(--fuerte); }
 .confianza .seccion-centrada { padding-top: 28px; padding-bottom: 28px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 36px; }
 .confianza p { font-size: 15px; color: var(--fuerte-t); }
-.confianza .clientes { font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(20px, 2vw, 26px); color: var(--fuerte-t); }
+.confianza .clientes { font-family: 'Montserrat', sans-serif; font-size: clamp(20px, 2vw, 26px); color: var(--fuerte-t); }
 
 /* Grilla con filetes (usos, servicios, llegar) */
 .filetes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 48px; }
@@ -144,7 +144,7 @@ figcaption, .pie-foto { font-size: 14.5px; color: var(--wine); margin-top: 12px;
 /* Capacidad */
 .capacidades { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; }
 .capacidades img { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; display: block; margin-bottom: 26px; }
-.capacidades .num { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: clamp(64px, 8vw, 104px); line-height: .9; letter-spacing: -0.03em; color: var(--ink); }
+.capacidades .num { font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: clamp(64px, 8vw, 104px); line-height: .9; letter-spacing: -0.03em; color: var(--ink); }
 .capacidades h3 { font-weight: 400; font-size: 24px; margin: 12px 0 8px; }
 .capacidades p { color: var(--ink-soft); font-size: 15.5px; max-width: 480px; }
 
@@ -159,7 +159,7 @@ figcaption, .pie-foto { font-size: 14.5px; color: var(--wine); margin-top: 12px;
 .precios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin-bottom: 36px; }
 .precios > div { border-top: 1px solid rgba(255,251,242,0.3); padding: 24px 0 28px; }
 .precios .que { font-size: 15.5px; color: rgba(255,251,242,0.82); }
-.precios .valor { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 300; font-size: clamp(32px, 3.5vw, 46px); line-height: 1.15; margin: 6px 0 12px; white-space: nowrap; }
+.precios .valor { font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: clamp(32px, 3.5vw, 46px); line-height: 1.15; margin: 6px 0 12px; white-space: nowrap; }
 .precios .desc { font-size: 15px; line-height: 1.6; color: rgba(255,251,242,0.78); }
 .oliva .nota { max-width: 760px; }
 .oliva .nota + .nota { margin-top: 12px; }
@@ -183,7 +183,7 @@ a.evento-grid-card:hover .evento-grid-title, a.evento-grid-card:hover .evento-gr
 
 /* Opiniones */
 .opiniones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 56px; }
-.testi-text { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 400; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.45; color: var(--ink); }
+.testi-text { font-family: 'Montserrat', sans-serif; font-weight: 400; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.45; color: var(--ink); }
 .testi-name { margin-top: 18px; font-size: 14.5px; color: var(--wine); }
 .oliva .testi-text { color: var(--cream); }
 .oliva .testi-name { color: rgba(255,251,242,0.75); }
