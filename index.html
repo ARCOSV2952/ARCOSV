@@ -299,12 +299,6 @@
     a.evento-grid-card:hover .evento-grid-cta .cta-flecha { transform: translateX(4px); }
 
     /* --- QUÉ ES --- */
-    .tres-columnas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 40px; background: rgba(23,58,42,0.10); border-radius: var(--radius); overflow: hidden; }
-    .columna-concepto { background: var(--white); padding: 42px 36px; }
-    .columna-concepto h3 { font-size: 25px; font-weight: 600; letter-spacing: -0.5px; color: var(--ink); margin-bottom: 16px; }
-    .columna-concepto ul { list-style: none; }
-    .columna-concepto ul li { margin-bottom: 10px; color: var(--ink-soft); font-size: 15px; padding-left: 16px; position: relative; }
-    .columna-concepto ul li::before { content: "—"; color: var(--wine); position: absolute; left: 0; }
 
     /* --- QUIÉNES DICTAN (showcase talleristas) --- */
     .talleristas-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; margin-top: 40px; }
@@ -427,7 +421,6 @@
         .hero-sello { order: 5; align-self: flex-start; }
         .hero-buttons { flex-direction: column; }
         .btn-primary, .btn-secondary { width: 100%; text-align: center; }
-        .tres-columnas { grid-template-columns: 1fr; }
         .grid-pasado-fotos { grid-template-columns: repeat(2, 1fr); }
         .sumario-item { min-width: 130px; }
         .b2b-botones-tarifas { flex-direction: column; }
@@ -640,21 +633,8 @@
     .plantas-botones .btn-wine { box-shadow: 4px 4px 0 var(--gold); }
     .plantas-botones .btn-wine:hover { box-shadow: 2px 2px 0 var(--gold); }
 
-    /* ¿Qué es Arcos V?: tres columnas de revista, sin cajas */
-    #que-es { padding-top: 110px; }
-    .tres-columnas { background: transparent; gap: 0; border-radius: 0; overflow: visible; border-top: 3px solid var(--ink); margin-top: 54px; counter-reset: col; }
-    .columna-concepto { background: transparent; padding: 30px 34px 10px 0; position: relative; counter-increment: col; }
-    .columna-concepto + .columna-concepto { padding-left: 34px; border-left: 1px solid var(--rule); }
-    .columna-concepto::before { content: "0" counter(col); display: block; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; color: var(--wine); margin-bottom: 18px; }
-    .columna-concepto h3 { font-size: clamp(38px, 4.4vw, 60px); font-weight: 800; letter-spacing: -0.04em; line-height: 0.95; margin-bottom: 26px; }
-    .columna-concepto:nth-child(2) h3 { color: var(--wood); }
-    .columna-concepto:nth-child(3) h3 { color: var(--wine); }
-    .columna-concepto ul li { padding: 12px 0; margin: 0; border-top: 1px solid var(--rule); font-size: 16px; color: var(--wood); }
-    .columna-concepto ul li::before { content: none; }
-    @media (max-width: 700px) {
-        .columna-concepto, .columna-concepto + .columna-concepto { padding: 26px 0 18px; border-left: none; }
-        .columna-concepto + .columna-concepto { border-top: 3px solid var(--ink); }
-    }
+    /* ¿Qué es Arcos V?: título y párrafo */
+    #que-es { padding: 70px 0; }
 
     /* Organizá: bloque verde con marco fino, foto con sombra dura */
     #organizar { padding-top: 40px; }
@@ -964,11 +944,6 @@
             <span class="eyebrow">La idea</span>
             <h2 class="section-title">¿Qué es Arcos V?</h2>
             <p class="section-tagline">Un espacio boutique en Núñez donde especialistas, marcas y comunidades organizan talleres, catas, encuentros y experiencias guiadas</p>
-            <div class="tres-columnas">
-                <div class="columna-concepto"><h3>Aprender</h3><ul><li>Talleres y workshops</li><li>Cursos y capacitaciones</li><li>Charlas temáticas</li></ul></div>
-                <div class="columna-concepto"><h3>Conectar</h3><ul><li>Networking</li><li>Comunidades</li><li>Encuentros profesionales</li></ul></div>
-                <div class="columna-concepto"><h3>Disfrutar</h3><ul><li>Catas y degustaciones</li><li>Experiencias gastronómicas</li><li>Actividades recreativas</li></ul></div>
-            </div>
         </div>
     </section>
 
@@ -1128,7 +1103,7 @@
     /* Aparición suave de las secciones al bajar */
     (function(){
         if (!('IntersectionObserver' in window)) return;
-        var els = document.querySelectorAll('section .section-title, section .section-tagline, .tres-columnas, .b2b-layout, .testi-card, .grid-pasado-fotos, #blog .card, #faq details, .newsletter-box, .plantas-box, .pie-lema');
+        var els = document.querySelectorAll('section .section-title, section .section-tagline, .b2b-layout, .testi-card, .grid-pasado-fotos, #blog .card, #faq details, .newsletter-box, .plantas-box, .pie-lema');
         var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
         els.forEach(function(el){ el.classList.add('rv'); io.observe(el); });
     })();
