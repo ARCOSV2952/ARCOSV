@@ -64,27 +64,27 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Work+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Work+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { width: 100%; overflow-x: hidden; background-color: #FAF6EC; scroll-behavior: smooth; }
 
     :root {
-        --ink: #173A2A;         /* verde profundo — color principal */
-        --ink-mid: #2C5A43;     /* verde medio */
+        --ink: #3B4430;         /* verde profundo — color principal */
+        --ink-mid: #566047;     /* verde medio */
         --wood: #3D2A1D;        /* madera — color secundario */
         --wood-mid: #6B4E3A;    /* madera media */
-        --ink-soft: #5A6660;
+        --ink-soft: #5A4A38;
         --cream: #FAF6EC;       /* crema cálido */
-        --cream-deep: #F0E8D5;  /* crema tostado */
-        --wine: #9C6B1F;        /* dorado apagado, para textos chicos */
-        --wine-deep: #85591A;
+        --cream-deep: #EDE3D1;  /* crema tostado */
+        --wine: #6E5A3E;        /* dorado apagado, para textos chicos */
+        --wine-deep: #55442D;
         --gold: #FFC107;
         --gold-deep: #E6AC00;
         --white: #FFFFFF;
         --radius: 8px;
-        --shadow: 0 8px 24px rgba(23,58,42,0.10);
+        --shadow: 0 8px 24px rgba(59,68,48,0.10);
     }
 
     body {
@@ -107,7 +107,7 @@
     /* --- NAVBAR (idéntica al index) --- */
     header {
         position: fixed; top: 0; left: 0; background: rgba(250,246,236,0.94); backdrop-filter: blur(10px);
-        z-index: 1000; width: 100%; border-bottom: 1px solid rgba(23,58,42,0.10);
+        z-index: 1000; width: 100%; border-bottom: 1px solid rgba(59,68,48,0.10);
         height: 96px; display: flex; align-items: center;
     }
     .nav-container {
@@ -190,7 +190,7 @@
     .firma .f-oro { background: var(--gold); }
 
     /* --- USOS --- */
-    .usos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: rgba(23,58,42,0.10); border-radius: var(--radius); overflow: hidden; }
+    .usos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: rgba(59,68,48,0.10); border-radius: var(--radius); overflow: hidden; }
     .uso-card { background: var(--white); padding: 34px 30px; }
     .uso-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--wine); letter-spacing: 1px; }
     .uso-card h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.4px; margin: 10px 0 10px; color: var(--ink); }
@@ -267,7 +267,7 @@
     .tarifa-card h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.5px; margin: 10px 0 12px; color: var(--ink); }
     .tarifa-card .desc { font-size: 14px; color: var(--ink-soft); line-height: 1.65; margin-bottom: 22px; flex-grow: 1; }
     .tarifa-precio {
-        border-top: 1px solid rgba(23,58,42,0.12); padding-top: 18px;
+        border-top: 1px solid rgba(59,68,48,0.12); padding-top: 18px;
     }
     .tarifa-precio .valor {
         font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -1px;
@@ -285,7 +285,7 @@
     /* --- CONDICIONES --- */
     /* --- PREGUNTAS FRECUENTES --- */
     .faq-lista { border-top: 3px solid var(--ink); margin-top: 26px; }
-    .faq-lista details { border-bottom: 1px solid rgba(23,58,42,0.18); cursor: pointer; }
+    .faq-lista details { border-bottom: 1px solid rgba(59,68,48,0.18); cursor: pointer; }
     .faq-lista summary { font-family: 'Bricolage Grotesque', sans-serif; font-size: 19px; font-weight: 600; color: var(--ink); padding: 20px 40px 20px 0; list-style: none; position: relative; letter-spacing: -0.015em; }
     .faq-lista summary::-webkit-details-marker { display: none; }
     .faq-lista summary::after { content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border: 1px solid var(--ink); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 400; }
@@ -310,7 +310,7 @@
     .contacto-datos a:hover { text-decoration: underline; }
 
     /* --- FOOTER (idéntico al index) --- */
-    footer { text-align: center; padding: 60px 20px; border-top: 1px solid rgba(23,58,42,0.10); background: var(--cream); width: 100%; }
+    footer { text-align: center; padding: 60px 20px; border-top: 1px solid rgba(59,68,48,0.10); background: var(--cream); width: 100%; }
     footer p { color: var(--ink-soft); font-size: 14px; }
     .footer-links { margin-top: 15px; }
     .footer-links a { color: var(--ink); text-decoration: none; font-weight: 600; padding: 10px; }
@@ -353,6 +353,8 @@
     .uso-foto p { font-size: 15px; color: var(--ink-soft); line-height: 1.65; margin-bottom: 14px; }
     .uso-foto a { color: var(--wine-deep); font-weight: 600; font-size: 15px; }
   </style>
+<link rel="stylesheet" href="ajustes-2027.css?v=4">
+<style>.hero-title, .hero-title em { font-weight: 300 !important; color: #FAF6EC !important; } .seccion-centrada * { box-shadow: none !important; }</style>
 </head>
 
 <body>
@@ -469,7 +471,7 @@
                 <div class="contacto-acciones">
                     <a class="btn-wine" href="https://wa.me/5491162834000?text=Hola!%20Escribo%20desde%20la%20p%C3%A1gina%20de%20Belgrano%20y%20quisiera%20un%20presupuesto.%20%F0%9F%8C%B4%0A%0A%E2%80%A2%20Nombre%20o%20empresa%3A%20%0A%E2%80%A2%20Fecha%20y%20horario%3A%20%0A%E2%80%A2%20Cantidad%20de%20personas%3A%20%0A%E2%80%A2%20Tipo%20de%20encuentro%3A%20" target="_blank" rel="noopener">Escribir por WhatsApp</a>
                 </div>
-                <div class="contacto-datos">Arcos 2952, Edificio Arcos, Núñez, CABA</div>
+                <div class="contacto-datos">Arcos 2952, Edificio Arcos, Núñez, CABA<br>Atendemos con reserva o cita previa</div>
             </div>
         </div>
     </section>
